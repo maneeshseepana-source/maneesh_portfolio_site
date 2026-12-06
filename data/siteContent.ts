@@ -21,7 +21,7 @@ export const siteContent = {
       { name: "Insights", href: "/#insights" },
       { name: "Process", href: "/#process" },
       { name: "Services", href: "/#services" },
-      { name: "FAQ", href: "/#faq" }
+      { name: "faq", href: "/#faq" }
     ],
     cta: {
       text: "Apply Now",
