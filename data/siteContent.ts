@@ -205,11 +205,10 @@ export const siteContent = {
       author: "Maneesh Seepana",
       role: "B2B Demand Generation Strategist",
     },
+    metricsHeading: "A Look at My Work.",
     metrics: [
-      { value: "60–90d", label: "to initial traction" },
-      { value: "6–12m", label: "compounding impact" },
-      { value: "1 yr", label: "competitor exclusivity" },
-      { value: "3", label: "integrated systems" },
+      { value: "$1M+", label: "Qualified Pipeline Influenced" },
+      { value: "$44.5K+", label: "Closed ARR" },
     ],
   },
   whoItsFor: {

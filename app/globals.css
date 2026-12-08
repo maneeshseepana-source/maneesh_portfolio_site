@@ -82,7 +82,7 @@
   }
 }
 
-/* Consistent editorial surface with subtle top sheen and gold hover highlight */
+/* Consistent editorial surface with subtle gold hover highlight */
 .studio-card {
   background: linear-gradient(180deg, #101013 0%, #0a0a0c 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -93,63 +93,23 @@
     box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.studio-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.14),
-    transparent
-  );
-  transition: background 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 2;
-}
-
 .studio-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: rgba(212, 175, 55, 0.28);
   box-shadow:
     0 18px 48px rgba(0, 0, 0, 0.55),
     0 0 28px rgba(212, 175, 55, 0.05);
 }
 
-.studio-card:hover::before {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(231, 203, 115, 0.55),
-    transparent
-  );
-}
-
 /* Featured card subtle gold rim at rest */
 .studio-card-featured {
   background: linear-gradient(180deg, #131216 0%, #0b0a0d 100%);
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(212, 175, 55, 0.26);
   position: relative;
   transition:
     transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.studio-card-featured::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(231, 203, 115, 0.6),
-    transparent
-  );
-  pointer-events: none;
-  z-index: 2;
 }
 
 .studio-card-featured:hover {
@@ -203,6 +163,35 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Slow, refined metallic light sweep across hero gold serif headline */
+@keyframes gold-text-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-slash-gold-shimmer {
+  background: linear-gradient(
+    115deg,
+    #8c703c 0%,
+    #d7ba78 24%,
+    #fff3cf 42%,
+    #e2c57f 58%,
+    #8c703c 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-text-shimmer 7s ease-in-out infinite;
 }
 
 .bg-slash-gold-glow {
@@ -327,6 +316,23 @@
   }
 }
 
+@keyframes hero-editorial-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-editorial-enter 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .animate-fade-up {
   animation: fade-up-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -391,6 +397,8 @@
     scroll-behavior: auto;
   }
   .animate-fade-up,
+  .animate-hero-enter,
+  .text-slash-gold-shimmer,
   .animate-circuit-right,
   .animate-circuit-left,
   .animate-soft-breathe,

@@ -57,7 +57,8 @@ const acquisitionChannels = [
 ];
 
 export default function ProcessTimeline() {
-  const { steps, quote, metrics } = siteContent.processTimeline;
+  const { steps, quote, metricsHeading, metrics } =
+    siteContent.processTimeline;
   const [pairIdx, setPairIdx] = useState(0);
   const [channelIdx, setChannelIdx] = useState(0);
 
@@ -329,14 +330,17 @@ export default function ProcessTimeline() {
               <span>{quote.role}</span>
             </div>
 
-            <div className="py-10 px-4 rounded-2xl bg-slash-gold-glow">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
+            <div className="py-10 px-6 rounded-2xl bg-slash-gold-glow">
+              <p className="font-serif text-[26px] md:text-[32px] text-white tracking-[-0.02em] mb-8">
+                {metricsHeading}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-16 max-w-xl mx-auto">
                 {metrics.map((metric) => (
                   <div key={metric.label} className="text-center">
-                    <div className="text-[38px] md:text-[46px] font-medium text-slash-gold tracking-[-0.03em] leading-none mb-2">
+                    <div className="text-[42px] md:text-[52px] font-medium text-slash-gold tracking-[-0.03em] leading-none mb-2.5">
                       {metric.value}
                     </div>
-                    <div className="text-[12px] text-zinc-400">
+                    <div className="text-[13px] text-zinc-400">
                       {metric.label}
                     </div>
                   </div>
