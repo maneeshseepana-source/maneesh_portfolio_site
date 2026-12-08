@@ -1,32 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
-
-const portraitShowcase = [
-  {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2.3&w=900&h=720&q=85",
-    alt: "Growth-stage SaaS founder portrait",
-    label: "Growth-Stage SaaS",
-    caption: "Scaling past plateau with predictable inbound pipeline",
-    span: "md:col-span-2",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2.2&w=640&h=840&q=85",
-    alt: "AI startup leader portrait",
-    label: "AI-First Platforms",
-    caption: "Owning high-intent search & category trust",
-    span: "md:col-span-1",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2.2&w=640&h=840&q=85",
-    alt: "Founder-led technology executive portrait",
-    label: "Founder-Led Tech",
-    caption: "Turning domain expertise into revenue conversations",
-    span: "md:col-span-1",
-  },
-];
 
 export default function WhatDemandDelivers() {
   const { title, subtitle, pillars, quote, stats } =
@@ -39,7 +14,7 @@ export default function WhatDemandDelivers() {
     >
       <div className="max-w-[1120px] mx-auto">
         <Reveal>
-          <div className="max-w-2xl mb-12">
+          <div className="max-w-2xl mb-14">
             <h2 className="font-serif font-normal text-[36px] sm:text-[44px] lg:text-[52px] text-white leading-[1.04] tracking-[-0.025em] mb-4">
               {title.main}{" "}
               <span className="italic font-normal text-slash-gold">
@@ -52,46 +27,9 @@ export default function WhatDemandDelivers() {
           </div>
         </Reveal>
 
-        {/* Slash Page 1 Style 3-Portrait Editorial Showcase */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
-          {portraitShowcase.map((card, idx) => (
-            <Reveal key={card.label} delay={idx * 70} className={card.span}>
-              <div className="group studio-card rounded-2xl overflow-hidden relative h-[280px] md:h-[310px]">
-                {/* Portrait Photography with Proper Face Framing */}
-                <Image
-                  src={card.src}
-                  alt={card.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-top brightness-[0.82] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-
-                {/* Soft Studio Dark Gradient Vignette */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(8,8,10,0.94) 6%, rgba(8,8,10,0.45) 45%, rgba(8,8,10,0.12) 100%)",
-                  }}
-                />
-
-                {/* Bottom Caption */}
-                <div className="absolute inset-x-0 bottom-0 p-5 md:p-6 z-10">
-                  <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#E7CB73] mb-1">
-                    {card.label}
-                  </div>
-                  <p className="text-[14px] font-medium text-white leading-snug">
-                    {card.caption}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-6 items-stretch">
           {/* Left: Structured Editorial Thesis */}
-          <Reveal delay={80}>
+          <Reveal delay={60}>
             <div className="studio-card rounded-xl divide-y divide-white/[0.08] h-full flex flex-col justify-between">
               {pillars.map((item) => (
                 <div

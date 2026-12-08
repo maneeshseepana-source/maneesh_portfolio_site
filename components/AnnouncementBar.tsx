@@ -6,12 +6,27 @@ export default function AnnouncementBar() {
   const { text, ctaText, href } = siteContent.announcement;
 
   return (
-    <div className="relative z-50 bg-gradient-to-r from-[#0C0C0E] via-[#1C1C20] to-[#0C0C0E] border-b border-white/[0.08] py-2 px-4">
-      <div className="max-w-6xl mx-auto flex items-center justify-center gap-3 text-[12px] tracking-[-0.01em]">
-        <span className="text-zinc-300 font-normal truncate">{text}</span>
+    <div
+      className="relative z-50 overflow-hidden border-b border-[#E7CB73]/25 py-2 px-4"
+      style={{
+        background:
+          "linear-gradient(95deg, #1E1709 0%, #4E3B16 28%, #735722 50%, #4E3B16 72%, #1E1709 100%)",
+      }}
+    >
+      {/* Subtle animated metallic gold shimmer sweep */}
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 w-44 animate-banner-shimmer"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, rgba(255, 244, 206, 0.22), transparent)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1120px] mx-auto flex items-center justify-center gap-3 text-[12px] tracking-[-0.01em]">
+        <span className="text-[#FAF0D7] font-normal truncate">{text}</span>
         <Link
           href={href}
-          className="group inline-flex items-center gap-1 text-white font-medium hover:text-[#E7CB73] transition-colors duration-200 shrink-0"
+          className="group inline-flex items-center gap-1 text-white font-medium hover:text-[#F5E6BA] transition-colors duration-200 shrink-0"
         >
           <span>{ctaText}</span>
           <ArrowRight

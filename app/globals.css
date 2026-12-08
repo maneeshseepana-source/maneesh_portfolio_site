@@ -365,6 +365,28 @@
   animation: chevron-wave 1.8s ease-in-out infinite;
 }
 
+@keyframes banner-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-16deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  60% {
+    transform: translateX(320%) skewX(-16deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(320%) skewX(-16deg);
+    opacity: 0;
+  }
+}
+
+.animate-banner-shimmer {
+  animation: banner-shimmer 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* Metallic card finishes for Category Leader Blueprint */
 .card-metallic-obsidian {
   background: linear-gradient(135deg, #1d1d22 0%, #0d0d10 55%, #070709 100%);
@@ -405,7 +427,8 @@
   .animate-float-gentle,
   .animate-sheen-loop,
   .animate-timeline-beam,
-  .animate-chevron-wave {
+  .animate-chevron-wave,
+  .animate-banner-shimmer {
     animation: none !important;
   }
   .studio-card,

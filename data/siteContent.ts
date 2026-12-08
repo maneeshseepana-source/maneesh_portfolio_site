@@ -46,8 +46,6 @@ export const siteContent = {
       "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated growth strategies across paid acquisition, search, content and distribution.",
     ctaText: "Book a Call",
     ctaHref: "/apply",
-    secondaryLinkText: "Explore demand systems",
-    secondaryLinkHref: "#services",
     capabilitiesLabel:
       "Structured demand engines built for high-intent B2B SaaS & AI teams",
     capabilities: [
@@ -426,11 +424,6 @@ export const siteContent = {
         href: "mailto:growth@maneeshseepana.com",
         icon: "gmail",
       },
-    ],
-    disclosures: [
-      "1. Strategic partnerships are reviewed personally by Maneesh Seepana. Only aligned B2B SaaS, AI, and founder-led technology teams with validated traction are onboarded.",
-      "2. Category Exclusivity Policy: Maneesh Seepana commits to a strict 1-year non-compete policy against direct competitors of active strategic partners.",
-      "3. Typical traction timelines (60–90 days for initial pipeline signals; 6–12 months for compounding organic and authority leverage) vary by category maturity and sales motion.",
     ],
     copyright: "Maneesh Seepana. All rights reserved.",
   },

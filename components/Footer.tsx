@@ -3,7 +3,7 @@ import { FaLinkedin, FaInstagram, FaEnvelope, FaYoutube } from "react-icons/fa";
 import { siteContent } from "../data/siteContent";
 
 export default function Footer() {
-  const { biography, columns, social, disclosures, copyright } =
+  const { biography, columns, social, copyright } =
     siteContent.footer;
 
   const getSocialIcon = (iconName: string) => {
@@ -74,7 +74,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="border-t border-white/[0.08] pt-6 pb-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="border-t border-white/[0.08] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-zinc-500 text-[12px]">
             &copy; {new Date().getFullYear()} {copyright}
           </p>
@@ -92,14 +92,6 @@ export default function Footer() {
               </a>
             ))}
           </div>
-        </div>
-
-        <div className="border-t border-white/[0.06] pt-6 space-y-2.5">
-          {disclosures.map((line) => (
-            <p key={line} className="text-[11px] text-zinc-600 leading-relaxed">
-              {line}
-            </p>
-          ))}
         </div>
       </div>
     </footer>

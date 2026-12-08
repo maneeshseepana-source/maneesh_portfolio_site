@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Calendar } from "lucide-react";
+import { ArrowUpRight, Calendar } from "lucide-react";
 import { siteContent } from "../data/siteContent";
 
 export default function Hero() {
@@ -19,8 +19,6 @@ export default function Hero() {
     description,
     ctaText,
     ctaHref,
-    secondaryLinkText,
-    secondaryLinkHref,
     capabilitiesLabel,
     capabilities,
     portraitChannels,
@@ -114,9 +112,9 @@ export default function Hero() {
               {description}
             </p>
 
-            {/* Primary CTA Button + Clean Text Link */}
+            {/* Primary Book a Call CTA */}
             <div
-              className="flex flex-wrap items-center gap-7 animate-hero-enter"
+              className="animate-hero-enter"
               style={{ animationDelay: "330ms" }}
             >
               <Link
@@ -132,14 +130,6 @@ export default function Hero() {
                   className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={2}
                 />
-              </Link>
-
-              <Link
-                href={secondaryLinkHref}
-                className="group relative inline-flex items-center gap-2 py-1 text-[13px] font-medium text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-px after:bg-[#D4AF37]/60 after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-300"
-              >
-                <span>{secondaryLinkText}</span>
-                <ArrowDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
               </Link>
             </div>
           </div>
