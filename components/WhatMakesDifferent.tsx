@@ -12,7 +12,7 @@ export default function WhatMakesDifferent() {
   return (
     <section
       id="differentiation"
-      className="py-24 md:py-32 px-6 bg-[#08080A] border-t border-white/[0.07]"
+      className="py-24 md:py-32 px-6 bg-[#050506] border-t border-white/[0.07]"
     >
       <div className="max-w-[1120px] mx-auto">
         <Reveal>
@@ -72,7 +72,7 @@ export default function WhatMakesDifferent() {
 
               <Link
                 href={myDemandEngine.ctaHref}
-                className="w-full max-w-sm inline-flex items-center justify-center py-2.5 px-5 rounded-lg bg-white text-[#08080A] text-[13px] font-medium btn-gold-hover mb-8"
+                className="w-full max-w-sm inline-flex items-center justify-center py-2.5 px-5 rounded-lg bg-white text-[#050506] text-[13px] font-medium btn-gold-hover mb-8"
               >
                 {myDemandEngine.ctaText}
               </Link>

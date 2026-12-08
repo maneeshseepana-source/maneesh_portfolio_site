@@ -24,7 +24,7 @@ export default function FinalCTA() {
   return (
     <section
       id="apply"
-      className="py-24 md:py-32 px-6 relative overflow-hidden bg-[#08080A] border-t border-white/[0.07]"
+      className="py-24 md:py-32 px-6 relative overflow-hidden bg-[#050506] border-t border-white/[0.07]"
     >
       <div
         className="absolute inset-0 pointer-events-none"
@@ -61,7 +61,7 @@ export default function FinalCTA() {
             />
             <button
               type="submit"
-              className="px-4 py-2.5 text-[13px] font-medium text-[#08080A] bg-white rounded-md shrink-0 cursor-pointer btn-gold-hover"
+              className="px-4 py-2.5 text-[13px] font-medium text-[#050506] bg-white rounded-md shrink-0 cursor-pointer btn-gold-hover"
             >
               {buttonText}
             </button>

@@ -13,7 +13,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="py-24 md:py-32 px-6 bg-[#08080A] border-t border-white/[0.07]"
+      className="py-24 md:py-32 px-6 bg-[#050506] border-t border-white/[0.07]"
     >
       <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16 items-start">
         <Reveal className="lg:sticky lg:top-24">

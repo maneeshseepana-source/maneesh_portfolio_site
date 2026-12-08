@@ -12,7 +12,7 @@ export default function ServiceCards() {
   return (
     <section
       id="services"
-      className="py-24 md:py-32 px-6 bg-[#08080A] border-t border-white/[0.07]"
+      className="py-24 md:py-32 px-6 bg-[#050506] border-t border-white/[0.07]"
     >
       <div className="max-w-[1120px] mx-auto">
         <Reveal>
@@ -248,7 +248,7 @@ export default function ServiceCards() {
 
                 <Link
                   href={`/apply?system=${encodeURIComponent(category.title)}`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#08080A] text-[13px] font-medium btn-gold-hover"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#050506] text-[13px] font-medium btn-gold-hover"
                 >
                   <span>Apply for Strategy</span>
                   <ArrowRight className="w-3.5 h-3.5" />

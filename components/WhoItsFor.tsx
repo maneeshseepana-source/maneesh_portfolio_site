@@ -133,7 +133,7 @@ export default function WhoItsFor() {
   return (
     <section
       id="who-its-for"
-      className="py-24 md:py-32 px-6 bg-[#08080A] border-t border-white/[0.07]"
+      className="py-24 md:py-32 px-6 bg-[#050506] border-t border-white/[0.07]"
     >
       <div className="max-w-[1120px] mx-auto">
         <Reveal>
@@ -410,7 +410,7 @@ export default function WhoItsFor() {
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        "linear-gradient(to top, #0E0E11 4%, transparent 32%), linear-gradient(to left, #0E0E11 2%, transparent 28%)",
+                        "linear-gradient(to top, #0A0A0C 4%, transparent 32%), linear-gradient(to left, #0A0A0C 2%, transparent 28%)",
                     }}
                   />
                 </div>
@@ -483,7 +483,7 @@ export default function WhoItsFor() {
                   className="absolute inset-x-0 bottom-0 h-10 pointer-events-none"
                   style={{
                     background:
-                      "linear-gradient(to top, #0E0E11 10%, transparent 100%)",
+                      "linear-gradient(to top, #0A0A0C 10%, transparent 100%)",
                   }}
                 />
               </div>

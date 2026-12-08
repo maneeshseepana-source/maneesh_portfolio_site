@@ -55,7 +55,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#08080A] text-white font-sans antialiased selection:bg-white/20 selection:text-white`}
+        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#050506] text-white font-sans antialiased selection:bg-white/20 selection:text-white`}
       >
         <AnnouncementBar />
         <Header />

@@ -27,8 +27,8 @@ export default function Header() {
     <header
       className={`sticky top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
         scrolled
-          ? "bg-[#08080A]/92 backdrop-blur-xl border-white/[0.08]"
-          : "bg-[#08080A]/80 backdrop-blur-md border-transparent"
+          ? "bg-[#050506]/92 backdrop-blur-xl border-white/[0.08]"
+          : "bg-[#050506]/80 backdrop-blur-md border-transparent"
       }`}
     >
       <div className="max-w-[1120px] mx-auto px-6 h-16 flex items-center justify-between">
@@ -59,7 +59,7 @@ export default function Header() {
           </Link>
           <Link
             href={cta.href}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-[13px] font-medium text-[#08080A] bg-white rounded-lg btn-gold-hover"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-[13px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
           >
             {cta.text}
           </Link>
@@ -93,7 +93,7 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 h-[100dvh] bg-[#08080A]/98 backdrop-blur-2xl z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
+        className={`fixed inset-0 h-[100dvh] bg-[#050506]/98 backdrop-blur-2xl z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
           mobileMenuOpen
             ? "opacity-100 visible pointer-events-auto"
             : "opacity-0 invisible pointer-events-none"
@@ -119,7 +119,7 @@ export default function Header() {
             <Link
               href={cta.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center w-full py-3 text-[14px] font-medium text-[#08080A] bg-white rounded-lg btn-gold-hover"
+              className="flex items-center justify-center w-full py-3 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
             >
               {cta.text}
             </Link>

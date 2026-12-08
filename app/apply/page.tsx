@@ -153,7 +153,7 @@ function ApplyFormContent() {
         {isSubmitted ? (
           <div className="studio-card-featured flex flex-col items-center gap-4 p-10 md:p-12 rounded-xl text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
             <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2">
-              <Check className="w-6 h-6 text-[#08080A]" strokeWidth={2.5} />
+              <Check className="w-6 h-6 text-[#050506]" strokeWidth={2.5} />
             </div>
             <h3 className="font-serif font-normal text-3xl text-white">
               Application Received
@@ -163,7 +163,7 @@ function ApplyFormContent() {
             </p>
             <Link
               href="/"
-              className="px-6 py-2.5 text-[13px] font-medium text-[#08080A] rounded-lg bg-white btn-gold-hover"
+              className="px-6 py-2.5 text-[13px] font-medium text-[#050506] rounded-lg bg-white btn-gold-hover"
             >
               Return Home
             </Link>
@@ -236,7 +236,7 @@ function ApplyFormContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`group flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#08080A] rounded-lg bg-white cursor-pointer btn-gold-hover ${
+                className={`group flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#050506] rounded-lg bg-white cursor-pointer btn-gold-hover ${
                   isSubmitting ? "opacity-60 cursor-not-allowed" : ""
                 }`}
               >
@@ -255,7 +255,7 @@ function ApplyFormContent() {
 
 export default function ApplyPage() {
   return (
-    <main className="min-h-[calc(100dvh-100px)] bg-[#08080A] py-16 md:py-24 px-6 relative overflow-hidden flex flex-col items-center justify-center">
+    <main className="min-h-[calc(100dvh-100px)] bg-[#050506] py-16 md:py-24 px-6 relative overflow-hidden flex flex-col items-center justify-center">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{

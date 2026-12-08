@@ -35,7 +35,7 @@ export default function WhatDemandDelivers() {
   return (
     <section
       id="philosophy"
-      className="py-24 md:py-32 px-6 bg-[#08080A] border-t border-white/[0.07]"
+      className="py-24 md:py-32 px-6 bg-[#050506] border-t border-white/[0.07]"
     >
       <div className="max-w-[1120px] mx-auto">
         <Reveal>

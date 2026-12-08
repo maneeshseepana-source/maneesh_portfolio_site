@@ -34,19 +34,19 @@
 }
 
 :root {
-  --background: #08080a;
+  --background: #050506;
   --foreground: #ffffff;
-  --card: #101013;
+  --card: #0e0e11;
   --card-foreground: #ffffff;
-  --popover: #101013;
+  --popover: #0e0e11;
   --popover-foreground: #ffffff;
   --primary: #ffffff;
-  --primary-foreground: #08080a;
-  --secondary: #16161a;
+  --primary-foreground: #050506;
+  --secondary: #141418;
   --secondary-foreground: #ffffff;
-  --muted: #16161a;
+  --muted: #141418;
   --muted-foreground: #9a9aa6;
-  --accent: #1a1a1f;
+  --accent: #18181d;
   --accent-foreground: #ffffff;
   --destructive: oklch(0.65 0.2 25);
   --border: rgba(255, 255, 255, 0.08);
@@ -54,9 +54,9 @@
   --ring: rgba(212, 175, 55, 0.35);
   --radius: 0.75rem;
 
-  --surface-0: #08080a;
-  --surface-1: #101013;
-  --surface-2: #151519;
+  --surface-0: #050506;
+  --surface-1: #0c0c0f;
+  --surface-2: #131317;
   --gold: #d4af37;
   --gold-soft: #e7cb73;
   --text-primary: #ffffff;
@@ -84,7 +84,7 @@
 
 /* Consistent editorial surface with subtle top sheen and gold hover highlight */
 .studio-card {
-  background: linear-gradient(180deg, #131317 0%, #0d0d10 100%);
+  background: linear-gradient(180deg, #101013 0%, #0a0a0c 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   transition:
@@ -128,7 +128,7 @@
 
 /* Featured card subtle gold rim at rest */
 .studio-card-featured {
-  background: linear-gradient(180deg, #161519 0%, #0e0d10 100%);
+  background: linear-gradient(180deg, #131216 0%, #0b0a0d 100%);
   border: 1px solid rgba(212, 175, 55, 0.28);
   position: relative;
   transition:
