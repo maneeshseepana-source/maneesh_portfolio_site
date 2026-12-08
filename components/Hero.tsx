@@ -39,15 +39,6 @@ export default function Hero() {
       id="home"
       className="relative w-full overflow-hidden bg-[#08080A] pt-12 pb-16 md:pt-16 md:pb-24"
     >
-      {/* Unified dark studio ambient lighting */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 58% 58% at 72% 40%, rgba(212,175,55,0.09), rgba(255,255,255,0.02) 48%, transparent 74%)",
-        }}
-      />
-
       <div className="relative z-10 max-w-[1120px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-10 lg:gap-10 items-center">
           {/* Left: Authoritative Editorial Copy + Anchored Telemetry */}
@@ -135,44 +126,38 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: Seamless Dark-Studio Portrait Stage (No harsh rectangular border) */}
+          {/* Right: Crisp Full-Resolution Studio Portrait Seamlessly Melted into #08080A */}
           <div
             className="animate-fade-up flex justify-center lg:justify-end"
             style={{ animationDelay: "140ms" }}
           >
             <div className="group relative w-full max-w-[440px]">
               <div className="relative aspect-[4/5] w-full overflow-hidden">
-                {/* Feathered radial mask melting portrait backdrop seamlessly into #08080A */}
-                <div
-                  className="relative w-full h-full"
-                  style={{
-                    maskImage:
-                      "radial-gradient(ellipse 84% 88% at 50% 44%, black 55%, transparent 98%)",
-                    WebkitMaskImage:
-                      "radial-gradient(ellipse 84% 88% at 50% 44%, black 55%, transparent 98%)",
-                  }}
-                >
-                  <Image
-                    src="/maneesh-studio.jpg"
-                    alt="Maneesh Seepana - B2B Demand Generation Strategist"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 440px"
-                    className="object-cover object-top brightness-[0.98] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                </div>
+                {/* Native-resolution studio image (unoptimized prevents downscale/JPEG pixelation) */}
+                <Image
+                  src="/maneesh-studio.jpg"
+                  alt="Maneesh Seepana - B2B Demand Generation Strategist"
+                  fill
+                  priority
+                  unoptimized
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
 
-                {/* Soft bottom vignette so blazer fades cleanly under glass bar */}
+                {/* 4-sided seamless fade into #08080A so zero box edge is ever visible */}
                 <div
-                  className="absolute inset-x-0 bottom-0 h-44 pointer-events-none"
+                  className="absolute inset-0 pointer-events-none"
                   style={{
-                    background:
-                      "linear-gradient(to top, #08080A 14%, rgba(8,8,10,0.68) 54%, transparent 100%)",
+                    background: [
+                      "linear-gradient(to top, #08080A 8%, rgba(8,8,10,0.72) 26%, transparent 50%)",
+                      "linear-gradient(to bottom, #08080A 0%, transparent 18%)",
+                      "linear-gradient(to right, #08080A 0%, transparent 22%)",
+                      "linear-gradient(to left, #08080A 0%, transparent 18%)",
+                    ].join(", "),
                   }}
                 />
 
-                {/* Quiet Floating Glass Signature & Live Channel Focus (No duplicate CTA) */}
-                <div className="absolute inset-x-3 bottom-2 rounded-xl bg-[#111115]/88 backdrop-blur-md border border-white/[0.1] group-hover:border-[#D4AF37]/30 transition-colors duration-300 px-4 py-3.5 z-10 shadow-[0_18px_45px_rgba(0,0,0,0.7)] flex items-center justify-between gap-4">
+                {/* Quiet Floating Glass Signature & Live Channel Focus */}
+                <div className="absolute inset-x-3 bottom-2 rounded-xl bg-[#111115]/90 backdrop-blur-md border border-white/[0.1] group-hover:border-[#D4AF37]/30 transition-colors duration-300 px-4 py-3.5 z-10 shadow-[0_18px_45px_rgba(0,0,0,0.7)] flex items-center justify-between gap-4">
                   <div>
                     <div className="font-serif text-[21px] text-white leading-tight tracking-[-0.01em]">
                       {frameworkTitle}
