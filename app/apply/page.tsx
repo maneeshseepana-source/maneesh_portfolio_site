@@ -236,9 +236,8 @@ function ApplyFormContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`group flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#050506] rounded-lg bg-white cursor-pointer btn-gold-hover ${
-                  isSubmitting ? "opacity-60 cursor-not-allowed" : ""
-                }`}
+                className={`group flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#050506] rounded-lg bg-white cursor-pointer btn-gold-hover ${isSubmitting ? "opacity-60 cursor-not-allowed" : ""
+                  }`}
               >
                 <span>{isSubmitting ? "Submitting..." : form.submit}</span>
                 {!isSubmitting && (
