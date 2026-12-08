@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { siteContent } from "../../data/siteContent";
 
@@ -27,11 +28,11 @@ const InputField = ({
   onChange,
 }: InputFieldProps) => {
   const inputClasses =
-    "bg-[#050507] border border-white/[0.1] rounded-xl px-4 py-3 text-[15px] text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-[#D4AF37]/70 focus:ring-1 focus:ring-[#D4AF37]/40 transition-all duration-200 w-full";
+    "bg-[#0B0B0E] border border-white/[0.1] rounded-lg px-4 py-3 text-[14px] text-white placeholder-zinc-600 hover:border-white/[0.2] focus:outline-none focus:border-[#D4AF37]/60 transition-colors duration-200 w-full";
 
   return (
     <div className="flex flex-col gap-2 w-full">
-      <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
+      <label className="text-[12px] font-medium text-zinc-400 tracking-[-0.01em]">
         {label}
       </label>
       {type === "textarea" ? (
@@ -59,14 +60,16 @@ const InputField = ({
   );
 };
 
-export default function ApplyPage() {
+function ApplyFormContent() {
+  const searchParams = useSearchParams();
+  const initialEmail = searchParams.get("email") ?? "";
   const { form, title, description } = siteContent.finalCta;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
-    email: "",
+    email: initialEmail,
     website: "",
     bottleneck: "",
   });
@@ -120,57 +123,47 @@ export default function ApplyPage() {
   };
 
   return (
-    <main className="min-h-[calc(100dvh-72px)] bg-[#050507] py-16 md:py-24 px-6 relative overflow-hidden flex flex-col items-center justify-center">
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 65% 45% at 50% 0%, rgba(212,175,55,0.1), transparent 70%)",
-        }}
-      />
-
+    <>
       <div className="relative max-w-2xl w-full mx-auto text-center flex flex-col items-center z-10 mb-10">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:text-white hover:border-white/[0.18] transition-colors font-mono text-[11px] uppercase tracking-[0.16em]"
+          className="inline-flex items-center gap-2 mb-8 px-3.5 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] text-zinc-400 hover:text-[#E7CB73] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[12px]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Home</span>
         </Link>
 
-        <h1 className="font-serif font-normal text-[40px] md:text-[54px] text-[#FAFAFA] mb-4 leading-[1.04] tracking-[-0.025em]">
+        <h1 className="font-serif font-normal text-[44px] md:text-[58px] text-white mb-4 leading-[1.02] tracking-[-0.03em]">
           {title.main}{" "}
-          <span className="block italic text-[#E7CB73] mt-1">
-            {title.highlight}
-          </span>
+          <span className="italic font-normal">{title.highlight}</span>
         </h1>
-        <p className="text-[16px] md:text-[17px] text-zinc-400 leading-[1.65] max-w-lg font-light">
+        <p className="text-[14px] md:text-[15px] text-zinc-400 leading-[1.6] max-w-md font-light">
           {description}
         </p>
       </div>
 
       <div className="w-full max-w-2xl relative z-10">
         {isSubmitted ? (
-          <div className="flex flex-col items-center gap-4 p-10 md:p-12 bg-[#09090D] border border-[#D4AF37]/35 rounded-2xl text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)] hairline-sheen-gold">
-            <div className="w-14 h-14 rounded-full bg-[#D4AF37] flex items-center justify-center mb-2 shadow-[0_0_30px_rgba(212,175,55,0.35)]">
-              <Check className="w-7 h-7 text-[#050507]" strokeWidth={2.5} />
+          <div className="studio-card flex flex-col items-center gap-4 p-10 md:p-12 rounded-2xl text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2">
+              <Check className="w-6 h-6 text-[#08080A]" strokeWidth={2.5} />
             </div>
-            <h3 className="font-serif font-normal text-3xl text-[#FAFAFA]">
+            <h3 className="font-serif font-normal text-3xl text-white">
               Application Received
             </h3>
-            <p className="text-zinc-400 text-[16px] mb-4 max-w-md font-light">
+            <p className="text-zinc-400 text-[14px] mb-4 max-w-md font-light">
               {form.success}
             </p>
             <Link
               href="/"
-              className="px-7 py-3 text-[14px] font-medium text-[#050507] rounded-full bg-white hover:bg-zinc-200 transition-colors"
+              className="px-6 py-2.5 text-[13px] font-medium text-[#08080A] rounded-md bg-white hover:bg-zinc-200 transition-colors"
             >
               Return Home
             </Link>
           </div>
         ) : (
           <form
-            className="bg-[#09090D] border border-white/[0.08] rounded-2xl p-7 md:p-10 text-left shadow-[0_24px_80px_rgba(0,0,0,0.65)] hairline-sheen relative overflow-hidden"
+            className="studio-card rounded-2xl p-7 md:p-10 text-left shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
             onSubmit={handleSubmit}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
@@ -227,22 +220,41 @@ export default function ApplyPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`group flex w-full md:w-auto items-center justify-center gap-2.5 px-7 py-3.5 text-[14px] font-medium text-[#050507] rounded-full bg-white hover:bg-zinc-200 transition-all cursor-pointer shadow-[0_0_25px_rgba(255,255,255,0.12)] ${
+                className={`group flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#08080A] rounded-md bg-white cursor-pointer btn-gold-hover ${
                   isSubmitting ? "opacity-60 cursor-not-allowed" : ""
                 }`}
               >
-                <span>{isSubmitting ? "Architecting..." : form.submit}</span>
+                <span>{isSubmitting ? "Submitting..." : form.submit}</span>
                 {!isSubmitting && (
-                  <ArrowUpRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    strokeWidth={2}
-                  />
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
                 )}
               </button>
             </div>
           </form>
         )}
       </div>
+    </>
+  );
+}
+
+export default function ApplyPage() {
+  return (
+    <main className="min-h-[calc(100dvh-100px)] bg-[#08080A] py-16 md:py-24 px-6 relative overflow-hidden flex flex-col items-center justify-center">
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 45% at 50% 0%, rgba(255,255,255,0.06), transparent 70%)",
+        }}
+      />
+
+      <Suspense
+        fallback={
+          <div className="text-zinc-400 text-[13px]">Loading application...</div>
+        }
+      >
+        <ApplyFormContent />
+      </Suspense>
     </main>
   );
 }

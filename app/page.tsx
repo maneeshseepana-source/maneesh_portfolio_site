@@ -1,11 +1,11 @@
 import Hero from "@/components/Hero";
 import WhatDemandDelivers from "@/components/WhatDemandDelivers";
-import WhoItsFor from "@/components/WhoItsFor";
 import ServiceCards from "@/components/ServiceCards";
-import WhatMakesDifferent from "@/components/WhatMakesDifferent";
 import ProcessTimeline from "@/components/ProcessTimeline";
-import FinalCTA from "@/components/FinalCTA";
+import WhoItsFor from "@/components/WhoItsFor";
+import WhatMakesDifferent from "@/components/WhatMakesDifferent";
 import FAQ from "@/components/FAQ";
+import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -16,10 +16,10 @@ export default function Home() {
       <main>
         <Hero />
         <WhatDemandDelivers />
-        <WhatMakesDifferent />
+        <ServiceCards />
         <ProcessTimeline />
         <WhoItsFor />
-        <ServiceCards />
+        <WhatMakesDifferent />
         <FAQ />
         <FinalCTA />
       </main>

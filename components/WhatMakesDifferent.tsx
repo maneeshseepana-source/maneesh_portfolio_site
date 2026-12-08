@@ -1,120 +1,235 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Check, X } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { Check, ChevronDown, ShieldCheck, X } from "lucide-react";
 import { siteContent } from "../data/siteContent";
+import Reveal from "./Reveal";
 
 export default function WhatMakesDifferent() {
-  const { title, mostAgencies, myDemandEngine } = siteContent.whatMakesDifferent;
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const {
+    accordionTitle,
+    accordionSubtitle,
+    pillars,
+    comparisonTitle,
+    mostAgencies,
+    myDemandEngine,
+  } = siteContent.whatMakesDifferent;
 
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") {
-      requestAnimationFrame(() => setIsVisible(true));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -80px 0px" }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activePillar = pillars[activeIndex] ?? pillars[0];
 
   return (
     <section
-      id="about"
-      ref={sectionRef}
-      className="py-20 md:py-28 px-6 border-t border-white/[0.07] bg-[#050507] relative overflow-hidden"
+      id="differentiation"
+      className="py-20 md:py-28 px-6 bg-[#08080A] relative overflow-hidden"
     >
-      <div
-        className={`max-w-6xl mx-auto relative z-10 transition-all duration-700 ${
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-        }`}
-      >
-        <div className="max-w-3xl mb-14">
-          <span className="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] mb-4">
-            Strategic Differentiation
-          </span>
-          <h2 className="font-serif font-normal text-[38px] md:text-[50px] text-[#FAFAFA] leading-[1.05] tracking-[-0.025em] text-balance">
-            {title}
-          </h2>
+      <div className="max-w-6xl mx-auto">
+        {/* PART A: Interactive Split Diagram + Accordion */}
+        <div className="mb-24 md:mb-32">
+          <Reveal>
+            <div className="text-center max-w-2xl mx-auto mb-14">
+              <h2 className="font-serif font-normal text-[44px] md:text-[58px] text-white leading-[0.98] tracking-[-0.03em] mb-4">
+                {accordionTitle.main}{" "}
+                <span className="italic font-normal">
+                  {accordionTitle.highlight}
+                </span>
+              </h2>
+              <p className="text-[14px] md:text-[15px] text-zinc-400 leading-[1.6] font-light max-w-lg mx-auto">
+                {accordionSubtitle}
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-start">
+            {/* Left: Dynamic Architectural Node Diagram */}
+            <Reveal delay={80}>
+              <div className="studio-card rounded-2xl p-6 md:p-8 min-h-[340px] flex flex-col justify-between overflow-hidden">
+                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                  <span className="text-[#E7CB73]/90">{activePillar.code}</span>
+                  <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    {activePillar.status}
+                  </span>
+                </div>
+
+                {/* Animated hub & nodes when switching accordion item */}
+                <div
+                  key={activePillar.code}
+                  className="my-auto py-6 flex flex-col items-center animate-fade-up"
+                  style={{ animationDuration: "380ms" }}
+                >
+                  <div className="px-4 py-2 rounded-lg bg-[#1A1A20] border border-white/[0.12] text-[12px] font-medium text-white shadow-lg mb-4">
+                    Qualified Pipeline
+                  </div>
+
+                  <div className="w-px h-5 bg-gradient-to-b from-white/20 to-[#D4AF37]/50" />
+
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-[#08080A] text-[12px] font-medium shadow-[0_0_25px_rgba(212,175,55,0.18)] mb-4">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span className="font-serif text-[14px]">Maneesh</span>
+                    <span className="text-zinc-600">·</span>
+                    <span>Demand Engine</span>
+                  </div>
+
+                  <div className="w-48 h-px bg-white/[0.12] mb-4" />
+
+                  <div className="grid grid-cols-3 gap-2.5 w-full">
+                    {activePillar.nodes.map((node) => (
+                      <div
+                        key={node}
+                        className="rounded-lg bg-[#0B0B0F] border border-white/[0.08] hover:border-[#D4AF37]/35 transition-colors px-2.5 py-2.5 text-center"
+                      >
+                        <div className="text-[11px] font-medium text-zinc-200">
+                          {node}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="text-[11px] text-zinc-500 text-center">
+                  {activePillar.title}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Right: Hairline-Divided Interactive Accordion */}
+            <Reveal delay={140}>
+              <div className="divide-y divide-white/[0.09] border-b border-white/[0.09]">
+                {pillars.map((pillar, idx) => {
+                  const isOpen = idx === activeIndex;
+                  return (
+                    <div
+                      key={pillar.title}
+                      className={`transition-colors duration-200 ${
+                        isOpen ? "bg-white/[0.015]" : "hover:bg-white/[0.01]"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-expanded={isOpen}
+                        className="w-full py-5 px-2 flex items-center justify-between text-left gap-4 cursor-pointer group"
+                      >
+                        <span
+                          className={`text-[15px] font-medium transition-colors duration-200 ${
+                            isOpen
+                              ? "text-[#E7CB73]"
+                              : "text-zinc-300 group-hover:text-[#E7CB73]"
+                          }`}
+                        >
+                          {pillar.title}
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 shrink-0 transition-all duration-300 ${
+                            isOpen
+                              ? "rotate-180 text-[#E7CB73]"
+                              : "text-zinc-400 group-hover:text-[#E7CB73]"
+                          }`}
+                        />
+                      </button>
+
+                      <div
+                        className={`grid transition-all duration-300 ease-out ${
+                          isOpen
+                            ? "grid-rows-[1fr] opacity-100 pb-5"
+                            : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden px-2">
+                          <p className="text-[13px] md:text-[14px] text-zinc-400 leading-[1.65] font-light pr-6">
+                            {pillar.description}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </Reveal>
+          </div>
         </div>
 
-        {/* 1px shared-border architectural comparison matrix */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
-          {/* Most Agencies */}
-          <div className="bg-[#07070A] p-8 md:p-11 flex flex-col">
-            <div className="flex items-center justify-between pb-6 mb-8 border-b border-white/[0.07]">
-              <h3 className="font-mono text-[12px] uppercase tracking-[0.18em] text-zinc-400">
-                {mostAgencies.title}
-              </h3>
-              <span className="w-2 h-2 rounded-full bg-zinc-700" />
+        {/* PART B: Open 2-Column Comparison */}
+        <Reveal>
+          <div>
+            <div className="max-w-lg mb-8">
+              <h2 className="font-serif font-normal text-[36px] md:text-[46px] text-white leading-[1.06] tracking-[-0.025em]">
+                <span className="italic font-normal">
+                  {comparisonTitle.highlight}
+                </span>{" "}
+                {comparisonTitle.main}
+              </h2>
             </div>
 
-            <ul className="flex flex-col gap-7">
-              {mostAgencies.items.map((point) => (
-                <li key={point.title} className="flex items-start gap-4 group">
-                  <div className="mt-0.5 w-7 h-7 rounded-lg bg-white/[0.03] border border-white/[0.07] flex items-center justify-center shrink-0 text-zinc-500 group-hover:text-zinc-300 transition-colors">
-                    <X className="w-3.5 h-3.5" strokeWidth={2} />
-                  </div>
-                  <div>
-                    <h4 className="text-[16px] font-medium text-zinc-300 tracking-[-0.01em] mb-1">
-                      {point.title}
-                    </h4>
-                    <p className="text-[14px] md:text-[15px] text-zinc-500 leading-relaxed">
-                      {point.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <div className="border-t border-white/[0.09] pt-10 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+              {/* Left Column: Most Agencies */}
+              <div className="flex flex-col">
+                <div className="text-[13px] font-medium text-zinc-300 mb-2">
+                  {mostAgencies.title}
+                </div>
+                <div className="font-serif text-[38px] text-zinc-400 leading-none mb-3">
+                  {mostAgencies.subtitle}
+                </div>
+                <p className="text-[13px] text-zinc-500 leading-relaxed max-w-sm mb-6 font-light">
+                  {mostAgencies.description}
+                </p>
 
-          {/* My Demand Engine */}
-          <div className="bg-[#0B0B10] p-8 md:p-11 flex flex-col relative hairline-sheen-gold overflow-hidden">
-            <div
-              className="absolute -top-24 -right-24 w-64 h-64 rounded-full pointer-events-none blur-[80px]"
-              style={{ background: "rgba(212, 175, 55, 0.1)" }}
-            />
+                <Link
+                  href={mostAgencies.ctaHref}
+                  className="w-full max-w-sm inline-flex items-center justify-center py-2.5 px-5 rounded-full border border-white/[0.16] text-[13px] text-zinc-300 hover:text-[#E7CB73] hover:border-[#D4AF37]/45 transition-all duration-200 mb-8"
+                >
+                  {mostAgencies.ctaText}
+                </Link>
 
-            <div className="relative z-10 flex items-center justify-between pb-6 mb-8 border-b border-white/[0.08]">
-              <h3 className="font-mono text-[12px] uppercase tracking-[0.18em] text-[#E7CB73]">
-                {myDemandEngine.title}
-              </h3>
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-50" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#D4AF37]" />
-              </span>
+                <ul className="space-y-3">
+                  {mostAgencies.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[13px] text-zinc-400 font-light"
+                    >
+                      <X className="w-3.5 h-3.5 text-zinc-600 mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Right Column: My Demand Engine */}
+              <div className="flex flex-col">
+                <div className="text-[13px] font-medium text-[#E7CB73] mb-2">
+                  {myDemandEngine.title}
+                </div>
+                <div className="font-serif text-[38px] text-slash-gold leading-none mb-3">
+                  {myDemandEngine.subtitle}
+                </div>
+                <p className="text-[13px] text-zinc-400 leading-relaxed max-w-sm mb-6 font-light">
+                  {myDemandEngine.description}
+                </p>
+
+                <Link
+                  href={myDemandEngine.ctaHref}
+                  className="w-full max-w-sm inline-flex items-center justify-center py-2.5 px-5 rounded-full bg-white text-[#08080A] text-[13px] font-medium btn-gold-hover mb-8"
+                >
+                  {myDemandEngine.ctaText}
+                </Link>
+
+                <ul className="space-y-3">
+                  {myDemandEngine.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[13px] text-zinc-200 font-light group"
+                    >
+                      <Check className="w-3.5 h-3.5 text-[#E7CB73] mt-0.5 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-
-            <ul className="relative z-10 flex flex-col gap-7">
-              {myDemandEngine.items.map((point) => (
-                <li key={point.title} className="flex items-start gap-4 group">
-                  <div className="mt-0.5 w-7 h-7 rounded-lg bg-[#D4AF37]/12 border border-[#D4AF37]/35 flex items-center justify-center shrink-0 text-[#E7CB73] transition-transform duration-200 group-hover:scale-105">
-                    <Check className="w-3.5 h-3.5" strokeWidth={2.25} />
-                  </div>
-                  <div>
-                    <h4 className="text-[16px] font-medium text-white tracking-[-0.01em] mb-1">
-                      {point.title}
-                    </h4>
-                    <p className="text-[14px] md:text-[15px] text-zinc-300 leading-relaxed font-light">
-                      {point.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

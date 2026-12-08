@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import AnnouncementBar from "@/components/AnnouncementBar";
 import Header from "@/components/Header";
 
 const inter = Inter({
@@ -23,12 +24,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Maneesh Seepana - B2B Demand Generation Strategist",
+  title: "Maneesh Seepana — B2B Demand Generation Strategist",
   description:
     "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
   metadataBase: new URL("https://maneeshseepana.com"),
   openGraph: {
-    title: "Maneesh Seepana - B2B Demand Generation Strategist",
+    title: "Maneesh Seepana — B2B Demand Generation Strategist",
     description:
       "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
     type: "website",
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maneesh Seepana - B2B Demand Generation Strategist",
+    title: "Maneesh Seepana — B2B Demand Generation Strategist",
     description:
       "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
     images: ["/og-image.jpg"],
@@ -54,8 +55,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#050507] text-[#F4F4F5] font-sans antialiased selection:bg-[#D4AF37]/30 selection:text-white`}
+        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#08080A] text-white font-sans antialiased selection:bg-white/20 selection:text-white`}
       >
+        <AnnouncementBar />
         <Header />
         {children}
       </body>

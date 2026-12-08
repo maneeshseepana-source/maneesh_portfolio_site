@@ -3,7 +3,8 @@ import { FaLinkedin, FaInstagram, FaEnvelope, FaYoutube } from "react-icons/fa";
 import { siteContent } from "../data/siteContent";
 
 export default function Footer() {
-  const { biography, columns, social, copyright } = siteContent.footer;
+  const { biography, columns, social, disclosures, copyright } =
+    siteContent.footer;
 
   const getSocialIcon = (iconName: string) => {
     switch (iconName.toLowerCase()) {
@@ -21,47 +22,63 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#050507] border-t border-white/[0.08] pt-20 pb-10 px-6">
+    <footer className="bg-[#08080A] border-t border-white/[0.08] pt-16 pb-12 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
-          <div className="md:col-span-1">
-            <div className="flex items-center gap-2.5 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-              <span className="font-medium text-[#FAFAFA] text-[17px] tracking-[-0.02em]">
-                {biography.name}
-              </span>
-            </div>
-            <p className="text-zinc-400 text-[14px] leading-relaxed font-light max-w-xs">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-14">
+          <div className="col-span-2 md:col-span-1">
+            <Link
+              href="/"
+              className="inline-block font-serif text-[24px] tracking-[-0.03em] text-white hover:text-[#E7CB73] transition-colors duration-200 mb-3"
+            >
+              {biography.name}
+            </Link>
+            <p className="text-zinc-500 text-[12px] leading-relaxed font-light max-w-[200px]">
               {biography.role}
             </p>
           </div>
 
           {columns.map((column) => (
             <div key={column.title}>
-              <h3 className="font-mono text-zinc-500 uppercase tracking-[0.18em] text-[11px] mb-5">
+              <h3 className="text-zinc-200 font-medium text-[12px] mb-4 tracking-[-0.01em]">
                 {column.title}
               </h3>
-              <ul className="flex flex-col gap-3.5 text-[14px] text-zinc-400">
-                {column.links.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="hover:text-white transition-colors"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
+              <ul className="flex flex-col gap-2.5 text-[12px] text-zinc-500">
+                {column.links.map((link) => {
+                  const isExternal =
+                    link.href.startsWith("http") ||
+                    link.href.startsWith("mailto:");
+                  return (
+                    <li key={link.name}>
+                      {isExternal ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#E7CB73] transition-colors duration-200"
+                        >
+                          {link.name}
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="hover:text-[#E7CB73] transition-colors duration-200"
+                        >
+                          {link.name}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
         </div>
 
-        <div className="border-t border-white/[0.07] pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-zinc-500 text-[13px]">
+        <div className="border-t border-white/[0.08] pt-6 pb-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-zinc-500 text-[12px]">
             &copy; {new Date().getFullYear()} {copyright}
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             {social.map((item) => (
               <a
                 key={item.name}
@@ -69,12 +86,20 @@ export default function Footer() {
                 aria-label={item.name}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-white/[0.08] bg-white/[0.02] flex items-center justify-center text-zinc-400 hover:text-[#E7CB73] hover:border-[#D4AF37]/40 transition-colors"
+                className="text-zinc-400 hover:text-[#E7CB73] hover:-translate-y-0.5 transition-all duration-200"
               >
                 {getSocialIcon(item.icon)}
               </a>
             ))}
           </div>
+        </div>
+
+        <div className="border-t border-white/[0.06] pt-6 space-y-2.5">
+          {disclosures.map((line) => (
+            <p key={line} className="text-[11px] text-zinc-600 leading-relaxed">
+              {line}
+            </p>
+          ))}
         </div>
       </div>
     </footer>
