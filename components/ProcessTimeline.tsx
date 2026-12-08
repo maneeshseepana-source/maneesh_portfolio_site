@@ -330,21 +330,27 @@ export default function ProcessTimeline() {
               <span>{quote.role}</span>
             </div>
 
-            <div className="py-10 px-6 rounded-2xl bg-slash-gold-glow">
-              <p className="font-serif text-[26px] md:text-[32px] text-white tracking-[-0.02em] mb-8">
-                {metricsHeading}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 md:gap-16 max-w-xl mx-auto">
-                {metrics.map((metric) => (
-                  <div key={metric.label} className="text-center">
-                    <div className="text-[42px] md:text-[52px] font-medium text-slash-gold tracking-[-0.03em] leading-none mb-2.5">
-                      {metric.value}
+            <div className="py-10 px-8 rounded-2xl bg-slash-gold-glow">
+              <div className="flex flex-col md:flex-row items-center md:items-center justify-between gap-8 md:gap-12 max-w-4xl mx-auto">
+                <h3 className="font-serif text-[30px] md:text-[38px] text-white tracking-[-0.02em] leading-none text-center md:text-left shrink-0">
+                  {metricsHeading}
+                </h3>
+
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-end gap-12 md:gap-16">
+                  {metrics.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="text-center md:text-left"
+                    >
+                      <div className="text-[40px] md:text-[48px] font-medium text-slash-gold tracking-[-0.03em] leading-none mb-2">
+                        {metric.value}
+                      </div>
+                      <div className="text-[13px] text-zinc-400">
+                        {metric.label}
+                      </div>
                     </div>
-                    <div className="text-[13px] text-zinc-400">
-                      {metric.label}
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </div>
