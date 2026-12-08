@@ -38,14 +38,14 @@ export const siteContent = {
   hero: {
     eyebrow: "B2B Demand Generation Strategist",
     title: {
-      main: "Architect",
-      highlight: "predictable",
-      suffix: "demand",
+      main: "Let's Build Your Next",
+      highlight: "$1M Sales Pipeline.",
+      suffix: "",
     },
     description:
-      "I design structured demand systems that turn content, search, and storytelling into qualified pipeline, category authority, and compounding growth.",
-    emailPlaceholder: "What's your work email?",
-    ctaText: "Get Started",
+      "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated growth strategies across paid acquisition, search, content and distribution.",
+    ctaText: "Book a Call",
+    ctaHref: "/apply",
     secondaryLinkText: "Explore demand systems",
     secondaryLinkHref: "#services",
     capabilitiesLabel:
@@ -58,8 +58,14 @@ export const siteContent = {
       "Pipeline Capture",
       "Category Leadership",
     ],
-    frameworkTitle: "The Demand Engine",
-    frameworkSubtitle: "Four interconnected pillars behind qualified pipeline",
+    portraitChannels: [
+      "Paid Acquisition",
+      "Buyer-Intent Search",
+      "Content Systems",
+      "Distribution",
+    ],
+    frameworkTitle: "Maneesh Seepana",
+    frameworkSubtitle: "B2B Demand Generation Strategist",
     journeyPillars: [
       {
         title: "Positioning Depth",

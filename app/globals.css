@@ -224,15 +224,180 @@
   }
 }
 
+@keyframes circuit-pulse-right {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes circuit-pulse-left {
+  0% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes soft-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes sheen-sweep-loop {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  55% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes timeline-beam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+}
+
+@keyframes chevron-wave {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+}
+
 .animate-fade-up {
   animation: fade-up-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-circuit-right {
+  animation: circuit-pulse-right 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-circuit-left {
+  animation: circuit-pulse-left 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-soft-breathe {
+  animation: soft-breathe 4s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-sheen-loop {
+  animation: sheen-sweep-loop 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-timeline-beam {
+  animation: timeline-beam 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-chevron-wave {
+  animation: chevron-wave 1.8s ease-in-out infinite;
+}
+
+/* Metallic card finishes for Category Leader Blueprint */
+.card-metallic-obsidian {
+  background: linear-gradient(135deg, #1d1d22 0%, #0d0d10 55%, #070709 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.card-metallic-gold {
+  background: linear-gradient(135deg, #ebd08c 0%, #c69f48 48%, #7d5d1e 100%);
+  border: 1px solid rgba(245, 224, 163, 0.45);
+}
+
+.card-metallic-silver {
+  background: linear-gradient(135deg, #ededf0 0%, #a5a5ae 52%, #595962 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Subtle diagonal ribbed backdrop for the metallic strategy cards */
+.ribbed-obsidian-bg {
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 7px
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-fade-up {
+  .animate-fade-up,
+  .animate-circuit-right,
+  .animate-circuit-left,
+  .animate-soft-breathe,
+  .animate-float-gentle,
+  .animate-sheen-loop,
+  .animate-timeline-beam,
+  .animate-chevron-wave {
     animation: none !important;
   }
   .studio-card,

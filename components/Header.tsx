@@ -33,7 +33,7 @@ export default function Header() {
     >
       <div className="max-w-[1120px] mx-auto px-6 h-16 flex items-center justify-between">
         <Link href="/" className="relative z-50 flex items-center group">
-          <span className="font-serif text-[23px] tracking-[-0.03em] text-white group-hover:text-[#E7CB73] transition-colors duration-200 font-normal">
+          <span className="font-serif text-[22px] tracking-[0.01em] text-white group-hover:text-[#E7CB73] transition-colors duration-200 font-normal">
             {logo}
           </span>
         </Link>
