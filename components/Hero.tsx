@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowUpRight, FiCalendar, FiLayers, FiTrendingUp } from "react-icons/fi";
+import { FiArrowUpRight, FiAward, FiCalendar, FiTrendingUp } from "react-icons/fi";
 import { siteContent } from "../data/siteContent";
 
 export default function Hero() {
@@ -47,7 +47,7 @@ export default function Hero() {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full overflow-hidden bg-[#050506] pt-6 pb-16 md:pt-8 md:pb-20 lg:min-h-[calc(100dvh-110px)] flex flex-col justify-center"
+      className="relative w-full overflow-hidden bg-[#050506] pt-6 pb-10 md:pt-8 md:pb-14 flex flex-col justify-center"
     >
       {/* Subtle cursor-reactive studio light */}
       <div
@@ -132,26 +132,43 @@ export default function Hero() {
                 }}
               />
 
-              {/* Subtle compact floating pill - upper left clear of face & shoulders */}
+              {/* Subtle compact concentric circles behind portrait */}
+              <div className="hidden sm:block absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] rounded-full border border-white/[0.045] pointer-events-none" />
+              <div className="hidden sm:block absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[330px] h-[330px] rounded-full border border-[#D4AF37]/[0.06] pointer-events-none" />
+
+              {/* Compact floating micro-tag tucked cleanly outside left shoulder */}
               <div
                 style={{
-                  transform: `translate3d(${parallax.x * 0.35}px, ${parallax.y * 0.25}px, 0)`,
+                  transform: `translate3d(${parallax.x * 0.3}px, ${parallax.y * 0.2}px, 0)`,
                 }}
-                className="hidden sm:inline-flex absolute top-6 left-0 z-20 items-center gap-2 px-3 py-1.5 rounded-full bg-[#0C0C10]/85 backdrop-blur-md border border-white/[0.08] text-[11px] text-zinc-300"
+                className="hidden sm:block absolute top-[54%] left-0 lg:-left-2 z-20"
               >
-                <FiTrendingUp className="w-3.5 h-3.5 text-[#E7CB73]" />
-                <span>Paid &amp; Search</span>
+                <div className="animate-float-gentle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0B0E]/90 backdrop-blur-md border border-white/[0.1] hover:border-[#D4AF37]/40 transition-colors">
+                  <FiTrendingUp className="w-3 h-3 text-[#E7CB73] shrink-0" />
+                  <span className="text-[10px] whitespace-nowrap">
+                    <strong className="text-[#E7CB73] font-semibold">$1M+</strong>{" "}
+                    <span className="text-zinc-300">Pipeline</span>
+                  </span>
+                </div>
               </div>
 
-              {/* Subtle compact floating pill - upper right clear of face & shoulders */}
+              {/* Compact floating micro-tag tucked cleanly outside right shoulder */}
               <div
                 style={{
-                  transform: `translate3d(${parallax.x * -0.3}px, ${parallax.y * 0.25}px, 0)`,
+                  transform: `translate3d(${parallax.x * -0.25}px, ${parallax.y * 0.2}px, 0)`,
                 }}
-                className="hidden sm:inline-flex absolute top-14 right-0 z-20 items-center gap-2 px-3 py-1.5 rounded-full bg-[#0C0C10]/85 backdrop-blur-md border border-white/[0.08] text-[11px] text-zinc-300"
+                className="hidden sm:block absolute top-[41%] right-0 lg:-right-2 z-20"
               >
-                <FiLayers className="w-3.5 h-3.5 text-[#E7CB73]" />
-                <span>Content &amp; Distribution</span>
+                <div
+                  className="animate-float-gentle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0B0E]/90 backdrop-blur-md border border-white/[0.1] hover:border-[#D4AF37]/40 transition-colors"
+                  style={{ animationDelay: "1.6s" }}
+                >
+                  <FiAward className="w-3 h-3 text-[#E7CB73] shrink-0" />
+                  <span className="text-[10px] whitespace-nowrap">
+                    <strong className="text-[#E7CB73] font-semibold">$44.5K+</strong>{" "}
+                    <span className="text-zinc-300">ARR</span>
+                  </span>
+                </div>
               </div>
 
               {/* Outer horizontal mask feathers left & right cropped sleeves seamlessly */}
@@ -190,19 +207,19 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Simple, Elegant Single-Row Signature Pill */}
+              {/* Balanced signature pill */}
               <div
                 style={{
-                  transform: `translate3d(${parallax.x * 0.35}px, ${parallax.y * 0.25}px, 0)`,
+                  transform: `translate3d(${parallax.x * 0.3}px, ${parallax.y * 0.2}px, 0)`,
                 }}
-                className="absolute left-1/2 -translate-x-1/2 bottom-0 z-10 inline-flex items-center gap-4 px-6 py-3 rounded-full bg-[#0C0C0F]/95 backdrop-blur-md border border-white/[0.1] group-hover:border-[#D4AF37]/40 transition-colors duration-300 whitespace-nowrap"
+                className="absolute left-1/2 -translate-x-1/2 bottom-0 z-10 inline-flex items-center gap-3.5 px-5 py-2.5 rounded-full bg-[#0C0C0F]/95 backdrop-blur-md border border-white/[0.1] group-hover:border-[#D4AF37]/40 transition-colors duration-300 whitespace-nowrap"
               >
-                <span className="font-serif text-[20px] text-white leading-none tracking-[0.01em]">
+                <span className="font-serif text-[19px] text-white leading-none tracking-[0.01em]">
                   {frameworkTitle}
                 </span>
-                <span className="h-4 w-px bg-white/[0.14]" />
+                <span className="h-3.5 w-px bg-white/[0.14]" />
                 <span className="text-[13px] font-medium text-[#E7CB73]">
-                  $1M+ Pipeline Influenced
+                  B2B SaaS &amp; AI
                 </span>
               </div>
             </div>
