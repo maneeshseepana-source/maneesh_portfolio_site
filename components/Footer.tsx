@@ -23,7 +23,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#08080A] border-t border-white/[0.08] pt-16 pb-12 px-6">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1120px] mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-14">
           <div className="col-span-2 md:col-span-1">
             <Link
@@ -32,7 +32,7 @@ export default function Footer() {
             >
               {biography.name}
             </Link>
-            <p className="text-zinc-500 text-[12px] leading-relaxed font-light max-w-[200px]">
+            <p className="text-zinc-500 text-[12px] leading-relaxed max-w-[200px]">
               {biography.role}
             </p>
           </div>
@@ -86,7 +86,7 @@ export default function Footer() {
                 aria-label={item.name}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-[#E7CB73] hover:-translate-y-0.5 transition-all duration-200"
+                className="text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
               >
                 {getSocialIcon(item.icon)}
               </a>

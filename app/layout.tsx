@@ -24,12 +24,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Maneesh Seepana — B2B Demand Generation Strategist",
+  title: "Maneesh Seepana - B2B Demand Generation Strategist",
   description:
     "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
   metadataBase: new URL("https://maneeshseepana.com"),
   openGraph: {
-    title: "Maneesh Seepana — B2B Demand Generation Strategist",
+    title: "Maneesh Seepana - B2B Demand Generation Strategist",
     description:
       "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
     type: "website",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maneesh Seepana — B2B Demand Generation Strategist",
+    title: "Maneesh Seepana - B2B Demand Generation Strategist",
     description:
       "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
     images: ["/og-image.jpg"],

@@ -17,7 +17,7 @@ export const siteContent = {
     href: "/apply",
   },
   header: {
-    logo: "Maneesh",
+    logo: "Maneesh Seepana",
     fullName: "Maneesh Seepana",
     navLinks: [
       { name: "Philosophy", href: "/#philosophy" },
@@ -122,7 +122,7 @@ export const siteContent = {
     subtitle:
       "Buyer-intent search architecture, executive thought leadership, and conversion systems built to fuel compounding B2B pipeline.",
     footnote:
-      "Strict Category Exclusivity: Maneesh works with only one company per competitive category, maintaining 1-year protection against direct competitor engagements.",
+      "Strict Category Exclusivity: Maneesh Seepana works with only one company per competitive category, maintaining 1-year protection against direct competitor engagements.",
     items: [
       {
         title: "Pipeline Accelerator System",
@@ -266,10 +266,10 @@ export const siteContent = {
       ctaText: "Explore Process",
       ctaHref: "#process",
       items: [
-        "Vanity metrics — focus on traffic and clicks instead of sales conversations",
-        "Siloed execution — treating SEO, content, and storytelling as separate channels",
-        "Task vendors — random acts of marketing without a unifying strategy",
-        "Zero category protection — working with your direct competitors",
+        "Vanity metrics - focus on traffic and clicks instead of sales conversations",
+        "Siloed execution - treating SEO, content, and storytelling as separate channels",
+        "Task vendors - random acts of marketing without a unifying strategy",
+        "Zero category protection - working with your direct competitors",
       ],
     },
     myDemandEngine: {
@@ -280,10 +280,10 @@ export const siteContent = {
       ctaText: "Get Started",
       ctaHref: "/apply",
       items: [
-        "Pipeline & revenue — demand mapped directly to measurable sales outcomes",
-        "Integrated narrative — search, content, and positioning fused into one system",
-        "Compounding leverage — repeatable growth engines built for long-term ROI",
-        "1-year exclusivity — dedicated protection in your competitive category",
+        "Pipeline & revenue - demand mapped directly to measurable sales outcomes",
+        "Integrated narrative - search, content, and positioning fused into one system",
+        "Compounding leverage - repeatable growth engines built for long-term ROI",
+        "1-year exclusivity - dedicated protection in your competitive category",
       ],
     },
   },
@@ -351,7 +351,7 @@ export const siteContent = {
   },
   footer: {
     biography: {
-      name: "Maneesh",
+      name: "Maneesh Seepana",
       fullName: "Maneesh Seepana",
       role: "B2B Demand Generation Strategist building predictable revenue pipelines for SaaS & AI teams.",
     },
@@ -424,7 +424,7 @@ export const siteContent = {
     ],
     disclosures: [
       "1. Strategic partnerships are reviewed personally by Maneesh Seepana. Only aligned B2B SaaS, AI, and founder-led technology teams with validated traction are onboarded.",
-      "2. Category Exclusivity Policy: Maneesh commits to a strict 1-year non-compete policy against direct competitors of active strategic partners.",
+      "2. Category Exclusivity Policy: Maneesh Seepana commits to a strict 1-year non-compete policy against direct competitors of active strategic partners.",
       "3. Typical traction timelines (60–90 days for initial pipeline signals; 6–12 months for compounding organic and authority leverage) vary by category maturity and sales motion.",
     ],
     copyright: "Maneesh Seepana. All rights reserved.",

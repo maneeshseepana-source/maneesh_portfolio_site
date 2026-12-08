@@ -63,6 +63,8 @@ const InputField = ({
 function ApplyFormContent() {
   const searchParams = useSearchParams();
   const initialEmail = searchParams.get("email") ?? "";
+  const selectedSystem = searchParams.get("system") ?? "";
+
   const { form, title, description } = siteContent.finalCta;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -71,7 +73,9 @@ function ApplyFormContent() {
     lastName: "",
     email: initialEmail,
     website: "",
-    bottleneck: "",
+    bottleneck: selectedSystem
+      ? `Interested in: ${selectedSystem}\n\n`
+      : "",
   });
 
   const handleChange = (
@@ -87,6 +91,7 @@ function ApplyFormContent() {
     const payload = {
       access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
       ...formData,
+      selectedSystem: selectedSystem || undefined,
       subject: `New Strategy Application from ${formData.firstName} ${formData.lastName}`,
     };
 
@@ -127,45 +132,56 @@ function ApplyFormContent() {
       <div className="relative max-w-2xl w-full mx-auto text-center flex flex-col items-center z-10 mb-10">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 mb-8 px-3.5 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] text-zinc-400 hover:text-[#E7CB73] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[12px]"
+          className="inline-flex items-center gap-2 mb-8 px-3.5 py-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] text-zinc-400 hover:text-[#E7CB73] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[12px]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Home</span>
         </Link>
 
-        <h1 className="font-serif font-normal text-[44px] md:text-[58px] text-white mb-4 leading-[1.02] tracking-[-0.03em]">
+        <h1 className="font-serif font-normal text-[44px] md:text-[56px] text-white mb-4 leading-[1.02] tracking-[-0.03em]">
           {title.main}{" "}
-          <span className="italic font-normal">{title.highlight}</span>
+          <span className="italic font-normal text-slash-gold">
+            {title.highlight}
+          </span>
         </h1>
-        <p className="text-[14px] md:text-[15px] text-zinc-400 leading-[1.6] max-w-md font-light">
+        <p className="text-[15px] text-zinc-400 leading-[1.6] max-w-md">
           {description}
         </p>
       </div>
 
       <div className="w-full max-w-2xl relative z-10">
         {isSubmitted ? (
-          <div className="studio-card flex flex-col items-center gap-4 p-10 md:p-12 rounded-2xl text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+          <div className="studio-card-featured flex flex-col items-center gap-4 p-10 md:p-12 rounded-xl text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
             <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2">
               <Check className="w-6 h-6 text-[#08080A]" strokeWidth={2.5} />
             </div>
             <h3 className="font-serif font-normal text-3xl text-white">
               Application Received
             </h3>
-            <p className="text-zinc-400 text-[14px] mb-4 max-w-md font-light">
+            <p className="text-zinc-400 text-[14px] mb-4 max-w-md">
               {form.success}
             </p>
             <Link
               href="/"
-              className="px-6 py-2.5 text-[13px] font-medium text-[#08080A] rounded-md bg-white hover:bg-zinc-200 transition-colors"
+              className="px-6 py-2.5 text-[13px] font-medium text-[#08080A] rounded-lg bg-white btn-gold-hover"
             >
               Return Home
             </Link>
           </div>
         ) : (
           <form
-            className="studio-card rounded-2xl p-7 md:p-10 text-left shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+            className="studio-card rounded-xl p-7 md:p-10 text-left shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
             onSubmit={handleSubmit}
           >
+            {selectedSystem && (
+              <div className="mb-6 pb-5 border-b border-white/[0.08] flex items-center justify-between text-[12px]">
+                <span className="text-zinc-400">Selected System</span>
+                <span className="text-[#E7CB73] font-medium">
+                  {selectedSystem}
+                </span>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
               <InputField
                 label={form.fields.firstName.label}
@@ -220,7 +236,7 @@ function ApplyFormContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`group flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#08080A] rounded-md bg-white cursor-pointer btn-gold-hover ${
+                className={`group flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#08080A] rounded-lg bg-white cursor-pointer btn-gold-hover ${
                   isSubmitting ? "opacity-60 cursor-not-allowed" : ""
                 }`}
               >
@@ -244,7 +260,7 @@ export default function ApplyPage() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 65% 45% at 50% 0%, rgba(255,255,255,0.06), transparent 70%)",
+            "radial-gradient(ellipse 65% 45% at 50% 0%, rgba(212,175,55,0.06), transparent 70%)",
         }}
       />
 

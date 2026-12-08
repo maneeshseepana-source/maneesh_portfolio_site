@@ -27,32 +27,29 @@ export default function Header() {
     <header
       className={`sticky top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
         scrolled
-          ? "bg-[#08080A]/90 backdrop-blur-xl border-white/[0.08] py-3.5"
-          : "bg-[#08080A]/75 backdrop-blur-md border-transparent py-4"
+          ? "bg-[#08080A]/92 backdrop-blur-xl border-white/[0.08]"
+          : "bg-[#08080A]/80 backdrop-blur-md border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        {/* Brand Wordmark */}
-        <Link href="/" className="relative z-50 flex items-center gap-2 group">
-          <span className="font-serif text-[22px] tracking-[-0.03em] text-white group-hover:text-[#E7CB73] transition-colors duration-200 font-normal">
+      <div className="max-w-[1120px] mx-auto px-6 h-16 flex items-center justify-between">
+        <Link href="/" className="relative z-50 flex items-center group">
+          <span className="font-serif text-[23px] tracking-[-0.03em] text-white group-hover:text-[#E7CB73] transition-colors duration-200 font-normal">
             {logo}
           </span>
         </Link>
 
-        {/* Center Flat Navigation */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="relative py-1 text-[13px] font-normal text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-px after:bg-[#D4AF37]/70 after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200"
+              className="text-[13px] font-normal text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
             >
               {link.name}
             </Link>
           ))}
         </nav>
 
-        {/* Right Actions */}
         <div className="flex items-center gap-5 relative z-50">
           <Link
             href={secondaryCta.href}
@@ -62,7 +59,7 @@ export default function Header() {
           </Link>
           <Link
             href={cta.href}
-            className="hidden md:inline-flex items-center justify-center px-4 py-1.5 text-[13px] font-medium text-[#08080A] bg-white rounded-md btn-gold-hover"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-[13px] font-medium text-[#08080A] bg-white rounded-lg btn-gold-hover"
           >
             {cta.text}
           </Link>
@@ -96,7 +93,7 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed inset-0 h-[100dvh] bg-[#08080A]/98 backdrop-blur-2xl z-40 flex flex-col justify-center px-8 transition-all duration-400 md:hidden ${
+        className={`fixed inset-0 h-[100dvh] bg-[#08080A]/98 backdrop-blur-2xl z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
           mobileMenuOpen
             ? "opacity-100 visible pointer-events-auto"
             : "opacity-0 invisible pointer-events-none"
@@ -122,7 +119,7 @@ export default function Header() {
             <Link
               href={cta.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center w-full py-3 text-[14px] font-medium text-[#08080A] bg-white rounded-md btn-gold-hover"
+              className="flex items-center justify-center w-full py-3 text-[14px] font-medium text-[#08080A] bg-white rounded-lg btn-gold-hover"
             >
               {cta.text}
             </Link>
