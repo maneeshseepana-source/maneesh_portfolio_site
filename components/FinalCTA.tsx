@@ -1,44 +1,53 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { siteContent } from "../data/siteContent";
-import Link from "next/link";
 
 export default function FinalCTA() {
-    const { title, description, cta, href } = siteContent.finalCta;
+  const { title, description, cta, href } = siteContent.finalCta;
 
-    return (
-        <section id="apply" className="py-16 md:py-24 px-6 relative overflow-hidden">
-            <div className="absolute inset-0 bg-[#0D0D0D]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.06)_0%,transparent_50%)]" />
-            <div className="relative max-w-275 mx-auto text-center flex flex-col items-center z-10">
-                <h2
-                    className="text-[40px] md:text-[50px] lg:text-[58px] text-[#F2F2F2] mb-8 leading-[1.1] tracking-tight max-w-225 font-helvetica font-bold "
-                >
-                    {title.main}
-                    <div className="text-[#D4AF37] mt-2">
-                        {title.highlight}
-                    </div>
-                </h2>
+  return (
+    <section
+      id="apply"
+      className="py-24 md:py-32 px-6 relative overflow-hidden border-t border-white/[0.07] bg-[#050507]"
+    >
+      {/* Atmospheric Spotlight */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 50% 0%, rgba(212,175,55,0.11), transparent 75%)",
+        }}
+      />
 
-                <p
-                    className="text-[19px] md:text-[22px] text-[#999B9B] leading-[1.6] max-w-170 mb-12 font-garamond font-normal"
-                >
-                    {description}
-                </p>
+      <div className="relative max-w-4xl mx-auto text-center flex flex-col items-center z-10">
+        <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4AF37] mb-6">
+          Strategic Partnership
+        </span>
 
-                <div className="w-full px-2 md:px-0">
-                    <Link
-                        href={href || "/apply"}
-                        className="group flex w-full md:w-auto mx-auto items-center justify-center px-8 py-4 md:py-4 md:px-9 text-[14px] md:text-[15px] tracking-wide text-[#0D0D0D] rounded-full border-2 border-white bg-white hover:bg-[#EAEAEA] hover:border-[#D4AF37] shadow-[0_8px_10px_rgba(255,255,255,0.08)] transition-all hover:-translate-y-0.5 cursor-pointer font-helvetica font-bold lg:w-1/2"
-                    >
-                        <span className="flex items-center gap-3">
-                            {cta}
-                            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0" />
-                        </span>
-                    </Link>
-                </div>
-            </div>
-        </section>
-    );
+        <h2 className="font-serif font-normal text-[42px] md:text-[62px] text-[#FAFAFA] mb-6 leading-[1.03] tracking-[-0.025em] text-balance">
+          {title.main}{" "}
+          <span className="block italic text-[#E7CB73] mt-1">
+            {title.highlight}
+          </span>
+        </h2>
+
+        <p className="text-[16px] md:text-[18px] text-zinc-400 leading-[1.65] max-w-xl mb-10 font-light">
+          {description}
+        </p>
+
+        <Link
+          href={href || "/apply"}
+          className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 text-[14px] md:text-[15px] font-medium text-[#050507] bg-white hover:bg-zinc-200 rounded-full shadow-[0_0_35px_rgba(255,255,255,0.14)] transition-all duration-200"
+        >
+          <span>{cta}</span>
+          <ArrowUpRight
+            className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            strokeWidth={2}
+          />
+        </Link>
+      </div>
+    </section>
+  );
 }
