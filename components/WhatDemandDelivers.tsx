@@ -1,83 +1,89 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { Zap } from "lucide-react";
 import { siteContent } from "../data/siteContent";
-import { Quote, Zap } from "lucide-react";
 
 export default function WhatDemandDelivers() {
-    const { badge, title, paragraphs, highlightParaText } = siteContent.whatDemandDelivers;
-    const [isVisible, setIsVisible] = useState(false);
-    const sectionRef = useRef<HTMLElement>(null);
+  const { badge, title, paragraphs, highlightParaText } =
+    siteContent.whatDemandDelivers;
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true);
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.2 }
-        );
-
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
         }
-
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <section ref={sectionRef} id="insights" className="py-16 md:py-24 px-6 bg-[#0D0D0D] relative overflow-hidden border-t border-[#1A1A1A]">
-            {/* Background Ambient Glows */}
-            <div className={`absolute inset-0 z-0 pointer-events-none overflow-hidden transition-opacity duration-[2000ms] ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-                <div className="absolute -top-[20%] right-[0%] w-[60%] h-[60%] rounded-full opacity-[0.06] blur-[150px] bg-[#D4AF37]" />
-                <div className="absolute bottom-[0%] -left-[10%] w-[50%] h-[50%] rounded-full opacity-[0.04] blur-[120px] bg-[#999B9B]" />
-                <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMGQwZDBkIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYTFhMWEiLz4KPC9zdmc+')] opacity-[0.35] mix-blend-overlay" />
-            </div>
-
-            <div className={`relative z-10 max-w-[1300px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-24 items-center`}>
-
-                {/* Left Side: Title */}
-                <div className={`flex flex-col relative w-full items-start transition-all duration-[1000ms] transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 md:translate-y-12'}`}>
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#999B9B]/20 bg-white/[0.02] backdrop-blur-md w-fit mb-8 shadow-[0_0_15px_rgba(255,255,255,0.02)]">
-                        <Zap className="w-4 h-4 text-[#D4AF37]" />
-                        <span className="text-[#999B9B] text-[11px] md:text-[13px] tracking-[0.15em] uppercase font-helvetica font-normal">
-                            {badge}
-                        </span>
-                    </div>
-
-                    <h2
-                        className="text-[38px] md:text-[46px] lg:text-[50px] text-[#F2F2F2] mb-0 leading-[1.1] tracking-tight text-balance font-helvetica font-bold"
-                    >
-                        {title.main} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#E2C365] to-[#B3932D]">{title.highlight}</span>
-                    </h2>
-
-                </div>
-
-                {/* Right Side: Clarification Paragraphs */}
-                <div className={`flex flex-col gap-10 md:gap-12 relative w-full pl-6 md:pl-10 lg:pl-12 transition-all duration-[1000ms] delay-300 transform ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`}>
-                    {paragraphs.map((para, idx) => (
-                        <div key={idx} className="relative group cursor-default">
-                            <div className="absolute -left-6 md:-left-10 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#D4AF37]/60 via-[#D4AF37]/20 to-transparent scale-y-0 group-hover:scale-y-100 transition-transform duration-700 origin-top" />
-                            <div className="absolute -left-6 md:-left-10 top-2 bottom-2 w-[2px] bg-[#222]" />
-                            <p className="text-[22px] md:text-[27px] text-[#999B9B] leading-[1.6] group-hover:text-[#c4c4c4] transition-colors duration-500 font-garamond font-normal">
-                                {para}
-                            </p>
-                        </div>
-                    ))}
-
-                    <div className="relative group cursor-default">
-                        <div className="absolute -left-6 md:-left-10 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#D4AF37]/60 via-[#D4AF37]/20 to-transparent scale-y-0 group-hover:scale-y-100 transition-transform duration-700 origin-top" />
-                        <div className="absolute -left-6 md:-left-10 top-2 bottom-2 w-[2px] bg-[#222]" />
-                        <p className="text-[32px] md:text-[27px] text-[#f2f2f2] leading-[1.6] group-hover:text-[#c4c4c4] transition-colors duration-500 font-garamond italic">
-                            {highlightParaText}
-                        </p>
-                    </div>
-                </div>
-
-
-            </div>
-        </section >
+      },
+      { threshold: 0.15 }
     );
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="insights"
+      className="py-20 md:py-28 px-6 bg-[#050507] relative overflow-hidden border-t border-white/[0.07]"
+    >
+      <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16 items-start">
+        {/* Left: Sticky Editorial Title */}
+        <div
+          className={`lg:sticky lg:top-28 flex flex-col items-start transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] mb-6">
+            <Zap className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.75} />
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+              {badge}
+            </span>
+          </div>
+
+          <h2 className="font-serif font-normal text-[40px] md:text-[52px] text-[#FAFAFA] leading-[1.04] tracking-[-0.025em] text-balance">
+            {title.main}{" "}
+            <span className="italic text-[#E7CB73]">{title.highlight}</span>
+          </h2>
+        </div>
+
+        {/* Right: 1px Architectural Content Stack */}
+        <div
+          className={`rounded-2xl border border-white/[0.08] bg-[#09090D] divide-y divide-white/[0.08] overflow-hidden hairline-sheen transition-all duration-700 delay-150 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+        >
+          {paragraphs.map((para, idx) => (
+            <div
+              key={idx}
+              className="p-7 md:p-9 flex flex-col sm:flex-row gap-4 sm:gap-7 group hover:bg-white/[0.015] transition-colors"
+            >
+              <span className="font-mono text-[11px] tracking-[0.18em] text-zinc-500 pt-1 shrink-0">
+                0{idx + 1}
+              </span>
+              <p className="text-[16px] md:text-[18px] text-zinc-300 leading-[1.7] font-light group-hover:text-zinc-100 transition-colors">
+                {para}
+              </p>
+            </div>
+          ))}
+
+          {/* Editorial Pull-Quote Callout */}
+          <div className="p-7 md:p-9 bg-[#0D0D12] relative hairline-sheen-gold">
+            <div className="pl-5 border-l-2 border-[#D4AF37]">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4AF37] mb-3">
+                Core Principle
+              </span>
+              <p className="font-serif italic text-[26px] md:text-[32px] text-white leading-[1.2] tracking-[-0.015em]">
+                &ldquo;{highlightParaText}&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,176 +1,291 @@
 "use client";
 
-import { ArrowRight, Sparkles, Activity, Target, Layers, Search, Megaphone, Workflow, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Activity, ArrowUpRight, Target, TrendingUp } from "lucide-react";
 import { siteContent } from "../data/siteContent";
 
+const pillarVisuals = [
+  {
+    code: "SYS-01",
+    metricLabel: "Narrative Clarity",
+    metricValue: "Category Ownable",
+    bars: [42, 58, 74, 88, 96],
+    signal: "ICP Positioning Locked",
+  },
+  {
+    code: "SYS-02",
+    metricLabel: "Intent Capture",
+    metricValue: "High-Intent SERP",
+    bars: [35, 52, 68, 84, 94],
+    signal: "Buyer Search Mapped",
+  },
+  {
+    code: "SYS-03",
+    metricLabel: "Trust Velocity",
+    metricValue: "Founder Authority",
+    bars: [48, 60, 72, 86, 95],
+    signal: "Executive Distribution",
+  },
+  {
+    code: "SYS-04",
+    metricLabel: "Inbound Pipeline",
+    metricValue: "Revenue Qualified",
+    bars: [40, 56, 75, 90, 98],
+    signal: "Demo Flow Active",
+  },
+];
 
 export default function Hero() {
-    const { badge, title, description, ctas, journeyPillars, framework } = siteContent.hero;
-    const [mounted, setMounted] = useState(false);
-    const [activePillar, setActivePillar] = useState(0);
+  const { badge, title, description, ctas, journeyPillars, framework } =
+    siteContent.hero;
+  const [activePillar, setActivePillar] = useState(0);
 
-    useEffect(() => {
-        setMounted(true);
-        const interval = setInterval(() => {
-            setActivePillar((prev) => (prev + 1) % journeyPillars.length);
-        }, 3500); // Increased duration to allow users to read the description
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActivePillar((prev) => (prev + 1) % journeyPillars.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [journeyPillars.length]);
 
-        return () => clearInterval(interval);
-    }, []);
+  const currentVisual = pillarVisuals[activePillar] ?? pillarVisuals[0];
+  const activeItem = journeyPillars[activePillar] ?? journeyPillars[0];
 
-    return (
-        <section id="home" className="relative w-full flex items-center justify-center overflow-hidden bg-[#0D0D0D] py-4 lg:py-0 h-[calc(100dvh-85px)] lg:min-h-[calc(100dvh-85px)] lg:h-auto">
-            {/* Background Effects */}
-            <div className="absolute inset-0 z-0 pointer-events-none">
-                <div
-                    className="absolute top-[-10%] left-[-5%] w-[40%] h-[50%] rounded-full opacity-[0.14] blur-[100px]"
-                    style={{ background: "radial-gradient(circle, #D4AF37 0%, transparent 70%)" }}
-                />
-                <div
-                    className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[50%] rounded-full opacity-[0.08] blur-[80px]"
-                    style={{ background: "radial-gradient(circle, #999B9B 0%, transparent 70%)" }}
-                />
-                <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMGQwZDBkIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYTFhMWEiLz4KPC9zdmc+')] opacity-[0.35] mix-blend-overlay" />
+  return (
+    <section
+      id="home"
+      className="relative w-full overflow-hidden bg-[#050507] pt-14 pb-20 md:pt-20 md:pb-28 lg:pt-24 lg:pb-32"
+    >
+      {/* Atmospheric architectural backdrop */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div
+          className="absolute inset-0 bg-architectural-grid opacity-70"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 80% 70% at 50% 25%, black 20%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 70% at 50% 25%, black 20%, transparent 100%)",
+          }}
+        />
+        <div
+          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[480px] rounded-full opacity-55 blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(212,175,55,0.16) 0%, rgba(212,175,55,0.03) 45%, transparent 75%)",
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-14 items-center">
+        {/* Left: Editorial Copy */}
+        <div className="flex flex-col items-start text-left">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] backdrop-blur-md mb-7">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]" />
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300">
+              {badge}
+            </span>
+          </div>
+
+          <h1
+            className="font-serif font-normal text-[#FAFAFA] leading-[0.98] tracking-[-0.025em] mb-6 text-balance"
+            style={{ fontSize: "clamp(42px, 5.2vw, 72px)" }}
+          >
+            {title.main}{" "}
+            <span className="italic text-[#E7CB73]">{title.highlight}</span>{" "}
+            {title.suffix}
+          </h1>
+
+          <p className="font-sans text-[16px] md:text-[18px] text-zinc-400 leading-[1.65] max-w-xl mb-9 font-light">
+            {description}
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            {ctas.map((cta) => {
+              const isPrimary = cta.variant === "primary";
+              return (
+                <Link
+                  key={cta.text}
+                  href={cta.href}
+                  className={
+                    isPrimary
+                      ? "group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] font-medium text-[#050507] bg-white hover:bg-zinc-200 rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.12)]"
+                      : "group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] font-normal text-zinc-200 border border-white/[0.14] bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/[0.28] rounded-full transition-all duration-200"
+                  }
+                >
+                  {!isPrimary && (
+                    <Activity className="w-4 h-4 text-[#D4AF37]" strokeWidth={1.75} />
+                  )}
+                  <span>{cta.text}</span>
+                  {isPrimary && (
+                    <ArrowUpRight
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      strokeWidth={2}
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Restrained Telemetry Bar */}
+          <div className="mt-10 pt-6 border-t border-white/[0.08] w-full max-w-lg grid grid-cols-3 gap-6">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+                Traction
+              </div>
+              <div className="text-[15px] font-medium text-zinc-200 mt-1">
+                60–90 Days
+              </div>
+            </div>
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+                Vertical
+              </div>
+              <div className="text-[15px] font-medium text-zinc-200 mt-1">
+                B2B SaaS &amp; AI
+              </div>
+            </div>
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
+                Exclusivity
+              </div>
+              <div className="text-[15px] font-medium text-[#E7CB73] mt-1">
+                1-Yr Protection
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Cinematic Demand Engine Hardware Console */}
+        <div className="relative w-full">
+          <div className="relative rounded-2xl border border-white/[0.1] bg-[#0B0B0F] shadow-[0_30px_90px_rgba(0,0,0,0.85)] hairline-sheen-gold overflow-hidden">
+            {/* Ambient card glow */}
+            <div
+              className="absolute -top-24 right-0 w-72 h-72 rounded-full pointer-events-none blur-[90px] transition-all duration-700"
+              style={{
+                background: "rgba(212, 175, 55, 0.12)",
+                transform: `translateY(${activePillar * 18}px)`,
+              }}
+            />
+
+            {/* Console Header */}
+            <div className="relative z-10 px-6 py-4 border-b border-white/[0.07] flex items-center justify-between bg-white/[0.015]">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-[#14141A] border border-white/[0.08] flex items-center justify-center">
+                  <Target className="w-4 h-4 text-[#D4AF37]" strokeWidth={1.75} />
+                </div>
+                <div>
+                  <h2 className="text-[14px] font-medium text-zinc-100 tracking-[-0.01em]">
+                    {framework.title}
+                  </h2>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                    {framework.subtitle}
+                  </p>
+                </div>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E7CB73]">
+                  {currentVisual.code}
+                </span>
+              </div>
             </div>
 
-            <div className={`relative z-10 grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-10 lg:gap-12 items-center px-6 md:px-12 max-w-[1300px] mx-auto w-full transition-all duration-1000 transform ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-                {/* Text Content */}
-                <div className="flex flex-col justify-center max-w-[800px] text-left">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#999B9B]/20 bg-[#D4AF37]/5 backdrop-blur-md w-fit mb-4 lg:mb-6 shadow-[0_0_15px_rgba(212,175,55,0.05)]">
-                        <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                        <span className="text-[#D4AF37] text-[11px] md:text-[13px] font-semibold tracking-[0.15em] uppercase" style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
-                            {badge}
-                        </span>
-                    </div>
-
-                    <h1
-                        className="font-bold text-[#F2F2F2] leading-[1.05] tracking-tight mb-4 lg:mb-7 text-balance"
-                        style={{
-                            fontSize: "clamp(34px, 5.5vw, 62px)",
-                            fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
-                        }}
-                    >
-                        {title.main} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f9db77] via-[#D4AF37] to-[#B3932D]">{title.highlight}</span> {title.suffix}
-                    </h1>
-
-                    <p
-                        className="text-[18px] md:text-[23px] text-[#999B9B] leading-[1.5] md:leading-[1.6] mb-6 lg:mb-10 max-w-[92%]"
-                        style={{ fontFamily: '"EB Garamond", Garamond, serif' }}
-                    >
-                        {description}
-                    </p>
-
-                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 sm:items-center">
-                        {ctas.map((cta, idx) => (
-                            <a
-                                key={cta.text}
-                                href={cta.href}
-                                className={cta.variant === "primary" 
-                                    ? "group flex flex-1 sm:flex-none items-center justify-center px-6 py-3.5 md:py-4 md:px-9 text-[14px] md:text-[15px] font-semibold border-2 tracking-wide text-[#0D0D0D] rounded-full border-white bg-white hover:bg-[#EAEAEA] hover:border-[#D4AF37] shadow-[0_8px_10px_rgba(255,255,255,0.08)] transition-all hover:-translate-y-0.5"
-                                    : "group flex flex-1 sm:flex-none items-center justify-center gap-2 md:gap-3 border border-white/20 bg-white/5 backdrop-blur-sm text-[#F2F2F2] font-medium tracking-wide rounded-full px-6 py-3.5 md:py-4 md:px-8 text-[14px] md:text-[15px] hover:border-white/50 hover:bg-white/10 transition-all duration-300"
-                                }
-                                style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}
-                            >
-                                {cta.variant === "secondary" && (
-                                    <Activity className="w-4 h-4 text-white/70 group-hover:text-white transition-colors" />
-                                )}
-                                <span className="flex items-center gap-3">
-                                    {cta.text}
-                                    {cta.variant === "primary" && (
-                                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                                    )}
-                                </span>
-                            </a>
-                        ))}
-                    </div>
+            {/* Active Pillar Telemetry Display */}
+            <div className="relative z-10 px-6 py-5 border-b border-white/[0.07] bg-gradient-to-b from-[#0E0E13] to-[#0A0A0D]">
+              <div className="flex items-end justify-between gap-4 mb-4">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1">
+                    {currentVisual.metricLabel}
+                  </div>
+                  <div className="font-serif text-[26px] leading-none text-white tracking-tight">
+                    {currentVisual.metricValue}
+                  </div>
                 </div>
-
-                {/* Beautiful Modern Journey Carousel (Desktop Only) */}
-                <div className="w-full hidden lg:flex h-full">
-                    <div className="relative w-full h-full min-h-[420px] bg-gradient-to-b from-[#161616]/90 to-[#0A0A0A]/90 backdrop-blur-2xl rounded-[2.5rem] border border-[#2A2A2A] overflow-hidden flex flex-col p-8 xl:p-10 shadow-[0_20px_80px_rgba(0,0,0,0.6)] group">
-
-                        {/* Dynamic Background Aura based on active pillar */}
-                        <div
-                            className="absolute rounded-full transition-all duration-200 pointer-events-none blur-[120px]"
-                            style={{
-                                width: '400px',
-                                height: '400px',
-                                background: 'rgba(212, 175, 55, 0.05)',
-                                top: `${20 + (activePillar * 20)}%`,
-                                left: '50%',
-                                transform: 'translate(-50%, -50%)',
-                            }}
-                        />
-
-                        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCI+CjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNMCAuNWgyNE0uNSAwdjI0IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wMikiLz4KPC9zdmc+')] mix-blend-overlay pointer-events-none opacity-40" />
-
-                        {/* Elegantly styled header */}
-                        <div className="mb-10 flex items-center justify-between z-10 w-full relative">
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#1A1A1A] to-[#0A0A0A] border border-[#333] flex items-center justify-center shadow-inner">
-                                    <Target className="w-5 h-5 text-[#D4AF37]" />
-                                </div>
-                                <div>
-                                    <h4 className="text-[#F2F2F2] font-medium text-[22px] tracking-tight leading-tight" style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
-                                        {framework.title}
-                                    </h4>
-                                    <span className="text-[#999B9B] text-[11px] uppercase tracking-[0.25em] font-medium block mt-1">
-                                        {framework.subtitle}
-                                    </span>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        {/* Interactive List */}
-                        <div className="relative flex-1 w-full flex flex-col justify-center gap-1 z-10">
-                            {journeyPillars.map((pillar, idx) => {
-                                const isActive = idx === activePillar;
-                                const isPassed = idx < activePillar;
-                                const Icon = pillar.icon;
-
-                                return (
-                                    <div
-                                        key={idx}
-                                        className={`flex items-center gap-4 p-2 rounded-[24px] cursor-pointer transition-all duration-200ms] ease-[cubic-bezier(0.22,1,0.36,1)] border
-                                            ${isActive ? 'bg-[#161616] border-[#333]/80 shadow-[0_15px_30px_rgba(0,0,0,0.4)] scale-100' : 'bg-transparent border-transparent hover:bg-[#111] scale-[0.98] opacity-60 hover:opacity-100'}
-                                        `}
-                                        onClick={() => setActivePillar(idx)}
-                                    >
-                                        <div className={`relative flex items-center justify-center flex-shrink-0 mt-0.5`}>
-                                            <div className={`w-12 h-12 rounded-[16px] flex items-center justify-center transition-all duration-300 
-                                                ${isActive ? 'bg-[#D4AF37]/10 border border-[#D4AF37]/30 shadow-[0_0_20px_rgba(212,175,55,0.15)]' : 'bg-[#111] border border-[#222]'}
-                                            `}>
-                                                <Icon className={`w-5 h-5 transition-colors duration-300 ${isActive ? 'text-[#D4AF37]' : isPassed ? 'text-[#F2F2F2]/40' : 'text-[#555]'}`} />
-                                            </div>
-                                        </div>
-
-                                        <div className="flex flex-col flex-1">
-                                            <div className="flex items-center gap-3 mb-[2px]">
-                                                <span className={`text-[10px] font-bold tracking-[0.2em] transition-colors duration-500 ${isActive ? 'text-[#D4AF37]' : 'text-[#444]'}`}>
-                                                    0{idx + 1}
-                                                </span>
-                                                <h3 className={`text-[19px] xl:text-[21px] font-medium tracking-tight transition-colors duration-500 ${isActive ? 'text-[#F2F2F2]' : 'text-[#888]'}`} style={{ fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif' }}>
-                                                    {pillar.title}
-                                                </h3>
-                                            </div>
-
-                                            {/* <div className={`grid transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden ${isActive ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'}`}>
-                                                <div className="min-h-0 pr-4">
-                                                    <p className="text-[16px] xl:text-[17px] text-[#999B9B] leading-[1.6]" style={{ fontFamily: '"EB Garamond", Garamond, serif' }}>
-                                                        {pillar.desc}
-                                                    </p>
-                                                </div>
-                                            </div> */}
-                                        </div>
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </div>
+                <div className="flex items-center gap-1.5 text-[#E7CB73] font-mono text-[11px]">
+                  <TrendingUp className="w-3.5 h-3.5" />
+                  <span>{currentVisual.signal}</span>
                 </div>
+              </div>
+
+              {/* Minimal architectural bar visualizer */}
+              <div className="grid grid-cols-5 gap-2 items-end h-12 pt-2">
+                {currentVisual.bars.map((height, idx) => (
+                  <div
+                    key={idx}
+                    className="w-full rounded-sm bg-white/[0.04] h-full flex items-end overflow-hidden"
+                  >
+                    <div
+                      className="w-full rounded-sm transition-all duration-500 ease-out"
+                      style={{
+                        height: `${height}%`,
+                        background:
+                          idx === currentVisual.bars.length - 1
+                            ? "linear-gradient(180deg, #E7CB73 0%, #D4AF37 100%)"
+                            : "rgba(255, 255, 255, 0.16)",
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 text-[13px] text-zinc-400 leading-relaxed min-h-[40px]">
+                {activeItem.desc}
+              </p>
             </div>
-        </section>
-    );
+
+            {/* Interactive Pillar List */}
+            <div className="relative z-10 divide-y divide-white/[0.06]">
+              {journeyPillars.map((pillar, idx) => {
+                const isActive = idx === activePillar;
+                const Icon = pillar.icon;
+
+                return (
+                  <button
+                    key={pillar.title}
+                    type="button"
+                    onClick={() => setActivePillar(idx)}
+                    className={`w-full text-left px-6 py-3.5 flex items-center justify-between gap-4 transition-colors duration-200 cursor-pointer ${
+                      isActive
+                        ? "bg-white/[0.04]"
+                        : "hover:bg-white/[0.02]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-colors ${
+                          isActive
+                            ? "bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#E7CB73]"
+                            : "bg-[#121217] border-white/[0.06] text-zinc-500"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" strokeWidth={1.75} />
+                      </div>
+                      <span
+                        className={`text-[14px] font-medium tracking-[-0.01em] transition-colors ${
+                          isActive ? "text-white" : "text-zinc-400"
+                        }`}
+                      >
+                        {pillar.title}
+                      </span>
+                    </div>
+
+                    <span
+                      className={`font-mono text-[11px] transition-colors ${
+                        isActive ? "text-[#D4AF37]" : "text-zinc-600"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

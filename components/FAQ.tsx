@@ -1,78 +1,95 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import { siteContent } from "../data/siteContent";
 
 export default function FAQ() {
-    const { title, description, cta, items } = siteContent.faq;
-    const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const { title, description, cta, items } = siteContent.faq;
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-    return (
-        <section className="py-16 md:py-24 px-6 border-t border-[rgba(255,255,255,0.08)] min-h-dvh flex items-center justify-center" id="faq">
-            <div className="max-w-275 mx-auto grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-16 md:gap-12">
-                <div className="md:pr-8">
-                    <h2
-                        className="text-4xl md:text-5xl text-[#F2F2F2] mb-4 leading-[1.1] tracking-tight font-helvetica font-bold"
-                    >
-                        {title}
-                    </h2>
-                    <p
-                        className="text-[19px] md:text-[21px] text-[#999B9B] leading-[1.6] mb-8 font-garamond font-normal"
-                    >
-                        {description}
+  return (
+    <section
+      id="faq"
+      className="py-20 md:py-28 px-6 border-t border-white/[0.07] bg-[#050507]"
+    >
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-20 items-start">
+        {/* Left Sticky Header */}
+        <div className="lg:sticky lg:top-28">
+          <span className="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] mb-4">
+            Clarifications
+          </span>
+          <h2 className="font-serif font-normal text-[40px] md:text-[50px] text-[#FAFAFA] mb-4 leading-[1.05] tracking-[-0.025em]">
+            {title}
+          </h2>
+          <p className="text-[16px] md:text-[17px] text-zinc-400 leading-[1.65] mb-8 font-light max-w-sm">
+            {description}
+          </p>
+          <Link
+            href="/apply"
+            className="group inline-flex items-center gap-2.5 px-5 py-2.5 text-[13px] font-medium text-zinc-200 rounded-full border border-white/[0.14] bg-white/[0.03] hover:border-[#D4AF37]/50 hover:text-[#E7CB73] transition-all duration-200"
+          >
+            <span>{cta}</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+
+        {/* Right Accordion */}
+        <div className="rounded-2xl border border-white/[0.08] bg-[#08080B] divide-y divide-white/[0.07] overflow-hidden">
+          {items.map((item, i) => {
+            const isOpen = openIndex === i;
+            return (
+              <div key={item.q} className="transition-colors">
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  className="group w-full flex justify-between items-center text-left px-6 md:px-8 py-6 cursor-pointer hover:bg-white/[0.02] transition-colors"
+                >
+                  <span
+                    className={`text-[16px] md:text-[18px] font-medium tracking-[-0.01em] pr-6 transition-colors ${
+                      isOpen
+                        ? "text-[#E7CB73]"
+                        : "text-zinc-100 group-hover:text-white"
+                    }`}
+                  >
+                    {item.q}
+                  </span>
+
+                  <div
+                    className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                      isOpen
+                        ? "border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#E7CB73]"
+                        : "border-white/[0.1] bg-white/[0.02] text-zinc-400 group-hover:text-white"
+                    }`}
+                  >
+                    {isOpen ? (
+                      <Minus className="w-3.5 h-3.5" strokeWidth={2} />
+                    ) : (
+                      <Plus className="w-3.5 h-3.5" strokeWidth={2} />
+                    )}
+                  </div>
+                </button>
+
+                <div
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 md:px-8 pb-6 text-zinc-400 leading-[1.7] text-[15px] md:text-[16px] font-light max-w-2xl">
+                      {item.a}
                     </p>
-                    <a
-                        href="#apply"
-                        className="group inline-flex items-center gap-3 px-7 py-3 text-[12px] uppercase tracking-[0.2em] text-[#F2F2F2] rounded-full border border-[rgba(255,255,255,0.15)] hover:border-[#D4AF37] hover:text-[#D4AF37] hover:bg-[rgba(212,175,55,0.03)] transition-all duration-500 font-helvetica font-bold"
-                    >
-                        {cta}
-                        <svg className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                    </a>
+                  </div>
                 </div>
-                <div className="flex flex-col">
-                    {items.map((item, i) => {
-                        const isOpen = openIndex === i;
-                        return (
-                            <div key={i} className="border-b border-[rgba(255,255,255,0.08)]">
-                                <button
-                                    onClick={() => setOpenIndex(isOpen ? null : i)}
-                                    aria-expanded={isOpen}
-                                    className={`group w-full flex justify-between items-center text-left py-6 cursor-pointer transition-all duration-500 ${isOpen ? "text-[#D4AF37]" : "text-[#F2F2F2] hover:text-[#D4AF37]"}`}
-                                >
-                                    <span
-                                        className="text-[21px] md:text-[23px] tracking-tight pr-8 font-helvetica font-bold"
-                                    >
-                                        {item.q}
-                                    </span>
-
-                                    {/* Elegant Plus/Minus Icon */}
-                                    <div className="relative w-4 h-4 shrink-0 flex items-center justify-center">
-                                        <span
-                                            className={`absolute w-full h-[1.5px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isOpen ? "bg-[#D4AF37] rotate-180" : "bg-current group-hover:bg-[#D4AF37]"}`}
-                                        />
-                                        <span
-                                            className={`absolute w-full h-[1.5px] rounded-full transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${isOpen ? "bg-[#D4AF37] rotate-180 opacity-0 scale-50" : "bg-current rotate-90 group-hover:bg-[#D4AF37]"}`}
-                                        />
-                                    </div>
-                                </button>
-                                <div
-                                    className={`grid transition-all duration-500 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-                                >
-                                    <div className="overflow-hidden">
-                                        <p
-                                            className="text-[#999B9B] pb-8 leading-[1.7] text-[19px] md:text-[21px] max-w-[90%] font-garamond font-normal"
-                                        >
-                                            {item.a}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
-        </section>
-    );
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }
