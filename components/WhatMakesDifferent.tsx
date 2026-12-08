@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, X } from "lucide-react";
+import { FiCheck, FiX } from "react-icons/fi";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
@@ -51,7 +51,7 @@ export default function WhatMakesDifferent() {
                     key={item}
                     className="flex items-start gap-3 text-[14px] text-zinc-400 leading-relaxed"
                   >
-                    <X className="w-4 h-4 text-zinc-600 mt-0.5 shrink-0" />
+                    <FiX className="w-4 h-4 text-zinc-600 mt-0.5 shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -83,7 +83,7 @@ export default function WhatMakesDifferent() {
                     key={item}
                     className="flex items-start gap-3 text-[14px] text-zinc-200 leading-relaxed"
                   >
-                    <Check className="w-4 h-4 text-[#E7CB73] mt-0.5 shrink-0" />
+                    <FiCheck className="w-4 h-4 text-[#E7CB73] mt-0.5 shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}

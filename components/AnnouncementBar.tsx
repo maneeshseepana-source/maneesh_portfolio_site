@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { FiArrowRight } from "react-icons/fi";
 import { siteContent } from "../data/siteContent";
 
 export default function AnnouncementBar() {
@@ -29,7 +29,7 @@ export default function AnnouncementBar() {
           className="group inline-flex items-center gap-1 text-white font-medium hover:text-[#F5E6BA] transition-colors duration-200 shrink-0"
         >
           <span>{ctaText}</span>
-          <ArrowRight
+          <FiArrowRight
             className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5"
             strokeWidth={2}
           />

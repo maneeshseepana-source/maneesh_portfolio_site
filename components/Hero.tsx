@@ -3,13 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Calendar } from "lucide-react";
+import { FiArrowUpRight, FiCalendar, FiLayers, FiTrendingUp } from "react-icons/fi";
 import { siteContent } from "../data/siteContent";
-import {
-  AuthoritySignalIcon,
-  CompoundCurveIcon,
-  FunnelSignalIcon,
-} from "./Icons";
 
 export default function Hero() {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
@@ -109,13 +104,13 @@ export default function Hero() {
                 href={ctaHref}
                 className="group inline-flex items-center justify-center gap-3 px-8 py-4 text-[15px] font-medium text-[#050506] bg-white rounded-xl shadow-[0_0_32px_rgba(255,255,255,0.12)] active:scale-[0.98] btn-gold-hover"
               >
-                <Calendar
-                  className="w-[18px] h-[18px] text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6"
+                <FiCalendar
+                  className="w-[17px] h-[17px] text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6"
                   strokeWidth={2}
                 />
                 <span>{ctaText}</span>
-                <ArrowUpRight
-                  className="w-[18px] h-[18px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                <FiArrowUpRight
+                  className="w-[17px] h-[17px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={2}
                 />
               </Link>
@@ -137,80 +132,26 @@ export default function Hero() {
                 }}
               />
 
-              {/* Subtle editorial hairline framing ring behind shoulders */}
-              <div className="hidden sm:block absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full border border-white/[0.045] pointer-events-none" />
-              <div className="hidden sm:block absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full border border-[#D4AF37]/[0.06] pointer-events-none" />
-
-              {/* Subtle Floating Badge 1: Upper-Left */}
+              {/* Subtle compact floating pill - upper left clear of face & shoulders */}
               <div
                 style={{
-                  transform: `translate3d(${parallax.x * 0.45}px, ${parallax.y * 0.35}px, 0)`,
+                  transform: `translate3d(${parallax.x * 0.35}px, ${parallax.y * 0.25}px, 0)`,
                 }}
-                className="hidden sm:flex absolute top-14 -left-4 lg:-left-6 z-20 items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0C0C10]/90 backdrop-blur-md border border-white/[0.09] hover:border-[#D4AF37]/40 transition-colors duration-300"
+                className="hidden sm:inline-flex absolute top-6 left-0 z-20 items-center gap-2 px-3 py-1.5 rounded-full bg-[#0C0C10]/85 backdrop-blur-md border border-white/[0.08] text-[11px] text-zinc-300"
               >
-                <div className="animate-float-gentle flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-200">
-                    <FunnelSignalIcon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-medium text-white leading-tight">
-                      Paid &amp; Search
-                    </div>
-                    <div className="text-[10px] text-zinc-400">
-                      High-intent capture
-                    </div>
-                  </div>
-                </div>
+                <FiTrendingUp className="w-3.5 h-3.5 text-[#E7CB73]" />
+                <span>Paid &amp; Search</span>
               </div>
 
-              {/* Subtle Floating Badge 2: Upper-Right */}
+              {/* Subtle compact floating pill - upper right clear of face & shoulders */}
               <div
                 style={{
-                  transform: `translate3d(${parallax.x * -0.4}px, ${parallax.y * 0.3}px, 0)`,
+                  transform: `translate3d(${parallax.x * -0.3}px, ${parallax.y * 0.25}px, 0)`,
                 }}
-                className="hidden sm:flex absolute top-24 -right-2 lg:-right-6 z-20 items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0C0C10]/90 backdrop-blur-md border border-white/[0.09] hover:border-[#D4AF37]/40 transition-colors duration-300"
+                className="hidden sm:inline-flex absolute top-14 right-0 z-20 items-center gap-2 px-3 py-1.5 rounded-full bg-[#0C0C10]/85 backdrop-blur-md border border-white/[0.08] text-[11px] text-zinc-300"
               >
-                <div
-                  className="animate-float-gentle flex items-center gap-2.5"
-                  style={{ animationDelay: "1.8s" }}
-                >
-                  <div className="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-200">
-                    <AuthoritySignalIcon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-medium text-white leading-tight">
-                      Content &amp; Distribution
-                    </div>
-                    <div className="text-[10px] text-zinc-400">
-                      Category authority
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Subtle Floating Badge 3: Mid-Left */}
-              <div
-                style={{
-                  transform: `translate3d(${parallax.x * 0.35}px, ${parallax.y * -0.35}px, 0)`,
-                }}
-                className="hidden sm:flex absolute bottom-24 -left-6 lg:-left-10 z-20 items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#0C0C10]/90 backdrop-blur-md border border-[#D4AF37]/25 hover:border-[#D4AF37]/50 transition-colors duration-300"
-              >
-                <div
-                  className="animate-float-gentle flex items-center gap-2.5"
-                  style={{ animationDelay: "0.9s" }}
-                >
-                  <div className="w-7 h-7 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/25 flex items-center justify-center text-[#E7CB73]">
-                    <CompoundCurveIcon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-medium text-[#E7CB73] leading-tight">
-                      $44.5K+ Closed ARR
-                    </div>
-                    <div className="text-[10px] text-zinc-400">
-                      Revenue-aligned growth
-                    </div>
-                  </div>
-                </div>
+                <FiLayers className="w-3.5 h-3.5 text-[#E7CB73]" />
+                <span>Content &amp; Distribution</span>
               </div>
 
               {/* Outer horizontal mask feathers left & right cropped sleeves seamlessly */}

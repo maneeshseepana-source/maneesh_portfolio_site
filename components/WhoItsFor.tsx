@@ -1,21 +1,16 @@
 "use client";
 
-import { Minus } from "lucide-react";
+import {
+  FiCpu,
+  FiLayers,
+  FiMinus,
+  FiTrendingUp,
+  FiUserCheck,
+} from "react-icons/fi";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
-import {
-  ArchitectureLayersIcon,
-  AuthoritySignalIcon,
-  CompoundCurveIcon,
-  DiagnoseLensIcon,
-} from "./Icons";
 
-const partnerIcons = [
-  CompoundCurveIcon,
-  AuthoritySignalIcon,
-  DiagnoseLensIcon,
-  ArchitectureLayersIcon,
-];
+const partnerIcons = [FiTrendingUp, FiCpu, FiUserCheck, FiLayers];
 
 const partnerFocusTags = [
   "Active Sales Motion",
@@ -52,7 +47,7 @@ export default function WhoItsFor() {
         <Reveal delay={60}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden mb-16">
             {idealClients.map((client, idx) => {
-              const Icon = partnerIcons[idx] ?? CompoundCurveIcon;
+              const Icon = partnerIcons[idx] ?? FiTrendingUp;
               const focusTag = partnerFocusTags[idx] ?? "";
               return (
                 <div
@@ -104,9 +99,8 @@ export default function WhoItsFor() {
                     key={item}
                     className="py-3.5 flex items-start gap-3 text-[14px] md:text-[15px] text-zinc-300"
                   >
-                    <Minus
+                    <FiMinus
                       className="w-4 h-4 text-zinc-600 mt-0.5 shrink-0"
-                      strokeWidth={2}
                     />
                     <span>{item}</span>
                   </li>

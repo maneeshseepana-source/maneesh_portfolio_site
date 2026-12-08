@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { FiChevronDown } from "react-icons/fi";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
@@ -56,7 +56,7 @@ export default function FAQ() {
                       {item.q}
                     </span>
 
-                    <ChevronDown
+                    <FiChevronDown
                       className={`w-4 h-4 shrink-0 transition-all duration-300 ${
                         isOpen
                           ? "rotate-180 text-[#E7CB73]"

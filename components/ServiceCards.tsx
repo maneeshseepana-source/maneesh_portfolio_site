@@ -1,14 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { FiArrowRight, FiCheck, FiFilter, FiLayers, FiRadio } from "react-icons/fi";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
-import {
-  ArchitectureLayersIcon,
-  AuthoritySignalIcon,
-  FunnelSignalIcon,
-} from "./Icons";
 
 const blueprintLayers = [
   {
@@ -61,7 +56,7 @@ export default function ServiceCards() {
               {/* Visual Storytelling: Intent Signals -> Qualified Demo */}
               <div className="rounded-xl bg-[#08080B] border border-white/[0.06] p-5 mb-7">
                 <div className="flex items-center justify-between mb-4">
-                  <FunnelSignalIcon className="w-5 h-5 text-zinc-300" />
+                  <FiFilter className="w-[18px] h-[18px] text-[#E7CB73]" />
                   <span className="text-[11px] font-mono text-zinc-500">
                     Intent to Pipeline
                   </span>
@@ -110,7 +105,7 @@ export default function ServiceCards() {
                       key={f}
                       className="flex items-center gap-2 text-[12px] text-zinc-300"
                     >
-                      <Check className="w-3.5 h-3.5 text-[#E7CB73]/80 shrink-0" />
+                      <FiCheck className="w-3.5 h-3.5 text-[#E7CB73]/80 shrink-0" />
                       <span>{f}</span>
                     </div>
                   ))}
@@ -121,7 +116,7 @@ export default function ServiceCards() {
                   className="inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-200 hover:text-[#E7CB73] transition-colors"
                 >
                   <span>Apply for Pipeline Accelerator</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <FiArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
@@ -133,7 +128,7 @@ export default function ServiceCards() {
               {/* Visual Storytelling: Founder POV -> Compounding Inbound Curve */}
               <div className="rounded-xl bg-[#08080B] border border-white/[0.06] p-5 mb-7 flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-4">
-                  <AuthoritySignalIcon className="w-5 h-5 text-zinc-300" />
+                  <FiRadio className="w-[18px] h-[18px] text-[#E7CB73]" />
                   <span className="text-[11px] font-mono text-zinc-500">
                     Executive Authority
                   </span>
@@ -211,7 +206,7 @@ export default function ServiceCards() {
                       key={f}
                       className="flex items-center gap-2 text-[12px] text-zinc-300"
                     >
-                      <Check className="w-3.5 h-3.5 text-[#E7CB73]/80 shrink-0" />
+                      <FiCheck className="w-3.5 h-3.5 text-[#E7CB73]/80 shrink-0" />
                       <span>{f}</span>
                     </div>
                   ))}
@@ -222,7 +217,7 @@ export default function ServiceCards() {
                   className="inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-200 hover:text-[#E7CB73] transition-colors"
                 >
                   <span>Apply for Founder Magnet</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <FiArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </div>
@@ -233,7 +228,7 @@ export default function ServiceCards() {
             <div className="group studio-card-featured rounded-2xl p-7 md:p-10 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 items-center">
               <div className="flex flex-col items-start">
                 <div className="flex items-center gap-3 mb-5">
-                  <ArchitectureLayersIcon className="w-5 h-5 text-[#E7CB73]" />
+                  <FiLayers className="w-[18px] h-[18px] text-[#E7CB73]" />
                   <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#E7CB73]">
                     Recommended System
                   </span>
@@ -252,7 +247,7 @@ export default function ServiceCards() {
                       key={f}
                       className="flex items-center gap-2 text-[13px] text-zinc-200"
                     >
-                      <Check className="w-3.5 h-3.5 text-[#E7CB73] shrink-0" />
+                      <FiCheck className="w-3.5 h-3.5 text-[#E7CB73] shrink-0" />
                       <span>{f}</span>
                     </div>
                   ))}
@@ -263,7 +258,7 @@ export default function ServiceCards() {
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#050506] text-[13px] font-medium btn-gold-hover"
                 >
                   <span>Apply for Strategy</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <FiArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 

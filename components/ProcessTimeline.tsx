@@ -1,21 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { FiCompass, FiGrid, FiSend, FiTrendingUp } from "react-icons/fi";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
-import {
-  BlueprintGridIcon,
-  CompoundCurveIcon,
-  DeployVectorIcon,
-  DiagnoseLensIcon,
-} from "./Icons";
 
-const stageIcons = [
-  DiagnoseLensIcon,
-  BlueprintGridIcon,
-  DeployVectorIcon,
-  CompoundCurveIcon,
-];
+const stageIcons = [FiCompass, FiGrid, FiSend, FiTrendingUp];
 
 export default function ProcessTimeline() {
   const { title, description, steps, quote, metricsHeading, metrics } =
@@ -46,7 +36,7 @@ export default function ProcessTimeline() {
         <Reveal delay={60}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden mb-24">
             {steps.map((step, index) => {
-              const Icon = stageIcons[index] ?? DiagnoseLensIcon;
+              const Icon = stageIcons[index] ?? FiCompass;
               return (
                 <div
                   key={step.title}
