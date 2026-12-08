@@ -46,16 +46,6 @@ export const siteContent = {
       "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated growth strategies across paid acquisition, search, content and distribution.",
     ctaText: "Book a Call",
     ctaHref: "/apply",
-    capabilitiesLabel:
-      "Structured demand engines built for high-intent B2B SaaS & AI teams",
-    capabilities: [
-      "Positioning",
-      "Buyer-Intent SEO",
-      "Founder Authority",
-      "Video Storytelling",
-      "Pipeline Capture",
-      "Category Leadership",
-    ],
     portraitChannels: [
       "Paid Acquisition",
       "Buyer-Intent Search",

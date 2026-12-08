@@ -57,8 +57,10 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#050506] text-white font-sans antialiased selection:bg-white/20 selection:text-white`}
       >
-        <AnnouncementBar />
-        <Header />
+        <div className="sticky top-0 left-0 w-full z-50">
+          <AnnouncementBar />
+          <Header />
+        </div>
         {children}
       </body>
     </html>

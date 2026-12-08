@@ -7,7 +7,7 @@ export default function AnnouncementBar() {
 
   return (
     <div
-      className="relative z-50 overflow-hidden border-b border-[#E7CB73]/25 py-2 px-4"
+      className="relative z-50 overflow-hidden border-b border-[#E7CB73]/25 py-2.5 px-4"
       style={{
         background:
           "linear-gradient(95deg, #1E1709 0%, #4E3B16 28%, #735722 50%, #4E3B16 72%, #1E1709 100%)",
@@ -22,7 +22,7 @@ export default function AnnouncementBar() {
         }}
       />
 
-      <div className="relative z-10 max-w-[1120px] mx-auto flex items-center justify-center gap-3 text-[12px] tracking-[-0.01em]">
+      <div className="relative z-10 max-w-[1120px] mx-auto flex items-center justify-center gap-3.5 text-[13px] tracking-[-0.01em]">
         <span className="text-[#FAF0D7] font-normal truncate">{text}</span>
         <Link
           href={href}

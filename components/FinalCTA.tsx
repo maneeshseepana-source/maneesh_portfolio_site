@@ -8,8 +8,7 @@ import Reveal from "./Reveal";
 export default function FinalCTA() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const { title, description, emailPlaceholder, buttonText } =
-    siteContent.finalCta;
+  const { title, description, emailPlaceholder } = siteContent.finalCta;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,7 +48,7 @@ export default function FinalCTA() {
 
           <form
             onSubmit={handleSubmit}
-            className="w-full max-w-[400px] flex items-center rounded-lg border border-white/[0.14] bg-[#111114] p-1 shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-[#D4AF37]/40 focus-within:border-[#D4AF37]/60 transition-colors duration-200"
+            className="w-full max-w-[410px] flex items-center rounded-xl border border-white/[0.14] bg-[#0D0D10] p-1.5 hover:border-[#D4AF37]/40 focus-within:border-[#D4AF37]/60 transition-colors duration-200"
           >
             <input
               type="email"
@@ -61,9 +60,9 @@ export default function FinalCTA() {
             />
             <button
               type="submit"
-              className="px-4 py-2.5 text-[13px] font-medium text-[#050506] bg-white rounded-md shrink-0 cursor-pointer btn-gold-hover"
+              className="px-5 py-2.5 text-[13px] font-medium text-[#050506] bg-white rounded-lg shrink-0 cursor-pointer btn-gold-hover"
             >
-              {buttonText}
+              Book a Call
             </button>
           </form>
         </div>

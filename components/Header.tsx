@@ -25,41 +25,41 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
+      className={`relative w-full transition-all duration-300 border-b ${
         scrolled
           ? "bg-[#050506]/92 backdrop-blur-xl border-white/[0.08]"
           : "bg-[#050506]/80 backdrop-blur-md border-transparent"
       }`}
     >
-      <div className="max-w-[1120px] mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-[1120px] mx-auto px-6 h-[70px] flex items-center justify-between">
         <Link href="/" className="relative z-50 flex items-center group">
-          <span className="font-serif text-[22px] tracking-[0.01em] text-white group-hover:text-[#E7CB73] transition-colors duration-200 font-normal">
+          <span className="font-serif text-[24px] tracking-[0.01em] text-white group-hover:text-[#E7CB73] transition-colors duration-200 font-normal">
             {logo}
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-9">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-[13px] font-normal text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
+              className="text-[14px] font-normal text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
             >
               {link.name}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-5 relative z-50">
+        <div className="flex items-center gap-6 relative z-50">
           <Link
             href={secondaryCta.href}
-            className="hidden md:inline-block text-[13px] font-normal text-zinc-300 hover:text-[#E7CB73] transition-colors duration-200"
+            className="hidden md:inline-block text-[14px] font-normal text-zinc-300 hover:text-[#E7CB73] transition-colors duration-200"
           >
             {secondaryCta.text}
           </Link>
           <Link
             href={cta.href}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-[13px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
+            className="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
           >
             {cta.text}
           </Link>
