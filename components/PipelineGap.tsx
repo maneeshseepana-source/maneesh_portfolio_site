@@ -252,12 +252,8 @@ function DisconnectedChannelsVisual() {
       <div className="h-4 mt-2 flex items-center justify-center text-[11px] text-center">
         <span
           key={activeIsland.channel}
-          className="animate-silver-to-warm-fade truncate max-w-[340px]"
+          className="animate-silver-to-gold-fade truncate max-w-[340px]"
         >
-          <span className="animate-silver-to-gold-fade">
-            {activeIsland.channel}
-          </span>
-          {" · "}
           {activeIsland.detail}
         </span>
       </div>
