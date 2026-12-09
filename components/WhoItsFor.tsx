@@ -1,26 +1,97 @@
 "use client";
 
-import {
-  CircleUser,
-  Layers2,
-  Minus,
-  Sparkles,
-  TrendingUp,
-} from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
-const partnerIcons = [TrendingUp, Sparkles, CircleUser, Layers2];
+const SILVER_GRADIENT =
+  "linear-gradient(180deg, #f6f6fa 0%, #c8c8d4 46%, #747482 82%, #2c2c34 100%)";
+const GOLD_GRADIENT =
+  "linear-gradient(180deg, #fbf0cd 0%, #e7cb73 48%, #9b782b 82%, #3a2d13 100%)";
 
-const partnerFocusTags = [
-  "Active Sales Motion",
-  "Category Visibility",
-  "Executive Inbound",
-  "Long-Term Leverage",
+const INNER_VERTICES = [
+  { left: "33.3333%", top: "50%", delay: "0s" },
+  { left: "66.6667%", top: "50%", delay: "2.4s" },
 ];
 
+function VertexStar({
+  left,
+  top,
+  delay,
+}: {
+  left: string;
+  top: string;
+  delay: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      style={{ left, top }}
+      className="pointer-events-none hidden sm:flex items-center justify-center absolute z-20 -translate-x-1/2 -translate-y-1/2"
+    >
+      <span
+        style={{ animationDelay: delay }}
+        className="animate-vertex-twinkle inline-flex items-center justify-center text-[#E7CB73] bg-[#050506] p-1 rounded-full"
+      >
+        <svg width={12} height={12} viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0 L9.45 6.55 L16 8 L9.45 9.45 L8 16 L6.55 9.45 L0 8 L6.55 6.55 Z" />
+        </svg>
+      </span>
+    </span>
+  );
+}
+
+function MetallicLogo({
+  name,
+  src,
+  sizeClass,
+  tone,
+}: {
+  name: string;
+  src: string;
+  sizeClass: string;
+  tone: "silver" | "gold";
+}) {
+  return (
+    <div className="group relative flex items-center justify-center h-[120px] sm:h-[148px] px-6 border-b border-white/[0.08] last:border-b-0 sm:border-b-0">
+      <div
+        role="img"
+        aria-label={name}
+        title={name}
+        className={`${sizeClass} transition-all duration-300 ease-out group-hover:scale-[1.03] ${
+          tone === "silver"
+            ? "opacity-85 group-hover:opacity-100"
+            : "opacity-90 group-hover:opacity-100"
+        }`}
+        style={{
+          background: tone === "silver" ? SILVER_GRADIENT : GOLD_GRADIENT,
+          WebkitMaskImage: `url("${src}")`,
+          maskImage: `url("${src}")`,
+          WebkitMaskSize: "contain",
+          maskSize: "contain",
+          WebkitMaskRepeat: "no-repeat",
+          maskRepeat: "no-repeat",
+          WebkitMaskPosition: "center",
+          maskPosition: "center",
+        }}
+      />
+      {/* Linear-style subtle dark obsidian bottom falloff across every logo */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#050506]/75 via-[#050506]/25 to-transparent transition-opacity duration-300 group-hover:opacity-35"
+      />
+    </div>
+  );
+}
+
 export default function WhoItsFor() {
-  const { title, description, idealClients, notFor } = siteContent.whoItsFor;
+  const { title, description, logos } = siteContent.whoItsFor;
+  const cells = [
+    ...logos.map((logo) => ({ ...logo, tone: "silver" as const })),
+    ...[logos[2], logos[0], logos[1]].map((logo) => ({
+      ...logo,
+      tone: "gold" as const,
+    })),
+  ];
 
   return (
     <section
@@ -29,13 +100,13 @@ export default function WhoItsFor() {
     >
       <div className="max-w-[1120px] mx-auto">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-14 md:mb-16">
             <h2 className="font-serif font-normal text-[36px] sm:text-[44px] lg:text-[52px] text-white leading-[1.04] tracking-[-0.025em] mb-4">
               {title.main}{" "}
               <span className="italic font-normal text-slash-gold">
                 {title.highlight}
-              </span>{" "}
-              {title.suffix}
+              </span>
+              {title.suffix ? ` ${title.suffix}` : ""}
             </h2>
             <p className="text-[15px] md:text-[16px] text-zinc-400 leading-[1.65]">
               {description}
@@ -43,69 +114,65 @@ export default function WhoItsFor() {
           </div>
         </Reveal>
 
-        {/* Shared-1px 2x2 Architectural Partner Grid */}
+        {/* Open 2x3 Architectural Line Grid (faded extremes, stars dead-centered on interior intersections) */}
         <Reveal delay={60}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden mb-16">
-            {idealClients.map((client, idx) => {
-              const Icon = partnerIcons[idx] ?? TrendingUp;
-              const focusTag = partnerFocusTags[idx] ?? "";
-              return (
-                <div
-                  key={client.title}
-                  className="group bg-[#09090C] hover:bg-[#0D0D11] transition-colors duration-300 p-8 md:p-10 flex flex-col justify-between gap-10"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-lg border border-white/[0.08] bg-white/[0.02] group-hover:border-[#D4AF37]/35 group-hover:text-[#E7CB73] transition-colors flex items-center justify-center text-zinc-300">
-                      <Icon size={18} />
-                    </div>
-                    <span className="text-[11px] font-mono text-zinc-500 group-hover:text-[#E7CB73] transition-colors">
-                      {focusTag}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="font-serif text-[28px] md:text-[32px] text-white group-hover:text-[#E7CB73] transition-colors tracking-[-0.02em] leading-tight mb-2.5">
-                      {client.title}
-                    </h3>
-                    <p className="text-[14px] md:text-[15px] text-zinc-400 leading-[1.65] max-w-md">
-                      {client.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
-
-        {/* Open Hairline Qualification Filter (No heavy card wrappers or fake avatars) */}
-        <Reveal delay={100}>
-          <div className="border-t border-b border-white/[0.08] py-12 grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
-            <div>
-              <h3 className="font-serif font-normal text-[32px] md:text-[38px] text-white leading-[1.08] tracking-[-0.02em] mb-3">
-                {notFor.title}
-              </h3>
-              <p className="text-[14px] md:text-[15px] text-zinc-400 leading-[1.65] max-w-sm">
-                {notFor.description}
-              </p>
+          <div className="relative max-w-[960px] mx-auto">
+            {/* Internal horizontal seam faded softly at left & right extremes */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute inset-x-0 top-1/2 -translate-y-1/2 h-px overflow-hidden"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 12%, rgba(255,255,255,0.1) 88%, transparent 100%)",
+              }}
+            >
+              <div
+                className="h-full w-44 animate-banner-shimmer"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(231, 203, 115, 0.55), transparent)",
+                }}
+              />
             </div>
 
-            <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500 mb-4">
-                {notFor.preList}
-              </p>
-              <ul className="divide-y divide-white/[0.07] border-t border-white/[0.07]">
-                {notFor.items.map((item) => (
-                  <li
-                    key={item}
-                    className="py-3.5 flex items-start gap-3 text-[14px] md:text-[15px] text-zinc-300"
-                  >
-                    <span className="inline-flex text-zinc-600 mt-0.5 shrink-0">
-                      <Minus size={15} />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            {/* Internal vertical seams faded softly at top & bottom extremes */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute inset-y-0 left-1/3 -translate-x-1/2 w-px"
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.1) 16%, rgba(255,255,255,0.1) 84%, transparent 100%)",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute inset-y-0 left-2/3 -translate-x-1/2 w-px"
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.1) 16%, rgba(255,255,255,0.1) 84%, transparent 100%)",
+              }}
+            />
+
+            {/* Dead-centered 4-point champagne-gold stars at the two inner cross intersections */}
+            {INNER_VERTICES.map((v, i) => (
+              <VertexStar
+                key={i}
+                left={v.left}
+                top={v.top}
+                delay={v.delay}
+              />
+            ))}
+
+            <div className="grid grid-cols-1 sm:grid-cols-3">
+              {cells.map((cell, idx) => (
+                <MetallicLogo
+                  key={`${cell.tone}-${cell.name}-${idx}`}
+                  name={cell.name}
+                  src={cell.src}
+                  sizeClass={cell.sizeClass}
+                  tone={cell.tone}
+                />
+              ))}
             </div>
           </div>
         </Reveal>

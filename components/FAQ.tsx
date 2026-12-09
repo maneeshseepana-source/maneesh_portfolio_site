@@ -8,7 +8,7 @@ import Reveal from "./Reveal";
 
 export default function FAQ() {
   const { title, description, cta, items } = siteContent.faq;
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section

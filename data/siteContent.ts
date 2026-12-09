@@ -1,13 +1,4 @@
-import {
-  Globe,
-  Layers2,
-  Search,
-  Send,
-  Sparkles,
-  TrendingUp,
-  UserPlus,
-  Zap,
-} from "runeicons-react";
+import { Layers2, Search, Send, Zap } from "runeicons-react";
 
 export const siteContent = {
   announcement: {
@@ -170,50 +161,29 @@ export const siteContent = {
   },
   whoItsFor: {
     title: {
-      main: "Built for",
-      highlight: "growth-stage",
-      suffix: "teams",
+      main: "Businesses I've",
+      highlight: "Worked With",
+      suffix: "",
     },
     description:
-      "Precise demand systems engineered for SaaS and AI organizations ready to scale with intent and authority.",
-    idealClients: [
+      "B2B SaaS, AI, and technology teams I've partnered with to build predictable pipeline and category authority.",
+    logos: [
       {
-        title: "Growth-Stage SaaS",
-        description:
-          "B2B SaaS companies with active sales motions looking to scale past their current plateau with high-intent pipeline.",
-        icon: Globe,
+        name: "WINTRACTION",
+        src: "/sample%20company%20logo1.png",
+        sizeClass: "w-[196px] h-[50px]",
       },
       {
-        title: "AI Startups",
-        description:
-          "AI-first platforms needing to cut through market noise and establish credible category authority.",
-        icon: Sparkles,
+        name: "Gemini",
+        src: "/sample%20company%20logo2.png",
+        sizeClass: "w-[188px] h-[82px]",
       },
       {
-        title: "Founder-Led Tech",
-        description:
-          "Technical founders ready to turn domain expertise into a compounding inbound revenue engine.",
-        icon: UserPlus,
-      },
-      {
-        title: "Ready-to-Scale Teams",
-        description:
-          "Marketing and sales teams ready to unite and invest in compounding leverage rather than short-term hacks.",
-        icon: TrendingUp,
+        name: "SyncureOS",
+        src: "/sample%20company%20logo3.png",
+        sizeClass: "w-[214px] h-[44px]",
       },
     ],
-    notFor: {
-      title: "Who this isn't for",
-      description:
-        "We partner best with teams that value clarity, consistency, and compounding results over time.",
-      preList: "We may not be the right fit if:",
-      items: [
-        "You’re in the early idea stage without validated traction",
-        "You’re exploring short-term marketing experiments",
-        "You’re looking for quick wins over foundational systems",
-        "You prefer tactical execution without strategic alignment",
-      ],
-    },
   },
   whatMakesDifferent: {
     comparisonTitle: {

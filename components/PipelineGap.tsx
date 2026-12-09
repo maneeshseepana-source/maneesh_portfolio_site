@@ -1,243 +1,232 @@
 "use client";
 
-import { Activity, Funnel, TrendingUp, Ungroup } from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
-const gapIcons = [Funnel, Ungroup, Activity, TrendingUp];
+function TrafficLeakVisual() {
+  const stages = [
+    {
+      label: "Website Visitors",
+      widthClass: "w-full",
+      barWidth: "92%",
+      isGold: false,
+      delay: "0s",
+    },
+    {
+      label: "Page Engagement",
+      widthClass: "w-[84%] mx-auto",
+      barWidth: "62%",
+      isGold: false,
+      delay: "0.45s",
+    },
+    {
+      label: "Sales Opportunities",
+      widthClass: "w-[68%] mx-auto",
+      barWidth: "10%",
+      isGold: true,
+      delay: "0.9s",
+    },
+  ];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative w-full h-full flex flex-col justify-center px-5 sm:px-7"
+    >
+      <div className="w-full max-w-[330px] mx-auto space-y-2.5">
+        {stages.map((stage) => (
+          <div
+            key={stage.label}
+            className={`${stage.widthClass} rounded-lg border border-white/[0.08] bg-[#0B0B0F] px-3 py-2`}
+          >
+            <div className="flex items-center justify-between text-[10.5px] mb-1.5">
+              <span
+                className={
+                  stage.isGold ? "text-[#E7CB73] font-medium" : "text-zinc-400"
+                }
+              >
+                {stage.label}
+              </span>
+              <span
+                className={`font-mono text-[9.5px] uppercase tracking-wider ${
+                  stage.isGold ? "text-[#E7CB73]/80" : "text-zinc-600"
+                }`}
+              >
+                {stage.isGold ? "Trickle" : "High"}
+              </span>
+            </div>
+
+            <div className="h-1.5 w-full rounded-full bg-white/[0.04] overflow-hidden">
+              <div
+                style={{ width: stage.barWidth, animationDelay: stage.delay }}
+                className={`h-full rounded-full ${
+                  stage.isGold
+                    ? "animate-soft-breathe bg-gradient-to-r from-[#D4AF37] to-[#F5E6BA] shadow-[0_0_10px_rgba(231,203,115,0.4)]"
+                    : "animate-funnel-pulse origin-left bg-gradient-to-r from-zinc-500/70 to-zinc-300/75"
+                }`}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DisconnectedChannelsVisual() {
+  const islands = [
+    {
+      channel: "Paid Ads",
+      metric: "Clicks",
+      style: "-rotate-3 -translate-y-2",
+      delay: "0s",
+    },
+    {
+      channel: "SEO",
+      metric: "Rankings",
+      style: "rotate-2 translate-y-2",
+      delay: "1.1s",
+    },
+    {
+      channel: "Content",
+      metric: "Posts",
+      style: "rotate-3 -translate-y-1",
+      delay: "2.2s",
+    },
+    {
+      channel: "Social",
+      metric: "Views",
+      style: "-rotate-2 translate-y-2",
+      delay: "3.3s",
+    },
+  ];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative w-full h-full flex items-center justify-center px-3"
+    >
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full max-w-[360px]">
+        {islands.map((item) => (
+          <div
+            key={item.channel}
+            style={{ animationDelay: item.delay }}
+            className={`animate-float-gentle ${item.style} rounded-lg border border-white/[0.1] bg-gradient-to-b from-[#14141A] to-[#0A0A0D] px-3 py-3 shadow-[0_12px_26px_rgba(0,0,0,0.6)] group-hover:border-white/[0.18] transition-colors duration-300`}
+          >
+            <div className="flex items-center justify-between mb-2.5">
+              <span className="text-[10.5px] font-medium text-zinc-200 truncate">
+                {item.channel}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-zinc-500 shrink-0" />
+            </div>
+            <div className="text-[9.5px] font-mono uppercase tracking-[0.08em] text-zinc-500 mb-2">
+              {item.metric}
+            </div>
+            <div className="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden">
+              <div className="h-full w-2/3 rounded-full bg-white/20" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function InconsistentPipelineVisual() {
+  const months = [
+    { label: "Jan", height: "86%", strong: true, delay: "0s" },
+    { label: "Feb", height: "14%", strong: false, delay: "0.3s" },
+    { label: "Mar", height: "9%", strong: false, delay: "0.6s" },
+    { label: "Apr", height: "78%", strong: true, delay: "0.9s" },
+    { label: "May", height: "12%", strong: false, delay: "1.2s" },
+    { label: "Jun", height: "88%", strong: true, delay: "1.5s" },
+  ];
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative w-full h-full flex flex-col justify-end px-6 sm:px-8 pb-3 pt-4"
+    >
+      <div className="w-full max-w-[320px] mx-auto">
+        <div className="h-[96px] flex items-end gap-3.5 border-b border-white/[0.1] pb-2">
+          {months.map((m) => (
+            <div
+              key={m.label}
+              style={{ height: m.height, animationDelay: m.delay }}
+              className={`flex-1 rounded-t-md transition-all duration-300 ${
+                m.strong
+                  ? "animate-soft-breathe border-t border-x border-[#F5E6BA]/50 bg-gradient-to-b from-[#E7CB73]/90 via-[#D4AF37]/40 to-[#D4AF37]/5"
+                  : "border-t border-x border-white/[0.08] bg-white/[0.04]"
+              }`}
+            />
+          ))}
+        </div>
+
+        <div className="grid grid-cols-6 gap-3.5 pt-2 text-center">
+          {months.map((m) => (
+            <span
+              key={m.label}
+              className={`text-[10px] font-mono ${
+                m.strong ? "text-[#E7CB73]/90" : "text-zinc-600"
+              }`}
+            >
+              {m.label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function RisingCostsVisual() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative w-full h-full flex flex-col justify-center px-6 sm:px-8"
+    >
+      <div className="w-full max-w-[320px] mx-auto space-y-5">
+        {/* Top Meter: Rising Marketing & CAC Spend */}
+        <div>
+          <div className="flex items-center justify-between text-[11px] mb-2">
+            <span className="text-zinc-200 font-medium">Marketing Spend</span>
+            <span className="text-[#E7CB73] text-[10px] font-mono tracking-wider uppercase">
+              Rising
+            </span>
+          </div>
+          <div className="relative h-3.5 w-full rounded-full bg-white/[0.05] border border-white/[0.08] overflow-hidden p-[2px]">
+            <div className="animate-cac-surge origin-left h-full w-full rounded-full bg-gradient-to-r from-[#A88435] via-[#D4AF37] to-[#F5E6BA]" />
+          </div>
+        </div>
+
+        {/* Bottom Meter: Flat New Customer Acquisition */}
+        <div>
+          <div className="flex items-center justify-between text-[11px] mb-2">
+            <span className="text-zinc-400">Customers Acquired</span>
+            <span className="text-zinc-500 text-[10px] font-mono tracking-wider uppercase">
+              Stagnant
+            </span>
+          </div>
+          <div className="relative h-3.5 w-full rounded-full bg-white/[0.04] border border-white/[0.06] overflow-hidden p-[2px]">
+            <div className="animate-returns-stall origin-left h-full w-full rounded-full bg-gradient-to-r from-zinc-600 to-zinc-400" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function GapVisual({ index }: { index: number }) {
   switch (index) {
     case 0:
-      // 01. Traffic Without Conversions: Broad traffic streams dropping off before a narrow gate
-      return (
-        <svg
-          viewBox="0 0 280 76"
-          className="w-full max-w-[260px] h-[72px]"
-          aria-hidden="true"
-        >
-          {/* Broad incoming traffic lines converging then scattering */}
-          <path
-            d="M16 14 C75 14, 105 28, 138 34 C155 34, 165 18, 184 12"
-            fill="none"
-            stroke="rgba(255,255,255,0.18)"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-          <path
-            d="M16 28 C78 28, 108 35, 138 37 C156 37, 168 26, 186 22"
-            fill="none"
-            stroke="rgba(255,255,255,0.22)"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-          <path
-            d="M16 48 C78 48, 108 41, 138 39 C156 39, 168 50, 186 54"
-            fill="none"
-            stroke="rgba(255,255,255,0.22)"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-          <path
-            d="M16 62 C75 62, 105 48, 138 42 C155 42, 165 58, 184 64"
-            fill="none"
-            stroke="rgba(255,255,255,0.18)"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-
-          {/* Narrow threshold gate */}
-          <line
-            x1="142"
-            y1="14"
-            x2="142"
-            y2="31"
-            stroke="rgba(255,255,255,0.16)"
-            strokeWidth="1"
-          />
-          <line
-            x1="142"
-            y1="45"
-            x2="142"
-            y2="62"
-            stroke="rgba(255,255,255,0.16)"
-            strokeWidth="1"
-          />
-
-          {/* Solitary thread passing through to qualified opportunity */}
-          <path
-            d="M16 38 L254 38"
-            fill="none"
-            stroke="#E7CB73"
-            className="opacity-65 group-hover:opacity-100 transition-opacity duration-300"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <circle
-            cx="256"
-            cy="38"
-            r="3"
-            fill="#E7CB73"
-            className="opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-          />
-        </svg>
-      );
-
+      return <TrafficLeakVisual />;
     case 1:
-      // 02. Disconnected Marketing: Isolated channel nodes without a unified core
-      return (
-        <svg
-          viewBox="0 0 280 76"
-          className="w-full max-w-[260px] h-[72px]"
-          aria-hidden="true"
-        >
-          {/* Broken dashed links showing missing orchestration */}
-          <line
-            x1="62"
-            y1="24"
-            x2="128"
-            y2="38"
-            stroke="rgba(255,255,255,0.14)"
-            strokeWidth="1.2"
-            strokeDasharray="3 5"
-          />
-          <line
-            x1="62"
-            y1="54"
-            x2="128"
-            y2="38"
-            stroke="rgba(255,255,255,0.14)"
-            strokeWidth="1.2"
-            strokeDasharray="3 5"
-          />
-          <line
-            x1="218"
-            y1="24"
-            x2="152"
-            y2="38"
-            stroke="rgba(255,255,255,0.14)"
-            strokeWidth="1.2"
-            strokeDasharray="3 5"
-          />
-          <line
-            x1="218"
-            y1="54"
-            x2="152"
-            y2="38"
-            stroke="rgba(255,255,255,0.14)"
-            strokeWidth="1.2"
-            strokeDasharray="3 5"
-          />
-
-          {/* Four isolated channel nodes */}
-          {[
-            { cx: 52, cy: 22 },
-            { cx: 52, cy: 54 },
-            { cx: 228, cy: 22 },
-            { cx: 228, cy: 54 },
-          ].map((pt, i) => (
-            <g key={i}>
-              <circle
-                cx={pt.cx}
-                cy={pt.cy}
-                r="9"
-                fill="#0A0A0D"
-                stroke="rgba(255,255,255,0.22)"
-                strokeWidth="1.2"
-              />
-              <circle
-                cx={pt.cx}
-                cy={pt.cy}
-                r="2.5"
-                fill="rgba(255,255,255,0.45)"
-              />
-            </g>
-          ))}
-
-          {/* Missing central strategy anchor (dashed ring warming gold on hover) */}
-          <circle
-            cx="140"
-            cy="38"
-            r="12"
-            fill="#070709"
-            stroke="#E7CB73"
-            strokeWidth="1.25"
-            strokeDasharray="3 3"
-            className="opacity-40 group-hover:opacity-90 transition-opacity duration-300"
-          />
-          <circle
-            cx="140"
-            cy="38"
-            r="2.5"
-            fill="#E7CB73"
-            className="opacity-45 group-hover:opacity-100 transition-opacity duration-300"
-          />
-        </svg>
-      );
-
+      return <DisconnectedChannelsVisual />;
     case 2:
-      // 03. An Inconsistent Pipeline: Boom-and-bust spike & drought waveform
-      return (
-        <svg
-          viewBox="0 0 280 76"
-          className="w-full max-w-[260px] h-[72px]"
-          aria-hidden="true"
-        >
-          {/* Baseline horizon */}
-          <line
-            x1="12"
-            y1="60"
-            x2="268"
-            y2="60"
-            stroke="rgba(255,255,255,0.1)"
-            strokeWidth="1"
-            strokeDasharray="2 4"
-          />
-          {/* Volatile peaks followed by dry troughs */}
-          <path
-            d="M14 54 C32 54, 42 16, 62 16 C82 16, 92 58, 122 58 L156 58 C176 58, 186 24, 204 24 C222 24, 232 58, 266 58"
-            fill="none"
-            stroke="#E7CB73"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            className="opacity-65 group-hover:opacity-100 transition-opacity duration-300"
-          />
-          <circle cx="62" cy="16" r="2.75" fill="#E7CB73" />
-          <circle cx="139" cy="58" r="2.25" fill="rgba(255,255,255,0.35)" />
-          <circle cx="204" cy="24" r="2.75" fill="#E7CB73" />
-        </svg>
-      );
-
+      return <InconsistentPipelineVisual />;
     case 3:
     default:
-      // 04. Rising Acquisition Costs: Diverging rising cost curve vs flattening pipeline return
-      return (
-        <svg
-          viewBox="0 0 280 76"
-          className="w-full max-w-[260px] h-[72px]"
-          aria-hidden="true"
-        >
-          {/* Flattening pipeline return curve */}
-          <path
-            d="M16 56 C85 52, 155 48, 262 47"
-            fill="none"
-            stroke="rgba(255,255,255,0.24)"
-            strokeWidth="1.3"
-            strokeDasharray="4 4"
-            strokeLinecap="round"
-          />
-          {/* Rising customer acquisition cost curve */}
-          <path
-            d="M16 58 C95 54, 175 38, 260 14"
-            fill="none"
-            stroke="#E7CB73"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            className="opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-          />
-          <circle cx="260" cy="14" r="3" fill="#E7CB73" />
-        </svg>
-      );
+      return <RisingCostsVisual />;
   }
 }
 
@@ -270,42 +259,38 @@ export default function PipelineGap() {
           </div>
         </Reveal>
 
-        {/* Architectural 2x2 Storytelling Friction Matrix */}
+        {/* Architectural 2x2 Visual Storytelling Matrix */}
         <Reveal delay={70}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden">
-            {items.map((item, idx) => {
-              const Icon = gapIcons[idx] ?? Funnel;
-              return (
+            {items.map((item, idx) => (
+              <div
+                key={item.number}
+                className="group bg-[#08080B] hover:bg-[#0B0B0F] transition-colors duration-300 p-7 sm:p-8 md:p-10 flex flex-col justify-between gap-7"
+              >
+                {/* Open Sculptural Visual Canvas */}
                 <div
-                  key={item.number}
-                  className="group bg-[#08080B] hover:bg-[#0C0C10] transition-colors duration-300 p-8 md:p-10 flex flex-col justify-between gap-8"
+                  className="h-[164px] relative flex items-center justify-center rounded-xl"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255,255,255,0.02), transparent 80%)",
+                  }}
                 >
-                  {/* Visual Storytelling Diagram */}
-                  <div className="h-24 rounded-xl bg-[#050506] border border-white/[0.05] group-hover:border-[#D4AF37]/25 transition-colors duration-300 px-5 flex items-center justify-center">
-                    <GapVisual index={idx} />
-                  </div>
-
-                  {/* Diagnostic Narrative */}
-                  <div>
-                    <div className="flex items-center justify-between gap-4 mb-2.5">
-                      <h3 className="font-serif text-[25px] sm:text-[28px] text-white tracking-[-0.02em] leading-[1.15]">
-                        <span className="text-[#E7CB73] mr-2">
-                          {item.number}.
-                        </span>
-                        {item.title}
-                      </h3>
-                      <span className="inline-flex shrink-0 text-zinc-600 group-hover:text-[#E7CB73] transition-colors duration-300">
-                        <Icon size={16} />
-                      </span>
-                    </div>
-
-                    <p className="text-[14px] md:text-[15px] text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300 leading-[1.65] max-w-md">
-                      {item.description}
-                    </p>
-                  </div>
+                  <GapVisual index={idx} />
                 </div>
-              );
-            })}
+
+                {/* Editorial Diagnostic Copy */}
+                <div>
+                  <h3 className="font-serif text-[25px] sm:text-[28px] text-white tracking-[-0.02em] leading-[1.15] mb-2.5">
+                    <span className="text-[#E7CB73] mr-2">{item.number}.</span>
+                    {item.title}
+                  </h3>
+
+                  <p className="text-[14px] md:text-[15px] text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300 leading-[1.65] max-w-md">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </Reveal>
       </div>
