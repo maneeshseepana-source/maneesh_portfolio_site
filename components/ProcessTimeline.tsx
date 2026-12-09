@@ -323,10 +323,10 @@ export default function ProcessTimeline() {
                           </h4>
                           <p
                             className={`text-[14px] md:text-[15px] leading-[1.65] max-w-lg transition-colors duration-300 ${isCurrent
-                                ? "text-zinc-300"
+                                ? "text-zinc-400"
                                 : isReached
-                                  ? "text-zinc-400"
-                                  : "text-zinc-400/75 group-hover:text-zinc-300"
+                                  ? "text-zinc-500"
+                                  : "text-zinc-500/80 group-hover:text-zinc-400"
                               }`}
                           >
                             {step.description}

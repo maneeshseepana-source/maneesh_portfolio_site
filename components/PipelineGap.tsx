@@ -140,7 +140,14 @@ function TrafficLeakVisual() {
       </div>
 
       <div className="h-4 mt-2 flex items-center justify-center text-[11px] text-center">
-        <span className="truncate max-w-[330px] text-zinc-400">
+        <span
+          key={activeStage.label}
+          className={`truncate max-w-[330px] ${
+            activeStage.isGold
+              ? "animate-silver-to-gold-fade"
+              : "animate-silver-to-warm-fade"
+          }`}
+        >
           {activeStage.detail}
         </span>
       </div>
@@ -243,8 +250,13 @@ function DisconnectedChannelsVisual() {
       </div>
 
       <div className="h-4 mt-2 flex items-center justify-center text-[11px] text-center">
-        <span className="truncate max-w-[340px] text-zinc-400">
-          <span className="text-[#E7CB73]">{activeIsland.channel}</span>
+        <span
+          key={activeIsland.channel}
+          className="animate-silver-to-warm-fade truncate max-w-[340px]"
+        >
+          <span className="animate-silver-to-gold-fade">
+            {activeIsland.channel}
+          </span>
           {" · "}
           {activeIsland.detail}
         </span>
@@ -276,16 +288,17 @@ function InconsistentPipelineVisual() {
     >
       <div className="w-full max-w-[320px] mx-auto flex items-center justify-between text-[10.5px] h-4">
         <span className="text-zinc-500 font-mono uppercase tracking-[0.1em] text-[9.5px]">
-          {activeMonth ? `${activeMonth.label} Snapshot` : "Monthly Pipeline"}
+          {activeMonth.label} Snapshot
         </span>
         <span
-          className={`text-[11px] transition-opacity duration-200 ${
-            activeMonth
-              ? `opacity-100 ${activeMonth.strong ? "text-[#E7CB73]" : "text-zinc-400"}`
-              : "opacity-0"
+          key={activeMonth.label}
+          className={`text-[11px] ${
+            activeMonth.strong
+              ? "animate-silver-to-gold-fade"
+              : "animate-silver-to-warm-fade"
           }`}
         >
-          {activeMonth?.summary ?? ""}
+          {activeMonth.summary}
         </span>
       </div>
 
@@ -401,7 +414,7 @@ function RisingCostsVisual() {
         {/* Subtle Quarter Scrubber */}
         <div className="flex items-center justify-between mb-3.5">
           <span className="text-[9.5px] font-mono uppercase tracking-[0.1em] text-zinc-500">
-            {activeQuarter ? `${activeQuarter.label} Efficiency` : "Spend vs. Returns"}
+            {activeQuarter.label} Efficiency
           </span>
 
           <div
@@ -434,8 +447,11 @@ function RisingCostsVisual() {
           <div>
             <div className="flex items-center justify-between text-[11px] mb-1.5">
               <span className="text-zinc-200 font-medium">Marketing Spend</span>
-              <span className="text-[#E7CB73] text-[10px] font-mono tracking-wider uppercase">
-                {activeQuarter ? activeQuarter.spendState : "Rising"}
+              <span
+                key={activeQuarter.label}
+                className="animate-silver-to-gold-fade text-[10px] font-mono tracking-wider uppercase"
+              >
+                {activeQuarter.spendState}
               </span>
             </div>
             <div className="relative h-3 w-full rounded-full bg-white/[0.05] border border-white/[0.08] overflow-hidden p-[2px]">
@@ -450,7 +466,10 @@ function RisingCostsVisual() {
           <div>
             <div className="flex items-center justify-between text-[11px] mb-1.5">
               <span className="text-zinc-400">Customers Acquired</span>
-              <span className="text-zinc-500 text-[10px] font-mono tracking-wider uppercase">
+              <span
+                key={activeQuarter.label}
+                className="animate-silver-to-warm-fade text-[10px] font-mono tracking-wider uppercase"
+              >
                 {activeQuarter.customerState}
               </span>
             </div>

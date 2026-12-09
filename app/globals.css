@@ -530,6 +530,54 @@
   animation: returns-stall 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+@keyframes silver-to-gold-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+    color: #d4d4de;
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateY(0);
+    color: #d4d4de;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    color: #e7cb73;
+  }
+}
+
+.animate-silver-to-gold-fade {
+  animation: silver-to-gold-fade 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes silver-to-warm-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+    color: #c8c8d4;
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateY(0);
+    color: #c8c8d4;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    color: #c2b28b;
+  }
+}
+
+.animate-silver-to-warm-fade {
+  animation: silver-to-warm-fade 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -549,7 +597,9 @@
   .animate-vertex-twinkle,
   .animate-funnel-pulse,
   .animate-cac-surge,
-  .animate-returns-stall {
+  .animate-returns-stall,
+  .animate-silver-to-gold-fade,
+  .animate-silver-to-warm-fade {
     animation: none !important;
   }
 
