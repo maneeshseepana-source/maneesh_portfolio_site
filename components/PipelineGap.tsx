@@ -241,7 +241,7 @@ export default function PipelineGap() {
       <div className="max-w-[1120px] mx-auto">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-8 lg:gap-16 items-end mb-14 md:mb-16">
-            <h2 className="font-serif font-normal text-[36px] sm:text-[44px] lg:text-[52px] text-white leading-[1.04] tracking-[-0.025em]">
+            <h2 className="section-heading">
               {title.main}{" "}
               <span className="italic font-normal text-slash-gold">
                 {title.highlight}

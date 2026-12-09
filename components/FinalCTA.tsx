@@ -24,7 +24,7 @@ export default function FinalCTA() {
   return (
     <section
       id="apply"
-      className="py-24 md:py-32 px-6 relative overflow-hidden bg-[#050506] border-t border-white/[0.07]"
+      className="py-16 md:py-20 px-6 relative overflow-hidden bg-[#050506] border-t border-white/[0.07]"
     >
       <div
         className="absolute inset-0 pointer-events-none"
@@ -36,7 +36,7 @@ export default function FinalCTA() {
 
       <Reveal>
         <div className="relative max-w-3xl mx-auto text-center flex flex-col items-center z-10">
-          <h2 className="font-serif font-normal text-[40px] sm:text-[50px] lg:text-[60px] text-white mb-4 leading-[1.02] tracking-[-0.03em] text-balance">
+          <h2 className="section-heading mb-4 text-balance">
             {title.main}{" "}
             <span className="italic font-normal text-slash-gold">
               {title.highlight}

@@ -18,7 +18,7 @@ export default function FAQ() {
       <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-16 items-start">
         <Reveal className="lg:sticky lg:top-24">
           <div>
-            <h2 className="font-serif font-normal text-[36px] sm:text-[44px] lg:text-[50px] text-white mb-4 leading-[1.04] tracking-[-0.025em] max-w-xs">
+            <h2 className="section-heading mb-4 max-w-xs">
               {title}
             </h2>
             <p className="text-[14px] md:text-[15px] text-zinc-400 leading-[1.6] max-w-xs">

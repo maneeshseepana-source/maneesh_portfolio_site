@@ -150,6 +150,7 @@ export const siteContent = {
     ],
     quote: {
       text: "If your marketing isn’t driving revenue conversations, it’s not demand generation.",
+      highlight: "revenue conversations",
       author: "Maneesh Seepana",
       role: "B2B Demand Generation Strategist",
     },

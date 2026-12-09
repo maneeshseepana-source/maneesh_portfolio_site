@@ -101,7 +101,7 @@ export default function WhoItsFor() {
       <div className="max-w-[1120px] mx-auto">
         <Reveal>
           <div className="text-center max-w-2xl mx-auto mb-14 md:mb-16">
-            <h2 className="font-serif font-normal text-[36px] sm:text-[44px] lg:text-[52px] text-white leading-[1.04] tracking-[-0.025em] mb-4">
+            <h2 className="section-heading mb-4">
               {title.main}{" "}
               <span className="italic font-normal text-slash-gold">
                 {title.highlight}

@@ -53,7 +53,34 @@ export default function ProcessTimeline() {
   const [quoteVisible, setQuoteVisible] = useState(false);
   const [metricProgress, setMetricProgress] = useState(0);
 
-  const quoteWords = `\u201C${quote.text}\u201D`.split(" ");
+  const fullQuote = `\u201C${quote.text}\u201D`;
+  const highlightPhrase = quote.highlight ?? "";
+  const hlStart = highlightPhrase ? fullQuote.indexOf(highlightPhrase) : -1;
+  const hlEnd = hlStart >= 0 ? hlStart + highlightPhrase.length : -1;
+
+  const quoteTokens = (() => {
+    const tokens: { prefix: string; highlighted: string; suffix: string }[] = [];
+    let cursor = 0;
+    for (const word of fullQuote.split(" ")) {
+      const start = cursor;
+      const end = start + word.length;
+      cursor = end + 1;
+
+      if (hlStart < 0 || end <= hlStart || start >= hlEnd) {
+        tokens.push({ prefix: word, highlighted: "", suffix: "" });
+        continue;
+      }
+
+      const relStart = Math.max(0, hlStart - start);
+      const relEnd = Math.min(word.length, hlEnd - start);
+      tokens.push({
+        prefix: word.slice(0, relStart),
+        highlighted: word.slice(relStart, relEnd),
+        suffix: word.slice(relEnd),
+      });
+    }
+    return tokens;
+  })();
 
   useEffect(() => {
     const prefersReducedMotion =
@@ -200,7 +227,7 @@ export default function ProcessTimeline() {
         <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.14fr] gap-12 lg:gap-20 items-start">
           <div className="lg:sticky lg:top-36">
             <Reveal>
-              <h2 className="font-serif font-normal text-[36px] sm:text-[42px] lg:text-[48px] text-white leading-[1.04] tracking-[-0.025em] mb-6">
+              <h2 className="section-heading mb-6">
                 {title.main}{" "}
                 <span className="italic font-normal text-slash-gold">
                   {title.highlight}
@@ -261,13 +288,12 @@ export default function ProcessTimeline() {
                         {/* Centered squircle icon node that stays filled gold once reached */}
                         <div className="pt-0.5">
                           <div
-                            className={`relative z-10 w-10 h-10 rounded-lg border flex items-center justify-center transition-all duration-300 ease-out ${
-                              isCurrent
+                            className={`relative z-10 w-10 h-10 rounded-lg border flex items-center justify-center transition-all duration-300 ease-out ${isCurrent
                                 ? "card-metallic-gold border-[#F5E6BA]/75 text-[#050506] scale-105 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_22px_rgba(212,175,55,0.28)]"
                                 : isReached
                                   ? "card-metallic-gold border-[#F5E6BA]/55 text-[#050506] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_12px_rgba(212,175,55,0.16)]"
                                   : "border-white/[0.12] bg-[#0B0B0E] text-zinc-400 group-hover:border-[#D4AF37]/40 group-hover:text-zinc-200"
-                            }`}
+                              }`}
                           >
                             <Icon size={17} />
                           </div>
@@ -276,35 +302,32 @@ export default function ProcessTimeline() {
                         {/* Open borderless step copy with clear active / reached / upcoming hierarchy */}
                         <div className="pt-1">
                           <h4
-                            className={`font-serif text-[22px] sm:text-[25px] tracking-[-0.02em] leading-[1.18] mb-1.5 transition-colors duration-300 ${
-                              isCurrent
+                            className={`font-serif text-[22px] sm:text-[25px] tracking-[-0.02em] leading-[1.18] mb-1.5 transition-colors duration-300 ${isCurrent
                                 ? "text-white"
                                 : isReached
                                   ? "text-zinc-200 group-hover:text-white"
                                   : "text-zinc-300/80 group-hover:text-white"
-                            }`}
+                              }`}
                           >
                             <span
-                              className={`mr-2 transition-colors duration-300 ${
-                                isCurrent
+                              className={`mr-2 transition-colors duration-300 ${isCurrent
                                   ? "text-[#E7CB73]"
                                   : isReached
                                     ? "text-[#E7CB73]/85"
                                     : "text-zinc-500 group-hover:text-zinc-300"
-                              }`}
+                                }`}
                             >
                               {step.number}.
                             </span>
                             {step.title}
                           </h4>
                           <p
-                            className={`text-[14px] md:text-[15px] leading-[1.65] max-w-lg transition-colors duration-300 ${
-                              isCurrent
+                            className={`text-[14px] md:text-[15px] leading-[1.65] max-w-lg transition-colors duration-300 ${isCurrent
                                 ? "text-zinc-300"
                                 : isReached
                                   ? "text-zinc-400"
                                   : "text-zinc-400/75 group-hover:text-zinc-300"
-                            }`}
+                              }`}
                           >
                             {step.description}
                           </p>
@@ -328,8 +351,8 @@ export default function ProcessTimeline() {
               aria-label={`“${quote.text}”`}
               className="font-serif font-normal text-[30px] sm:text-[38px] md:text-[44px] text-white leading-[1.12] tracking-[-0.025em] mb-6 text-balance"
             >
-              {quoteWords.map((word, idx) => (
-                <span key={`${word}-${idx}`} aria-hidden="true">
+              {quoteTokens.map((token, idx) => (
+                <span key={`${token.prefix}${token.highlighted}${token.suffix}-${idx}`} aria-hidden="true">
                   <span
                     style={{
                       transitionDelay: quoteVisible ? `${idx * 65}ms` : "0ms",
@@ -337,15 +360,20 @@ export default function ProcessTimeline() {
                       transitionTimingFunction: "cubic-bezier(0.25, 1, 0.35, 1)",
                       willChange: quoteVisible ? "auto" : "opacity, transform, filter",
                     }}
-                    className={`inline-block transition-[opacity,transform,filter] ${
-                      quoteVisible
+                    className={`inline-block transition-[opacity,transform,filter] ${quoteVisible
                         ? "opacity-100 translate-y-0 blur-0"
                         : "opacity-0 translate-y-2 blur-[2.5px]"
-                    }`}
+                      }`}
                   >
-                    {word}
+                    {token.prefix}
+                    {token.highlighted && (
+                      <span className="italic text-slash-gold">
+                        {token.highlighted}
+                      </span>
+                    )}
+                    {token.suffix}
                   </span>
-                  {idx < quoteWords.length - 1 ? " " : ""}
+                  {idx < quoteTokens.length - 1 ? " " : ""}
                 </span>
               ))}
             </blockquote>
@@ -387,17 +415,15 @@ export default function ProcessTimeline() {
                         >
                           <div className="relative inline-block text-[40px] md:text-[48px] font-medium tracking-[-0.03em] leading-none mb-2 tabular-nums">
                             <span
-                              className={`block text-slash-silver transition-opacity duration-700 ease-out ${
-                                settled ? "opacity-0" : "opacity-100"
-                              }`}
+                              className={`block text-slash-silver transition-opacity duration-700 ease-out ${settled ? "opacity-0" : "opacity-100"
+                                }`}
                             >
                               {displayValue}
                             </span>
                             <span
                               aria-hidden="true"
-                              className={`absolute inset-0 text-slash-gold transition-opacity duration-700 ease-out ${
-                                settled ? "opacity-100" : "opacity-0"
-                              }`}
+                              className={`absolute inset-0 text-slash-gold transition-opacity duration-700 ease-out ${settled ? "opacity-100" : "opacity-0"
+                                }`}
                             >
                               {displayValue}
                             </span>
