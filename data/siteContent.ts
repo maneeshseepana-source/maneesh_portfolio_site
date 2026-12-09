@@ -1,5 +1,4 @@
 import {
-  Activity,
   Globe,
   Layers2,
   Search,
@@ -20,10 +19,10 @@ export const siteContent = {
     logo: "Maneesh Seepana",
     fullName: "Maneesh Seepana",
     navLinks: [
-      { name: "Philosophy", href: "/#philosophy" },
-      { name: "Systems", href: "/#services" },
+      { name: "Challenge", href: "/#challenge" },
       { name: "Process", href: "/#process" },
       { name: "Partners", href: "/#who-its-for" },
+      { name: "Difference", href: "/#differentiation" },
       { name: "FAQ", href: "/#faq" },
     ],
     secondaryCta: {
@@ -81,76 +80,38 @@ export const siteContent = {
       },
     ],
   },
-  whatDemandDelivers: {
+  pipelineGap: {
     title: {
-      main: "What real demand generation",
-      highlight: "delivers",
+      main: "More Marketing Doesn't Always Mean",
+      highlight: "More Pipeline.",
     },
-    subtitle:
-      "Most agencies treat demand generation as traffic. Real demand generation builds qualified pipeline before buyers ever speak to sales.",
-    pillars: [
-      {
-        title: "Pipeline over impressions",
-        description:
-          "Most agencies optimize for clicks and top-of-funnel volume. Real demand generation for B2B companies means generating qualified sales conversations.",
-      },
-      {
-        title: "Aligned with buyer intent",
-        description:
-          "The right way to build demand is aligning content with active buyer intent, creating compounding inbound systems, and establishing category authority early.",
-      },
-    ],
-    quote:
-      "If your marketing isn't driving revenue conversations, it's not demand generation.",
-    stats: [
-      { value: "60–90d", label: "to measurable traction" },
-      { value: "1 Year", label: "competitor exclusivity" },
-    ],
-  },
-  services: {
-    title: {
-      main: "A",
-      highlight: "strong",
-      suffix: "demand foundation",
-    },
-    subtitle:
-      "Buyer-intent search architecture, executive thought leadership, and conversion systems built to fuel compounding B2B pipeline.",
-    footnote:
-      "Strict Category Exclusivity: Maneesh Seepana works with only one company per competitive category, maintaining 1-year protection against direct competitor engagements.",
+    description:
+      "You're running campaigns, publishing content and experimenting with different channels. But is any of it consistently bringing in qualified sales opportunities?",
+    prompt: "Does any of this sound familiar?",
     items: [
       {
-        title: "Pipeline Accelerator System",
-        audience: "For companies that need predictable demos",
-        icon: Activity,
-        features: [
-          "Buyer-intent SEO architecture",
-          "Conversion-focused content",
-          "Revenue-led video storytelling",
-          "Lead capture and tracking systems",
-        ],
+        number: "01",
+        title: "Traffic Without Conversions",
+        description:
+          "People visit your website, but few become actual sales opportunities.",
       },
       {
-        title: "Category Leader Blueprint",
-        audience: "For companies pursuing market dominance",
-        icon: Layers2,
-        recommended: true,
-        features: [
-          "Strategic brand positioning",
-          "Authority-driven content clusters",
-          "Thought leadership strategy",
-          "Competitive visibility expansion",
-        ],
+        number: "02",
+        title: "Disconnected Marketing",
+        description:
+          "You're active across multiple channels, but nothing connects into a unified growth strategy.",
       },
       {
-        title: "Founder Magnet Machine",
-        audience: "For public-facing founders",
-        icon: Send,
-        features: [
-          "Personal authority positioning",
-          "LinkedIn and video storytelling system",
-          "Executive thought leadership content",
-          "Opportunity generation strategy",
-        ],
+        number: "03",
+        title: "An Inconsistent Pipeline",
+        description:
+          "Some months bring plenty of opportunities. Others leave your sales pipeline running dry.",
+      },
+      {
+        number: "04",
+        title: "Rising Acquisition Costs",
+        description:
+          "You're spending more on marketing, but acquiring customers isn't getting any easier.",
       },
     ],
   },
@@ -321,14 +282,14 @@ export const siteContent = {
   },
   finalCta: {
     title: {
-      main: "Apply for partnership",
-      highlight: "today",
+      main: "Let's Build Your Next",
+      highlight: "$1M Sales Pipeline Together.",
     },
     description:
-      "Applications are reviewed personally. If there's alignment, we'll schedule a strategy call.",
-    cta: "Apply for Strategic Partnership",
+      "Let's talk about your business, your revenue targets and the growth strategy needed to bring more qualified customers into your pipeline.",
+    cta: "Book a Call",
     emailPlaceholder: "What's your work email?",
-    buttonText: "Get Started",
+    buttonText: "Book a Call",
     href: "/apply",
     form: {
       title: "Application",
@@ -358,18 +319,10 @@ export const siteContent = {
     },
     columns: [
       {
-        title: "Systems",
+        title: "Navigation",
         links: [
-          { name: "Pipeline Accelerator", href: "/#services" },
-          { name: "Category Leader", href: "/#services" },
-          { name: "Founder Magnet", href: "/#services" },
-        ],
-      },
-      {
-        title: "Architecture",
-        links: [
-          { name: "Core Philosophy", href: "/#philosophy" },
-          { name: "Execution Cadence", href: "/#process" },
+          { name: "The Challenge", href: "/#challenge" },
+          { name: "How It Works", href: "/#process" },
           { name: "Ideal Partners", href: "/#who-its-for" },
           { name: "Differentiation", href: "/#differentiation" },
         ],

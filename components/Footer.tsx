@@ -41,7 +41,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#050506] border-t border-white/[0.08] pt-16 pb-12 px-6">
       <div className="max-w-[1120px] mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-14">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
           <div className="col-span-2 md:col-span-1">
             <Link
               href="/"

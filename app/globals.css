@@ -166,6 +166,14 @@
   color: transparent;
 }
 
+/* Brushed metallic silver gradient used while metrics count up before hitting gold */
+.text-slash-silver {
+  background: linear-gradient(125deg, #f2f2f6 0%, #b4b4c0 50%, #646470 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* Slow, refined metallic light sweep across hero gold serif headline */
 @keyframes gold-text-shimmer {
   0% {

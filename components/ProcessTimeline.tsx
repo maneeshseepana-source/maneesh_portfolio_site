@@ -8,6 +8,31 @@ import Reveal from "./Reveal";
 
 const stageIcons = [Compass, Search, Layers2, Send, TrendingUp];
 
+function formatMetricAtProgress(rawValue: string, progress: number): string {
+  if (progress >= 1) return rawValue;
+  const match = rawValue.match(/^([^0-9.-]*)(\d+(?:\.\d+)?)(.*)$/);
+  if (!match) return rawValue;
+
+  const [, prefix, numStr, suffix] = match;
+  const target = Number(numStr);
+  const clamped = Math.max(0, progress);
+
+  if (suffix.startsWith("M") && target === 1) {
+    const kValue = Math.min(999, Math.round(850 + 149 * clamped));
+    return `${prefix}${kValue}K`;
+  }
+
+  if (numStr.includes(".")) {
+    const decimals = numStr.split(".")[1]?.length ?? 1;
+    const minVal = target > 5 ? Number((target * 0.85).toFixed(decimals)) : 0;
+    const current = minVal + (target - minVal) * clamped;
+    return `${prefix}${current.toFixed(decimals)}${suffix}`;
+  }
+
+  const startInt = Math.round(target * 0.85);
+  return `${prefix}${Math.round(startInt + (target - startInt) * clamped)}${suffix}`;
+}
+
 export default function ProcessTimeline() {
   const {
     title,
@@ -22,36 +47,83 @@ export default function ProcessTimeline() {
   const timelineRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const quoteRef = useRef<HTMLQuoteElement>(null);
+  const metricsRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
   const [quoteVisible, setQuoteVisible] = useState(false);
+  const [metricProgress, setMetricProgress] = useState(0);
 
   const quoteWords = `\u201C${quote.text}\u201D`.split(" ");
 
   useEffect(() => {
-    const el = quoteRef.current;
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (
-      !el ||
-      prefersReducedMotion ||
-      typeof IntersectionObserver === "undefined"
-    ) {
-      requestAnimationFrame(() => setQuoteVisible(true));
-      return;
+    if (prefersReducedMotion) {
+      const raf = requestAnimationFrame(() => {
+        setQuoteVisible(true);
+        setMetricProgress(1);
+      });
+      return () => cancelAnimationFrame(raf);
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setQuoteVisible(entry.isIntersecting);
-      },
-      { threshold: 0.12 }
-    );
+    let rafId = 0;
+    let lastScrollY = typeof window !== "undefined" ? window.scrollY : 0;
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    const updateQuoteAndMetrics = () => {
+      rafId = 0;
+      const currentY = window.scrollY;
+      const scrollingUp = currentY < lastScrollY;
+      lastScrollY = currentY;
+
+      const vh = window.innerHeight;
+
+      const quoteEl = quoteRef.current;
+      if (quoteEl) {
+        const qRect = quoteEl.getBoundingClientRect();
+        if (qRect.top >= vh) {
+          // Reset only when cleanly below the viewport so top->down scroll replays
+          setQuoteVisible(false);
+        } else if (qRect.bottom < 0 || qRect.top <= vh * 0.82) {
+          // Already above viewport or scrolled into view from above -> visible
+          // (keeps it solid with no animation when scrolling back up from below)
+          setQuoteVisible(true);
+        }
+      }
+
+      const metricsEl = metricsRef.current;
+      if (metricsEl) {
+        const mRect = metricsEl.getBoundingClientRect();
+        if (mRect.top >= vh) {
+          setMetricProgress(0);
+        } else if (mRect.top < 0) {
+          setMetricProgress(1);
+        } else if (!scrollingUp) {
+          const startY = vh * 0.9;
+          const endY = vh * 0.62;
+          const raw = (startY - mRect.top) / Math.max(1, startY - endY);
+          const clamped = Math.min(1, Math.max(0, raw));
+          setMetricProgress((prev) => Math.max(prev, clamped));
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateQuoteAndMetrics);
+      }
+    };
+
+    const initialRaf = requestAnimationFrame(updateQuoteAndMetrics);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(initialRaf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -260,15 +332,15 @@ export default function ProcessTimeline() {
                 <span key={`${word}-${idx}`} aria-hidden="true">
                   <span
                     style={{
-                      transitionDelay: quoteVisible ? `${idx * 45}ms` : "0ms",
-                      transitionDuration: quoteVisible ? "680ms" : "200ms",
-                      transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                      transitionDelay: quoteVisible ? `${idx * 65}ms` : "0ms",
+                      transitionDuration: quoteVisible ? "950ms" : "240ms",
+                      transitionTimingFunction: "cubic-bezier(0.25, 1, 0.35, 1)",
                       willChange: quoteVisible ? "auto" : "opacity, transform, filter",
                     }}
                     className={`inline-block transition-[opacity,transform,filter] ${
                       quoteVisible
                         ? "opacity-100 translate-y-0 blur-0"
-                        : "opacity-0 translate-y-4 blur-[6px]"
+                        : "opacity-0 translate-y-2 blur-[2.5px]"
                     }`}
                   >
                     {word}
@@ -292,26 +364,50 @@ export default function ProcessTimeline() {
                 <span>{quote.role}</span>
               </div>
 
-              <div className="pt-10 pb-6 px-8 rounded-2xl bg-slash-gold-glow">
+              <div
+                ref={metricsRef}
+                className="pt-10 pb-6 px-8 rounded-2xl bg-slash-gold-glow"
+              >
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 max-w-4xl mx-auto">
                   <h3 className="font-serif text-[30px] md:text-[38px] text-white tracking-[-0.02em] leading-none text-center md:text-left shrink-0">
                     {metricsHeading}
                   </h3>
 
                   <div className="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-end gap-12 md:gap-16">
-                    {metrics.map((metric) => (
-                      <div
-                        key={metric.label}
-                        className="text-center md:text-left"
-                      >
-                        <div className="text-[40px] md:text-[48px] font-medium text-slash-gold tracking-[-0.03em] leading-none mb-2">
-                          {metric.value}
+                    {metrics.map((metric) => {
+                      const settled = metricProgress >= 1;
+                      const displayValue = formatMetricAtProgress(
+                        metric.value,
+                        metricProgress
+                      );
+                      return (
+                        <div
+                          key={metric.label}
+                          className="text-center md:text-left md:min-w-[144px]"
+                        >
+                          <div className="relative inline-block text-[40px] md:text-[48px] font-medium tracking-[-0.03em] leading-none mb-2 tabular-nums">
+                            <span
+                              className={`block text-slash-silver transition-opacity duration-700 ease-out ${
+                                settled ? "opacity-0" : "opacity-100"
+                              }`}
+                            >
+                              {displayValue}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className={`absolute inset-0 text-slash-gold transition-opacity duration-700 ease-out ${
+                                settled ? "opacity-100" : "opacity-0"
+                              }`}
+                            >
+                              {displayValue}
+                            </span>
+                          </div>
+                          <div className="text-[13px] text-zinc-400">
+                            {metric.label}
+                          </div>
                         </div>
-                        <div className="text-[13px] text-zinc-400">
-                          {metric.label}
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               </div>

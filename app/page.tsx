@@ -1,6 +1,5 @@
 import Hero from "@/components/Hero";
-import WhatDemandDelivers from "@/components/WhatDemandDelivers";
-import ServiceCards from "@/components/ServiceCards";
+import PipelineGap from "@/components/PipelineGap";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import WhoItsFor from "@/components/WhoItsFor";
 import WhatMakesDifferent from "@/components/WhatMakesDifferent";
@@ -15,8 +14,7 @@ export default function Home() {
       <Analytics />
       <main>
         <Hero />
-        <WhatDemandDelivers />
-        <ServiceCards />
+        <PipelineGap />
         <ProcessTimeline />
         <WhoItsFor />
         <WhatMakesDifferent />

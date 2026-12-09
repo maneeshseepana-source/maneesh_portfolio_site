@@ -8,7 +8,8 @@ import Reveal from "./Reveal";
 export default function FinalCTA() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const { title, description, emailPlaceholder } = siteContent.finalCta;
+  const { title, description, emailPlaceholder, buttonText } =
+    siteContent.finalCta;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,7 +43,7 @@ export default function FinalCTA() {
             </span>
           </h2>
 
-          <p className="text-[15px] md:text-[16px] text-zinc-400 leading-[1.6] max-w-md mb-9">
+          <p className="text-[15px] md:text-[16px] text-zinc-400 leading-[1.65] max-w-xl mb-9">
             {description}
           </p>
 
@@ -62,7 +63,7 @@ export default function FinalCTA() {
               type="submit"
               className="px-5 py-2.5 text-[13px] font-medium text-[#050506] bg-white rounded-lg shrink-0 cursor-pointer btn-gold-hover"
             >
-              Book a Call
+              {buttonText}
             </button>
           </form>
         </div>
