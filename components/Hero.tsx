@@ -3,7 +3,12 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowUpRight, FiAward, FiCalendar, FiTrendingUp } from "react-icons/fi";
+import {
+  ArrowUpRight,
+  Calendar,
+  ChartBar,
+  TrendingUp,
+} from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 
 export default function Hero() {
@@ -104,15 +109,13 @@ export default function Hero() {
                 href={ctaHref}
                 className="group inline-flex items-center justify-center gap-3 px-8 py-4 text-[15px] font-medium text-[#050506] bg-white rounded-xl shadow-[0_0_32px_rgba(255,255,255,0.12)] active:scale-[0.98] btn-gold-hover"
               >
-                <FiCalendar
-                  className="w-[17px] h-[17px] text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6"
-                  strokeWidth={2}
-                />
+                <span className="inline-flex shrink-0 text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6">
+                  <Calendar size={16} />
+                </span>
                 <span>{ctaText}</span>
-                <FiArrowUpRight
-                  className="w-[17px] h-[17px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={2}
-                />
+                <span className="inline-flex shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={16} />
+                </span>
               </Link>
             </div>
           </div>
@@ -144,7 +147,9 @@ export default function Hero() {
                 className="hidden sm:block absolute top-[54%] left-0 lg:-left-2 z-20"
               >
                 <div className="animate-float-gentle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0B0E]/90 backdrop-blur-md border border-white/[0.1] hover:border-[#D4AF37]/40 transition-colors">
-                  <FiTrendingUp className="w-3 h-3 text-[#E7CB73] shrink-0" />
+                  <span className="inline-flex shrink-0 text-[#E7CB73]">
+                    <TrendingUp size={12} />
+                  </span>
                   <span className="text-[10px] whitespace-nowrap">
                     <strong className="text-[#E7CB73] font-semibold">$1M+</strong>{" "}
                     <span className="text-zinc-300">Pipeline</span>
@@ -163,7 +168,9 @@ export default function Hero() {
                   className="animate-float-gentle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0B0E]/90 backdrop-blur-md border border-white/[0.1] hover:border-[#D4AF37]/40 transition-colors"
                   style={{ animationDelay: "1.6s" }}
                 >
-                  <FiAward className="w-3 h-3 text-[#E7CB73] shrink-0" />
+                  <span className="inline-flex shrink-0 text-[#E7CB73]">
+                    <ChartBar size={12} />
+                  </span>
                   <span className="text-[10px] whitespace-nowrap">
                     <strong className="text-[#E7CB73] font-semibold">$44.5K+</strong>{" "}
                     <span className="text-zinc-300">ARR</span>

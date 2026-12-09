@@ -1,14 +1,14 @@
 import {
   Activity,
-  Layers,
+  Globe,
+  Layers2,
   Search,
-  Megaphone,
-  Workflow,
-  Building2,
-  Brain,
+  Send,
+  Sparkles,
+  TrendingUp,
   UserPlus,
-  Rocket,
-} from "lucide-react";
+  Zap,
+} from "runeicons-react";
 
 export const siteContent = {
   announcement: {
@@ -57,7 +57,7 @@ export const siteContent = {
     journeyPillars: [
       {
         title: "Positioning Depth",
-        icon: Layers,
+        icon: Layers2,
         outcome: "Market narrative & differentiation",
         desc: "Clarify why buyers choose you over incumbents and anchor every asset around high-value commercial pain.",
       },
@@ -69,13 +69,13 @@ export const siteContent = {
       },
       {
         title: "Authority Amplification",
-        icon: Megaphone,
+        icon: Send,
         outcome: "Executive & founder trust",
         desc: "Turn founder domain expertise into consistent LinkedIn and video storytelling that builds trust before sales calls.",
       },
       {
         title: "Conversion Architecture",
-        icon: Workflow,
+        icon: Zap,
         outcome: "Predictable inbound demos",
         desc: "Connect content, landing journeys, and attribution directly to sales-qualified pipeline rather than vanity clicks.",
       },
@@ -132,7 +132,7 @@ export const siteContent = {
       {
         title: "Category Leader Blueprint",
         audience: "For companies pursuing market dominance",
-        icon: Layers,
+        icon: Layers2,
         recommended: true,
         features: [
           "Strategic brand positioning",
@@ -144,7 +144,7 @@ export const siteContent = {
       {
         title: "Founder Magnet Machine",
         audience: "For public-facing founders",
-        icon: Megaphone,
+        icon: Send,
         features: [
           "Personal authority positioning",
           "LinkedIn and video storytelling system",
@@ -156,36 +156,44 @@ export const siteContent = {
   },
   processTimeline: {
     title: {
-      main: "How I",
-      highlight: "build",
-      suffix: "demand",
+      main: "I Don't Sell Marketing Channels.",
+      highlight: "I Build Strategies That Bring You Customers.",
     },
-    description:
-      "A systematic four-stage cadence designed to turn fragmented marketing into a compounding revenue engine.",
+    descriptionParagraphs: [
+      "You don't need someone who simply runs Google Ads, manages SEO or publishes content every month.",
+      "You need someone who understands your business, knows where your next customers are coming from and builds a strategy to reach them.",
+    ],
+    timelineHeading: "Here's How I Make It Happen.",
     steps: [
       {
-        label: "Stage One",
-        title: "Diagnose",
+        number: "01",
+        title: "Understand Your Business",
         description:
-          "Full audit of positioning, buyer intent gaps, and pipeline.",
+          "Audit your positioning, product value, sales motion, and current conversion bottlenecks.",
       },
       {
-        label: "Stage Two",
-        title: "Architect",
+        number: "02",
+        title: "Identify Where Your Customers Are",
         description:
-          "Design the demand system aligned directly to revenue goals.",
+          "Pinpoint the high-intent search queries, buyer channels, and decision triggers in your market.",
       },
       {
-        label: "Stage Three",
-        title: "Deploy",
+        number: "03",
+        title: "Build & Execute Your Growth Strategy",
         description:
-          "Execute across SEO, authority content, and storytelling.",
+          "Launch cohesive acquisition across paid search, buyer-intent SEO, content, and distribution.",
       },
       {
-        label: "Stage Four",
-        title: "Optimize",
+        number: "04",
+        title: "Turn Opportunities Into Pipeline",
         description:
-          "Refine based on pipeline data and engagement signals.",
+          "Align messaging, landing journeys, and capture flows to convert interest into qualified sales conversations.",
+      },
+      {
+        number: "05",
+        title: "Measure, Optimize & Scale",
+        description:
+          "Track pipeline contribution and acquisition efficiency to double down on what compounds revenue.",
       },
     ],
     quote: {
@@ -212,13 +220,13 @@ export const siteContent = {
         title: "Growth-Stage SaaS",
         description:
           "B2B SaaS companies with active sales motions looking to scale past their current plateau with high-intent pipeline.",
-        icon: Building2,
+        icon: Globe,
       },
       {
         title: "AI Startups",
         description:
           "AI-first platforms needing to cut through market noise and establish credible category authority.",
-        icon: Brain,
+        icon: Sparkles,
       },
       {
         title: "Founder-Led Tech",
@@ -230,7 +238,7 @@ export const siteContent = {
         title: "Ready-to-Scale Teams",
         description:
           "Marketing and sales teams ready to unite and invest in compounding leverage rather than short-term hacks.",
-        icon: Rocket,
+        icon: TrendingUp,
       },
     ],
     notFor: {

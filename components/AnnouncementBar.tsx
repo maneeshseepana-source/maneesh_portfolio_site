@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiArrowRight } from "react-icons/fi";
+import { ArrowRight } from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 
 export default function AnnouncementBar() {
@@ -29,10 +29,9 @@ export default function AnnouncementBar() {
           className="group inline-flex items-center gap-1 text-white font-medium hover:text-[#F5E6BA] transition-colors duration-200 shrink-0"
         >
           <span>{ctaText}</span>
-          <FiArrowRight
-            className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-0.5"
-            strokeWidth={2}
-          />
+          <span className="inline-flex shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+            <ArrowRight size={12} />
+          </span>
         </Link>
       </div>
     </div>

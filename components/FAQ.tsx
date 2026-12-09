@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { FiChevronDown } from "react-icons/fi";
+import { ChevronDown } from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
@@ -56,13 +56,15 @@ export default function FAQ() {
                       {item.q}
                     </span>
 
-                    <FiChevronDown
-                      className={`w-4 h-4 shrink-0 transition-all duration-300 ${
+                    <span
+                      className={`inline-flex shrink-0 transition-all duration-300 ${
                         isOpen
                           ? "rotate-180 text-[#E7CB73]"
                           : "text-zinc-400 group-hover:text-[#E7CB73]"
                       }`}
-                    />
+                    >
+                      <ChevronDown size={16} />
+                    </span>
                   </button>
 
                   <div

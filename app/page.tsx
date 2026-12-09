@@ -20,8 +20,8 @@ export default function Home() {
         <ProcessTimeline />
         <WhoItsFor />
         <WhatMakesDifferent />
-        <FAQ />
         <FinalCTA />
+        <FAQ />
       </main>
       <Footer />
     </>

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FaLinkedin, FaInstagram, FaEnvelope, FaYoutube } from "react-icons/fa";
+import { Mail } from "runeicons-react";
+import { BrandLogo } from "runeicons-react/brands";
 import { siteContent } from "../data/siteContent";
 
 export default function Footer() {
@@ -9,13 +10,29 @@ export default function Footer() {
   const getSocialIcon = (iconName: string) => {
     switch (iconName.toLowerCase()) {
       case "linkedin":
-        return <FaLinkedin className="w-4 h-4" />;
+        return (
+          <span className="inline-flex grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-200">
+            <BrandLogo name="linkedin" size={16} title="LinkedIn" />
+          </span>
+        );
       case "instagram":
-        return <FaInstagram className="w-4 h-4" />;
+        return (
+          <span className="inline-flex grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-200">
+            <BrandLogo name="instagram" size={16} title="Instagram" />
+          </span>
+        );
       case "gmail":
-        return <FaEnvelope className="w-4 h-4" />;
+        return (
+          <span className="inline-flex text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200">
+            <Mail size={16} />
+          </span>
+        );
       case "youtube":
-        return <FaYoutube className="w-4 h-4" />;
+        return (
+          <span className="inline-flex grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-200">
+            <BrandLogo name="youtube" size={16} title="YouTube" />
+          </span>
+        );
       default:
         return null;
     }

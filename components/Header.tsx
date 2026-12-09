@@ -6,12 +6,33 @@ import { siteContent } from "../data/siteContent";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 16);
+    let rafId = 0;
+
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 16);
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -25,10 +46,10 @@ export default function Header() {
 
   return (
     <header
-      className={`relative w-full transition-all duration-300 border-b ${
+      className={`relative w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 border-b ${
         scrolled
-          ? "bg-[#050506]/92 backdrop-blur-xl border-white/[0.08]"
-          : "bg-[#050506]/80 backdrop-blur-md border-transparent"
+          ? "bg-[#050506]/75 backdrop-blur-xl backdrop-saturate-150 border-white/[0.09] shadow-[0_14px_38px_-6px_rgba(0,0,0,0.85),0_4px_16px_rgba(0,0,0,0.55)]"
+          : "bg-[#050506]/90 backdrop-blur-sm border-transparent shadow-none"
       }`}
     >
       <div className="max-w-[1120px] mx-auto px-6 h-[70px] flex items-center justify-between">
@@ -90,6 +111,15 @@ export default function Header() {
           </button>
         </div>
       </div>
+
+      {/* Subtle 1px scroll progress hairline */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1px] origin-left bg-gradient-to-r from-[#D4AF37]/30 via-[#E7CB73]/75 to-[#D4AF37]/30 transition-opacity duration-300 ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
 
       {/* Mobile Drawer */}
       <div

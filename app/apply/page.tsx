@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { FiArrowLeft, FiArrowUpRight, FiCheck } from "react-icons/fi";
+import { ArrowLeft, ArrowUpRight, Check } from "runeicons-react";
 import { siteContent } from "../../data/siteContent";
 
 interface InputFieldProps {
@@ -134,7 +134,9 @@ function ApplyFormContent() {
           href="/"
           className="inline-flex items-center gap-2 mb-8 px-3.5 py-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] text-zinc-400 hover:text-[#E7CB73] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[12px]"
         >
-          <FiArrowLeft className="w-3.5 h-3.5" />
+          <span className="inline-flex">
+            <ArrowLeft size={14} />
+          </span>
           <span>Back to Home</span>
         </Link>
 
@@ -152,8 +154,8 @@ function ApplyFormContent() {
       <div className="w-full max-w-2xl relative z-10">
         {isSubmitted ? (
           <div className="studio-card-featured flex flex-col items-center gap-4 p-10 md:p-12 rounded-xl text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
-            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2">
-              <FiCheck className="w-6 h-6 text-[#050506]" strokeWidth={2.5} />
+            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2 text-[#050506]">
+              <Check size={22} />
             </div>
             <h3 className="font-serif font-normal text-3xl text-white">
               Application Received
@@ -241,7 +243,9 @@ function ApplyFormContent() {
               >
                 <span>{isSubmitting ? "Submitting..." : form.submit}</span>
                 {!isSubmitting && (
-                  <FiArrowUpRight className="w-4 h-4" strokeWidth={2} />
+                  <span className="inline-flex">
+                    <ArrowUpRight size={15} />
+                  </span>
                 )}
               </button>
             </div>

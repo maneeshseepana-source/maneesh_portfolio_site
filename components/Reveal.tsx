@@ -18,7 +18,15 @@ export default function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (
+      !el ||
+      prefersReducedMotion ||
+      typeof IntersectionObserver === "undefined"
+    ) {
       requestAnimationFrame(() => setVisible(true));
       return;
     }
@@ -30,7 +38,7 @@ export default function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(el);
@@ -43,9 +51,10 @@ export default function Reveal({
       style={{
         transitionDelay: `${delay}ms`,
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+        willChange: visible ? "auto" : "opacity, transform",
       }}
-      className={`transition-all duration-700 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      className={`transition-[opacity,transform] duration-500 ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
       } ${className}`}
     >
       {children}

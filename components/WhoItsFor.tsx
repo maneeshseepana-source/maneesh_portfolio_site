@@ -1,16 +1,16 @@
 "use client";
 
 import {
-  FiCpu,
-  FiLayers,
-  FiMinus,
-  FiTrendingUp,
-  FiUserCheck,
-} from "react-icons/fi";
+  CircleUser,
+  Layers2,
+  Minus,
+  Sparkles,
+  TrendingUp,
+} from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
-const partnerIcons = [FiTrendingUp, FiCpu, FiUserCheck, FiLayers];
+const partnerIcons = [TrendingUp, Sparkles, CircleUser, Layers2];
 
 const partnerFocusTags = [
   "Active Sales Motion",
@@ -47,7 +47,7 @@ export default function WhoItsFor() {
         <Reveal delay={60}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden mb-16">
             {idealClients.map((client, idx) => {
-              const Icon = partnerIcons[idx] ?? FiTrendingUp;
+              const Icon = partnerIcons[idx] ?? TrendingUp;
               const focusTag = partnerFocusTags[idx] ?? "";
               return (
                 <div
@@ -55,8 +55,8 @@ export default function WhoItsFor() {
                   className="group bg-[#09090C] hover:bg-[#0D0D11] transition-colors duration-300 p-8 md:p-10 flex flex-col justify-between gap-10"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-lg border border-white/[0.08] bg-white/[0.02] group-hover:border-[#D4AF37]/35 transition-colors flex items-center justify-center text-zinc-300">
-                      <Icon className="w-5 h-5" />
+                    <div className="w-10 h-10 rounded-lg border border-white/[0.08] bg-white/[0.02] group-hover:border-[#D4AF37]/35 group-hover:text-[#E7CB73] transition-colors flex items-center justify-center text-zinc-300">
+                      <Icon size={18} />
                     </div>
                     <span className="text-[11px] font-mono text-zinc-500 group-hover:text-[#E7CB73] transition-colors">
                       {focusTag}
@@ -99,9 +99,9 @@ export default function WhoItsFor() {
                     key={item}
                     className="py-3.5 flex items-start gap-3 text-[14px] md:text-[15px] text-zinc-300"
                   >
-                    <FiMinus
-                      className="w-4 h-4 text-zinc-600 mt-0.5 shrink-0"
-                    />
+                    <span className="inline-flex text-zinc-600 mt-0.5 shrink-0">
+                      <Minus size={15} />
+                    </span>
                     <span>{item}</span>
                   </li>
                 ))}
