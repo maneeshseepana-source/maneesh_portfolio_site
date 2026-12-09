@@ -2,8 +2,8 @@ import { Layers2, Search, Send, Zap } from "runeicons-react";
 
 export const siteContent = {
   announcement: {
-    text: "Accepting strategic B2B SaaS & AI partnerships · 1-year category exclusivity",
-    ctaText: "Apply now",
+    text: "Partnering with one B2B team per category to build predictable sales pipeline",
+    ctaText: "Book a Call",
     href: "/apply",
   },
   header: {
@@ -76,9 +76,6 @@ export const siteContent = {
       main: "More Marketing Doesn't Always Mean",
       highlight: "More Pipeline.",
     },
-    description:
-      "You're running campaigns, publishing content and experimenting with different channels. But is any of it consistently bringing in qualified sales opportunities?",
-    prompt: "Does any of this sound familiar?",
     items: [
       {
         number: "01",
@@ -112,8 +109,7 @@ export const siteContent = {
       highlight: "I Build Strategies That Bring You Customers.",
     },
     descriptionParagraphs: [
-      "You don't need someone who simply runs Google Ads, manages SEO or publishes content every month.",
-      "You need someone who understands your business, knows where your next customers are coming from and builds a strategy to reach them.",
+      "You don't just need someone to run ads, manage SEO, or publish content. You need a partner who understands your business and builds a strategy to reach your next customers.",
     ],
     timelineHeading: "Here's How I Make It Happen.",
     steps: [

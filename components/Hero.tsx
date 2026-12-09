@@ -15,6 +15,7 @@ export default function Hero() {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const sectionRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
+  const colorRevealMaskRef = useRef<HTMLDivElement>(null);
 
   const {
     eyebrow,
@@ -44,6 +45,19 @@ export default function Hero() {
 
   const handleMouseLeave = () => {
     setParallax({ x: 0, y: 0 });
+  };
+
+  const updatePortraitFeather = (e: React.MouseEvent<HTMLDivElement>) => {
+    const maskEl = colorRevealMaskRef.current;
+    if (!maskEl) return;
+
+    const rect = maskEl.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const gradient = `radial-gradient(135px circle at ${x}px ${y}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.16) 72%, transparent 100%)`;
+
+    maskEl.style.maskImage = gradient;
+    maskEl.style.webkitMaskImage = gradient;
   };
 
   return (
@@ -125,7 +139,11 @@ export default function Hero() {
             className="animate-hero-enter flex justify-center lg:justify-start lg:-ml-4"
             style={{ animationDelay: "160ms" }}
           >
-            <div className="group relative w-full max-w-[462px] h-[418px] sm:h-[450px] lg:h-[475px]">
+            <div
+              onMouseEnter={updatePortraitFeather}
+              onMouseMove={updatePortraitFeather}
+              className="group relative w-full max-w-[462px] h-[418px] sm:h-[450px] lg:h-[475px]"
+            >
               {/* Wide unclipped ambient champagne-gold backlight behind Maneesh */}
               <div
                 className="absolute -inset-12 pointer-events-none animate-soft-breathe"
@@ -211,6 +229,28 @@ export default function Hero() {
                     }}
                     className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
+
+                  {/* Feathered original-color spotlight reveal following cursor on hover */}
+                  <div
+                    ref={colorRevealMaskRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+                    style={{
+                      maskImage:
+                        "radial-gradient(135px circle at 50% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.16) 72%, transparent 100%)",
+                      WebkitMaskImage:
+                        "radial-gradient(135px circle at 50% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.16) 72%, transparent 100%)",
+                    }}
+                  >
+                    <Image
+                      src="/maneesh_revamp.png"
+                      alt=""
+                      fill
+                      priority
+                      unoptimized
+                      className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    />
+                  </div>
                 </div>
               </div>
 
