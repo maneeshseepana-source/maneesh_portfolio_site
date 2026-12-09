@@ -1,15 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
-function useInteractiveIndex() {
+function useInteractiveIndex(length: number, intervalMs: number) {
+  const [autoIdx, setAutoIdx] = useState(0);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [pinnedIdx, setPinnedIdx] = useState<number | null>(null);
 
+  const isManual = hoveredIdx !== null || pinnedIdx !== null;
+
+  useEffect(() => {
+    if (isManual || length <= 1) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setAutoIdx((prev) => (prev + 1) % length);
+    }, intervalMs);
+
+    return () => window.clearInterval(timer);
+  }, [isManual, length, intervalMs]);
+
   return {
-    activeIdx: pinnedIdx ?? hoveredIdx,
+    activeIdx: pinnedIdx ?? hoveredIdx ?? autoIdx,
     bindItem: (idx: number) => ({
       onMouseEnter: () => setHoveredIdx(idx),
       onFocus: () => setHoveredIdx(idx),
@@ -21,8 +40,6 @@ function useInteractiveIndex() {
 }
 
 function TrafficLeakVisual() {
-  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex();
-
   const stages = [
     {
       label: "Website Visitors",
@@ -53,7 +70,11 @@ function TrafficLeakVisual() {
     },
   ];
 
-  const activeStage = activeIdx !== null ? stages[activeIdx] : null;
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    stages.length,
+    2100
+  );
+  const activeStage = stages[activeIdx] ?? stages[0];
 
   return (
     <div
@@ -119,12 +140,8 @@ function TrafficLeakVisual() {
       </div>
 
       <div className="h-4 mt-2 flex items-center justify-center text-[11px] text-center">
-        <span
-          className={`transition-colors duration-200 truncate max-w-[330px] ${
-            activeStage ? "text-[#E7CB73]/90" : "text-zinc-600"
-          }`}
-        >
-          {activeStage ? activeStage.detail : "Hover or tap a funnel stage to inspect"}
+        <span className="truncate max-w-[330px] text-zinc-400">
+          {activeStage.detail}
         </span>
       </div>
     </div>
@@ -132,8 +149,6 @@ function TrafficLeakVisual() {
 }
 
 function DisconnectedChannelsVisual() {
-  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex();
-
   const islands = [
     {
       channel: "Paid Ads",
@@ -169,7 +184,11 @@ function DisconnectedChannelsVisual() {
     },
   ];
 
-  const activeIsland = activeIdx !== null ? islands[activeIdx] : null;
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    islands.length,
+    1900
+  );
+  const activeIsland = islands[activeIdx] ?? islands[0];
 
   return (
     <div
@@ -193,19 +212,14 @@ function DisconnectedChannelsVisual() {
                   : `animate-float-gentle ${item.restTransform} border-white/[0.1] bg-gradient-to-b from-[#14141A] to-[#0A0A0D] hover:border-white/25`
               } ${isDimmed ? "opacity-45" : "opacity-100"}`}
             >
-              <div className="flex items-center justify-between mb-2">
+              <div className="mb-2">
                 <span
-                  className={`text-[10.5px] font-medium truncate ${
+                  className={`block text-[10.5px] font-medium truncate ${
                     isActive ? "text-white" : "text-zinc-200"
                   }`}
                 >
                   {item.channel}
                 </span>
-                <span
-                  className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors duration-200 ${
-                    isActive ? "bg-[#E7CB73]" : "bg-zinc-600"
-                  }`}
-                />
               </div>
               <div
                 className={`text-[9.5px] font-mono uppercase tracking-[0.08em] mb-2 ${
@@ -214,9 +228,9 @@ function DisconnectedChannelsVisual() {
               >
                 {item.metric}
               </div>
-              <div className="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden">
+              <div className="h-[3px] w-full rounded-[2px] bg-white/[0.06] overflow-hidden">
                 <div
-                  className={`h-full ${item.fill} rounded-full transition-colors duration-200 ${
+                  className={`h-full ${item.fill} rounded-[2px] transition-colors duration-200 ${
                     isActive
                       ? "bg-gradient-to-r from-[#D4AF37] to-[#F5E6BA]"
                       : "bg-white/20"
@@ -229,14 +243,10 @@ function DisconnectedChannelsVisual() {
       </div>
 
       <div className="h-4 mt-2 flex items-center justify-center text-[11px] text-center">
-        <span
-          className={`transition-colors duration-200 truncate max-w-[340px] ${
-            activeIsland ? "text-[#E7CB73]/90" : "text-zinc-600"
-          }`}
-        >
-          {activeIsland
-            ? `${activeIsland.channel}: ${activeIsland.detail}`
-            : "Select any channel to see why it operates in isolation"}
+        <span className="truncate max-w-[340px] text-zinc-400">
+          <span className="text-[#E7CB73]">{activeIsland.channel}</span>
+          {" · "}
+          {activeIsland.detail}
         </span>
       </div>
     </div>
@@ -244,8 +254,6 @@ function DisconnectedChannelsVisual() {
 }
 
 function InconsistentPipelineVisual() {
-  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex();
-
   const months = [
     { label: "Jan", height: "86%", strong: true, summary: "Peak month", delay: "0s" },
     { label: "Feb", height: "14%", strong: false, summary: "Pipeline drought", delay: "0.3s" },
@@ -255,7 +263,11 @@ function InconsistentPipelineVisual() {
     { label: "Jun", height: "88%", strong: true, summary: "Feast cycle", delay: "1.5s" },
   ];
 
-  const activeMonth = activeIdx !== null ? months[activeIdx] : null;
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    months.length,
+    1600
+  );
+  const activeMonth = months[activeIdx] ?? months[0];
 
   return (
     <div
@@ -267,15 +279,13 @@ function InconsistentPipelineVisual() {
           {activeMonth ? `${activeMonth.label} Snapshot` : "Monthly Pipeline"}
         </span>
         <span
-          className={`text-[11px] transition-colors duration-200 ${
+          className={`text-[11px] transition-opacity duration-200 ${
             activeMonth
-              ? activeMonth.strong
-                ? "text-[#E7CB73]"
-                : "text-zinc-400"
-              : "text-zinc-600"
+              ? `opacity-100 ${activeMonth.strong ? "text-[#E7CB73]" : "text-zinc-400"}`
+              : "opacity-0"
           }`}
         >
-          {activeMonth ? activeMonth.summary : "Hover bars to inspect swings"}
+          {activeMonth?.summary ?? ""}
         </span>
       </div>
 
@@ -345,8 +355,6 @@ function InconsistentPipelineVisual() {
 }
 
 function RisingCostsVisual() {
-  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex();
-
   const quarters = [
     {
       label: "Q1",
@@ -378,7 +386,11 @@ function RisingCostsVisual() {
     },
   ];
 
-  const activeQuarter = activeIdx !== null ? quarters[activeIdx] : null;
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    quarters.length,
+    1600
+  );
+  const activeQuarter = quarters[activeIdx] ?? quarters[0];
 
   return (
     <div
@@ -427,14 +439,10 @@ function RisingCostsVisual() {
               </span>
             </div>
             <div className="relative h-3 w-full rounded-full bg-white/[0.05] border border-white/[0.08] overflow-hidden p-[2px]">
-              {activeQuarter ? (
-                <div
-                  style={{ width: `${activeQuarter.spendPct}%` }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#A88435] via-[#D4AF37] to-[#F5E6BA] transition-[width] duration-300 ease-out"
-                />
-              ) : (
-                <div className="animate-cac-surge origin-left h-full w-full rounded-full bg-gradient-to-r from-[#A88435] via-[#D4AF37] to-[#F5E6BA]" />
-              )}
+              <div
+                style={{ width: `${activeQuarter.spendPct}%` }}
+                className="h-full rounded-full bg-gradient-to-r from-[#A88435] via-[#D4AF37] to-[#F5E6BA] transition-[width] duration-500 ease-out"
+              />
             </div>
           </div>
 
@@ -443,18 +451,14 @@ function RisingCostsVisual() {
             <div className="flex items-center justify-between text-[11px] mb-1.5">
               <span className="text-zinc-400">Customers Acquired</span>
               <span className="text-zinc-500 text-[10px] font-mono tracking-wider uppercase">
-                {activeQuarter ? activeQuarter.customerState : "Stagnant"}
+                {activeQuarter.customerState}
               </span>
             </div>
             <div className="relative h-3 w-full rounded-full bg-white/[0.04] border border-white/[0.06] overflow-hidden p-[2px]">
-              {activeQuarter ? (
-                <div
-                  style={{ width: `${activeQuarter.customerPct}%` }}
-                  className="h-full rounded-full bg-gradient-to-r from-zinc-600 to-zinc-400 transition-[width] duration-300 ease-out"
-                />
-              ) : (
-                <div className="animate-returns-stall origin-left h-full w-full rounded-full bg-gradient-to-r from-zinc-600 to-zinc-400" />
-              )}
+              <div
+                style={{ width: `${activeQuarter.customerPct}%` }}
+                className="h-full rounded-full bg-gradient-to-r from-zinc-600 to-zinc-400 transition-[width] duration-500 ease-out"
+              />
             </div>
           </div>
         </div>
