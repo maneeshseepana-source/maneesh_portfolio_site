@@ -21,8 +21,38 @@ export default function ProcessTimeline() {
 
   const timelineRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const quoteRef = useRef<HTMLQuoteElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
+  const [quoteVisible, setQuoteVisible] = useState(false);
+
+  const quoteWords = `\u201C${quote.text}\u201D`.split(" ");
+
+  useEffect(() => {
+    const el = quoteRef.current;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (
+      !el ||
+      prefersReducedMotion ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      requestAnimationFrame(() => setQuoteVisible(true));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setQuoteVisible(entry.isIntersecting);
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion =
@@ -91,30 +121,35 @@ export default function ProcessTimeline() {
   return (
     <section
       id="process"
-      className="pt-24 md:pt-32 pb-14 md:pb-16 px-6 bg-[#050506] border-t border-white/[0.07]"
+      className="pt-24 md:pt-32 pb-14 md:pb-16 bg-[#050506] border-t border-white/[0.07]"
     >
-      <div className="max-w-[1120px] mx-auto">
+      <div className="max-w-[1120px] mx-auto px-6 pb-20 md:pb-24">
         {/* Left Sticky Narrative + Right 5-Stage Vertical Timeline (Sticky scoped to these 5 steps) */}
-        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.14fr] gap-12 lg:gap-20 items-start mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.14fr] gap-12 lg:gap-20 items-start">
           <div className="lg:sticky lg:top-36">
             <Reveal>
-              <h2 className="font-serif font-normal text-[34px] sm:text-[40px] lg:text-[46px] text-white leading-[1.06] tracking-[-0.025em] mb-5">
+              <h2 className="font-serif font-normal text-[36px] sm:text-[42px] lg:text-[48px] text-white leading-[1.04] tracking-[-0.025em] mb-6">
                 {title.main}{" "}
                 <span className="italic font-normal text-slash-gold">
                   {title.highlight}
                 </span>
               </h2>
-              <div className="space-y-3 text-[15px] md:text-[16px] text-zinc-400 leading-[1.7] max-w-md">
-                {descriptionParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+              <div className="space-y-3.5 text-[15px] md:text-[16px] leading-[1.7] max-w-md">
+                {descriptionParagraphs.map((paragraph, idx) => (
+                  <p
+                    key={paragraph}
+                    className={idx === 1 ? "text-zinc-200" : "text-zinc-400"}
+                  >
+                    {paragraph}
+                  </p>
                 ))}
               </div>
             </Reveal>
           </div>
 
-          <div>
-            {/* Timeline Section Header cleanly anchored at top of 5-step flow */}
-            <h3 className="font-serif font-normal text-[28px] sm:text-[32px] lg:text-[34px] text-white leading-[1.1] tracking-[-0.02em] mb-8">
+          <div className="lg:pt-1">
+            {/* Timeline Subheading clearly ranked below the primary section headline */}
+            <h3 className="font-serif font-normal text-[24px] sm:text-[26px] lg:text-[28px] text-zinc-200 leading-[1.15] tracking-[-0.02em] mb-7">
               {timelineHeading}
             </h3>
 
@@ -132,7 +167,7 @@ export default function ProcessTimeline() {
                 style={{ transform: `scaleY(${scrollProgress})` }}
               />
 
-              <div className="space-y-9">
+              <div className="space-y-8">
                 {steps.map((step, index) => {
                   const Icon = stageIcons[index] ?? Compass;
                   const isReached = index <= activeStep;
@@ -159,27 +194,31 @@ export default function ProcessTimeline() {
                                 ? "card-metallic-gold border-[#F5E6BA]/75 text-[#050506] scale-105 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_22px_rgba(212,175,55,0.28)]"
                                 : isReached
                                   ? "card-metallic-gold border-[#F5E6BA]/55 text-[#050506] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_12px_rgba(212,175,55,0.16)]"
-                                  : "border-white/[0.12] bg-[#09090B] text-zinc-500 group-hover:border-[#D4AF37]/35 group-hover:text-zinc-300"
+                                  : "border-white/[0.12] bg-[#0B0B0E] text-zinc-400 group-hover:border-[#D4AF37]/40 group-hover:text-zinc-200"
                             }`}
                           >
                             <Icon size={17} />
                           </div>
                         </div>
 
-                        {/* Open borderless step copy */}
+                        {/* Open borderless step copy with clear active / reached / upcoming hierarchy */}
                         <div className="pt-1">
                           <h4
-                            className={`font-serif text-[23px] sm:text-[26px] tracking-[-0.02em] leading-[1.18] mb-2 transition-colors duration-300 ${
-                              isReached
+                            className={`font-serif text-[22px] sm:text-[25px] tracking-[-0.02em] leading-[1.18] mb-1.5 transition-colors duration-300 ${
+                              isCurrent
                                 ? "text-white"
-                                : "text-zinc-500 group-hover:text-zinc-200"
+                                : isReached
+                                  ? "text-zinc-200 group-hover:text-white"
+                                  : "text-zinc-300/80 group-hover:text-white"
                             }`}
                           >
                             <span
                               className={`mr-2 transition-colors duration-300 ${
-                                isReached
+                                isCurrent
                                   ? "text-[#E7CB73]"
-                                  : "text-zinc-600 group-hover:text-zinc-400"
+                                  : isReached
+                                    ? "text-[#E7CB73]/85"
+                                    : "text-zinc-500 group-hover:text-zinc-300"
                               }`}
                             >
                               {step.number}.
@@ -192,7 +231,7 @@ export default function ProcessTimeline() {
                                 ? "text-zinc-300"
                                 : isReached
                                   ? "text-zinc-400"
-                                  : "text-zinc-500 group-hover:text-zinc-400"
+                                  : "text-zinc-400/75 group-hover:text-zinc-300"
                             }`}
                           >
                             {step.description}
@@ -206,52 +245,79 @@ export default function ProcessTimeline() {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Editorial Pull-Quote + Inline Brushed Gold Metrics */}
-        <Reveal delay={100}>
+      {/* Editorial Pull-Quote + Inline Brushed Gold Metrics */}
+      <div className="border-t border-white/[0.07] pt-20 md:pt-24 px-6">
+        <div className="max-w-[1120px] mx-auto">
           <div className="max-w-4xl mx-auto text-center">
-            <blockquote className="font-serif font-normal text-[30px] sm:text-[38px] md:text-[44px] text-white leading-[1.12] tracking-[-0.025em] mb-6 text-balance">
-              &ldquo;{quote.text}&rdquo;
+            <blockquote
+              ref={quoteRef}
+              aria-label={`“${quote.text}”`}
+              className="font-serif font-normal text-[30px] sm:text-[38px] md:text-[44px] text-white leading-[1.12] tracking-[-0.025em] mb-6 text-balance"
+            >
+              {quoteWords.map((word, idx) => (
+                <span key={`${word}-${idx}`} aria-hidden="true">
+                  <span
+                    style={{
+                      transitionDelay: quoteVisible ? `${idx * 45}ms` : "0ms",
+                      transitionDuration: quoteVisible ? "680ms" : "200ms",
+                      transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                      willChange: quoteVisible ? "auto" : "opacity, transform, filter",
+                    }}
+                    className={`inline-block transition-[opacity,transform,filter] ${
+                      quoteVisible
+                        ? "opacity-100 translate-y-0 blur-0"
+                        : "opacity-0 translate-y-4 blur-[6px]"
+                    }`}
+                  >
+                    {word}
+                  </span>
+                  {idx < quoteWords.length - 1 ? " " : ""}
+                </span>
+              ))}
             </blockquote>
 
-            <div className="inline-flex items-center justify-center gap-2.5 text-[13px] text-zinc-400 mb-14">
-              <Image
-                src="/maneesh_revamp.png"
-                alt="Maneesh Seepana"
-                width={24}
-                height={24}
-                className="w-6 h-6 rounded-full object-cover object-top border border-[#D4AF37]/40 bg-[#101014]"
-              />
-              <span className="text-white font-medium">{quote.author}</span>
-              <span className="text-zinc-600">·</span>
-              <span>{quote.role}</span>
-            </div>
+            <Reveal delay={260}>
+              <div className="inline-flex items-center justify-center gap-2.5 text-[13px] text-zinc-400 mb-14">
+                <Image
+                  src="/maneesh_revamp.png"
+                  alt="Maneesh Seepana"
+                  width={24}
+                  height={24}
+                  className="w-6 h-6 rounded-full object-cover object-top border border-[#D4AF37]/40 bg-[#101014]"
+                />
+                <span className="text-white font-medium">{quote.author}</span>
+                <span className="text-zinc-600">·</span>
+                <span>{quote.role}</span>
+              </div>
 
-            <div className="pt-10 pb-6 px-8 rounded-2xl bg-slash-gold-glow">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 max-w-4xl mx-auto">
-                <h3 className="font-serif text-[30px] md:text-[38px] text-white tracking-[-0.02em] leading-none text-center md:text-left shrink-0">
-                  {metricsHeading}
-                </h3>
+              <div className="pt-10 pb-6 px-8 rounded-2xl bg-slash-gold-glow">
+                <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 max-w-4xl mx-auto">
+                  <h3 className="font-serif text-[30px] md:text-[38px] text-white tracking-[-0.02em] leading-none text-center md:text-left shrink-0">
+                    {metricsHeading}
+                  </h3>
 
-                <div className="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-end gap-12 md:gap-16">
-                  {metrics.map((metric) => (
-                    <div
-                      key={metric.label}
-                      className="text-center md:text-left"
-                    >
-                      <div className="text-[40px] md:text-[48px] font-medium text-slash-gold tracking-[-0.03em] leading-none mb-2">
-                        {metric.value}
+                  <div className="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-end gap-12 md:gap-16">
+                    {metrics.map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="text-center md:text-left"
+                      >
+                        <div className="text-[40px] md:text-[48px] font-medium text-slash-gold tracking-[-0.03em] leading-none mb-2">
+                          {metric.value}
+                        </div>
+                        <div className="text-[13px] text-zinc-400">
+                          {metric.label}
+                        </div>
                       </div>
-                      <div className="text-[13px] text-zinc-400">
-                        {metric.label}
-                      </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
