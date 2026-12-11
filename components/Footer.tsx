@@ -40,8 +40,8 @@ export default function Footer() {
   return (
     <footer className="bg-[#050506] border-t border-white/[0.08] pt-10 pb-8 px-4 sm:px-6">
       <div className="max-w-[1120px] mx-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] gap-x-6 gap-y-8 lg:gap-8 mb-8 sm:mb-12">
-          <div className="col-span-2 sm:col-span-4 lg:col-span-1">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-x-6 gap-y-8 md:gap-8 mb-8 sm:mb-12">
+          <div className="col-span-2 sm:col-span-4 md:col-span-1 md:pr-2">
             <Link
               href="/"
               className="inline-block font-serif text-[22px] tracking-[-0.02em] text-white hover:text-[#E7CB73] transition-colors duration-200 mb-2.5"
