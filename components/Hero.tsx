@@ -26,7 +26,12 @@ export default function Hero() {
     frameworkTitle,
   } = siteContent.hero;
 
+  const supportsFineHover = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!supportsFineHover()) return;
     const section = sectionRef.current;
     if (!section) return;
     const rect = section.getBoundingClientRect();
@@ -48,6 +53,7 @@ export default function Hero() {
   };
 
   const updatePortraitFeather = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!supportsFineHover()) return;
     const maskEl = colorRevealMaskRef.current;
     if (!maskEl) return;
 
@@ -66,7 +72,7 @@ export default function Hero() {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full overflow-hidden bg-[#050506] pt-6 pb-10 md:pt-8 md:pb-14 flex flex-col justify-center"
+      className="relative w-full overflow-x-clip overflow-y-hidden bg-[#050506] pt-4 pb-6 sm:pt-6 sm:pb-10 md:pt-8 md:pb-14 flex flex-col justify-center"
     >
       {/* Subtle cursor-reactive studio light */}
       <div
@@ -78,20 +84,20 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1120px] mx-auto px-6 my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-10 items-center">
-          {/* Left Column: Staggered Editorial Entrance + Shimmer Gold Headline */}
-          <div className="flex flex-col items-start text-left max-w-xl">
+      <div className="relative z-10 w-full max-w-[1120px] mx-auto px-5 sm:px-6 my-auto">
+        <div className="flex flex-col items-center text-center lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:items-center lg:text-left">
+          {/* Left Column on Desktop; dissolved via `contents` on mobile to place portrait right beneath eyebrow pill */}
+          <div className="contents lg:flex lg:flex-col lg:items-start lg:text-left lg:max-w-xl">
             <div
-              className="inline-flex items-center px-4 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[13px] text-[#E7CB73]/95 mb-6 animate-hero-enter"
+              className="order-1 lg:order-none inline-flex items-center px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[11.5px] sm:text-[13px] text-[#E7CB73]/95 mb-2 sm:mb-4 lg:mb-6 animate-hero-enter"
               style={{ animationDelay: "40ms" }}
             >
               {eyebrow}
             </div>
 
             <h1
-              className="font-serif font-normal text-white leading-[1.0] tracking-[-0.03em] mb-6"
-              style={{ fontSize: "clamp(46px, 5.5vw, 70px)" }}
+              className="order-3 lg:order-none font-serif font-normal text-white leading-[1.03] sm:leading-[1.0] tracking-[-0.03em] mb-2.5 sm:mb-4 lg:mb-6 max-w-xl"
+              style={{ fontSize: "clamp(33px, 5.8vw, 70px)" }}
             >
               <span
                 className="block animate-hero-enter"
@@ -108,7 +114,7 @@ export default function Hero() {
             </h1>
 
             <p
-              className="text-[16.5px] md:text-[18px] text-zinc-400 leading-[1.6] max-w-lg mb-8 animate-hero-enter"
+              className="order-4 lg:order-none text-[13.5px] sm:text-[16px] md:text-[18px] text-zinc-400 leading-[1.52] sm:leading-[1.6] max-w-md sm:max-w-lg mb-5 lg:mb-8 animate-hero-enter"
               style={{ animationDelay: "260ms" }}
             >
               {description}
@@ -116,12 +122,12 @@ export default function Hero() {
 
             {/* Primary Book a Call CTA */}
             <div
-              className="animate-hero-enter"
+              className="order-5 lg:order-none animate-hero-enter w-full max-w-sm sm:w-auto sm:max-w-none"
               style={{ animationDelay: "330ms" }}
             >
               <Link
                 href={ctaHref}
-                className="group inline-flex items-center justify-center gap-3 px-8 py-4 text-[15px] font-medium text-[#050506] bg-white rounded-xl shadow-[0_0_32px_rgba(255,255,255,0.12)] active:scale-[0.98] btn-gold-hover"
+                className="group inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2.5 sm:gap-3 px-6 sm:px-8 py-3 sm:py-4 text-[14px] sm:text-[15px] font-medium text-[#050506] bg-white rounded-xl shadow-[0_0_32px_rgba(255,255,255,0.12)] active:scale-[0.98] btn-gold-hover"
               >
                 <span className="inline-flex shrink-0 text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6">
                   <Calendar size={16} />
@@ -134,15 +140,15 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Viewport-Proportioned Portrait + Minimalist Signature Plaque */}
+          {/* Right Column on Desktop / Placed directly under Eyebrow Pill on Mobile */}
           <div
-            className="animate-hero-enter flex justify-center lg:justify-start lg:-ml-4"
+            className="order-2 lg:order-none w-full animate-hero-enter flex justify-center lg:justify-start lg:-ml-4 mt-1 mb-4 sm:mb-6 lg:my-0"
             style={{ animationDelay: "160ms" }}
           >
             <div
               onMouseEnter={updatePortraitFeather}
               onMouseMove={updatePortraitFeather}
-              className="group relative w-full max-w-[462px] h-[418px] sm:h-[450px] lg:h-[475px]"
+              className="group relative w-full max-w-[270px] sm:max-w-[380px] lg:max-w-[462px] h-[215px] sm:h-[340px] lg:h-[475px]"
             >
               {/* Wide unclipped ambient champagne-gold backlight behind Maneesh */}
               <div
@@ -259,13 +265,13 @@ export default function Hero() {
                 style={{
                   transform: `translate3d(${parallax.x * 0.3}px, ${parallax.y * 0.2}px, 0)`,
                 }}
-                className="absolute left-1/2 -translate-x-1/2 bottom-0 z-10 inline-flex items-center gap-3.5 px-5 py-2.5 rounded-full bg-[#0C0C0F]/95 backdrop-blur-md border border-white/[0.1] group-hover:border-[#D4AF37]/40 transition-colors duration-300 whitespace-nowrap"
+                className="absolute left-1/2 -translate-x-1/2 bottom-0 z-10 inline-flex items-center gap-2.5 sm:gap-3.5 px-4 py-2 sm:px-5 sm:py-2.5 max-w-[calc(100%-16px)] rounded-full bg-[#0C0C0F]/95 backdrop-blur-md border border-white/[0.1] group-hover:border-[#D4AF37]/40 transition-colors duration-300 whitespace-nowrap"
               >
-                <span className="font-serif text-[19px] text-white leading-none tracking-[0.01em]">
+                <span className="font-serif text-[16px] sm:text-[19px] text-white leading-none tracking-[0.01em]">
                   {frameworkTitle}
                 </span>
-                <span className="h-3.5 w-px bg-white/[0.14]" />
-                <span className="text-[13px] font-medium text-[#E7CB73]">
+                <span className="h-3.5 w-px bg-white/[0.14] shrink-0" />
+                <span className="text-[12px] sm:text-[13px] font-medium text-[#E7CB73]">
                   B2B SaaS &amp; AI
                 </span>
               </div>

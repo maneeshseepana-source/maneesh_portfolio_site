@@ -286,38 +286,50 @@ export const siteContent = {
     },
     columns: [
       {
-        title: "Navigation",
-        links: [
-          { name: "The Challenge", href: "/#challenge" },
-          { name: "How It Works", href: "/#process" },
-          { name: "Ideal Partners", href: "/#who-its-for" },
-          { name: "Differentiation", href: "/#differentiation" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { name: "FAQ", href: "/#faq" },
-          { name: "Apply for Partnership", href: "/apply" },
-          { name: "Strategy Call", href: "/apply" },
-        ],
-      },
-      {
-        title: "Connect",
+        title: "Maneesh Seepana",
         links: [
           {
             name: "LinkedIn",
             href: "https://www.linkedin.com/in/maneesh-kumar-seepana/",
           },
+          { name: "X", href: "#" },
+          { name: "Substack", href: "#" },
           {
             name: "YouTube",
             href: "https://www.youtube.com/@Maneeshseepana",
           },
+          { name: "Quora", href: "#" },
           {
             name: "Instagram",
             href: "https://www.instagram.com/maneeshseepana/",
           },
-          { name: "Email", href: "mailto:growth@maneeshseepana.com" },
+        ],
+      },
+      {
+        title: "Explore",
+        links: [
+          { name: "Home", href: "/#home" },
+          { name: "My Approach", href: "/#process" },
+          { name: "Case Studies", href: "/#who-its-for" },
+          { name: "About", href: "/#differentiation" },
+        ],
+      },
+      {
+        title: "Work With Me",
+        links: [
+          { name: "Free Pipeline Audit", href: "/apply" },
+          { name: "Book a Call", href: "/apply" },
+          { name: "Frequently Asked Questions", href: "/#faq" },
+          { name: "Contact", href: "/apply" },
+        ],
+      },
+      {
+        title: "Resources",
+        links: [
+          { name: "Insights", href: "/#challenge" },
+          { name: "Growth Strategies", href: "/#process" },
+          { name: "Demand Generation", href: "/#differentiation" },
+          { name: "Customer Acquisition", href: "/#apply" },
         ],
       },
     ],

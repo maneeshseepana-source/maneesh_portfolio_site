@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Analytics />
-      <main>
+      <main id="main-content">
         <Hero />
         <PipelineGap />
         <ProcessTimeline />

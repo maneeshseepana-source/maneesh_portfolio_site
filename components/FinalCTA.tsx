@@ -24,7 +24,7 @@ export default function FinalCTA() {
   return (
     <section
       id="apply"
-      className="py-16 md:py-20 px-6 relative overflow-hidden bg-[#050506] border-t border-white/[0.07]"
+      className="py-12 md:py-20 px-4 sm:px-6 relative overflow-hidden bg-[#050506] border-t border-white/[0.07]"
     >
       <div
         className="absolute inset-0 pointer-events-none"
@@ -36,14 +36,14 @@ export default function FinalCTA() {
 
       <Reveal>
         <div className="relative max-w-3xl mx-auto text-center flex flex-col items-center z-10">
-          <h2 className="section-heading mb-4 text-balance">
+          <h2 className="section-heading mb-3 sm:mb-4 text-balance">
             {title.main}{" "}
             <span className="italic font-normal text-slash-gold">
               {title.highlight}
             </span>
           </h2>
 
-          <p className="text-[15px] md:text-[16px] text-zinc-400 leading-[1.65] max-w-xl mb-9">
+          <p className="text-[14px] sm:text-[15px] md:text-[16px] text-zinc-400 leading-[1.6] sm:leading-[1.65] max-w-xl mb-6 sm:mb-9">
             {description}
           </p>
 
@@ -57,11 +57,11 @@ export default function FinalCTA() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder={emailPlaceholder}
               aria-label="Work email"
-              className="flex-1 bg-transparent px-3.5 py-2.5 text-[13px] text-white placeholder-zinc-500 focus:outline-none min-w-0"
+              className="flex-1 bg-transparent px-3.5 py-2.5 text-[16px] sm:text-[13px] text-white placeholder-zinc-500 focus:outline-none min-w-0"
             />
             <button
               type="submit"
-              className="px-5 py-2.5 text-[13px] font-medium text-[#050506] bg-white rounded-lg shrink-0 cursor-pointer btn-gold-hover"
+              className="min-h-[44px] px-4 sm:px-5 py-2.5 text-[13px] font-medium text-[#050506] bg-white rounded-lg shrink-0 cursor-pointer btn-gold-hover"
             >
               {buttonText}
             </button>

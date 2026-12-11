@@ -36,30 +36,50 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    if (!mobileMenuOpen) return;
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
   const { logo, navLinks, secondaryCta, cta } = siteContent.header;
 
   return (
-    <header
-      className={`relative w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 border-b ${
-        scrolled
-          ? "bg-[#050506]/75 backdrop-blur-xl backdrop-saturate-150 border-white/[0.09] shadow-[0_14px_38px_-6px_rgba(0,0,0,0.85),0_4px_16px_rgba(0,0,0,0.55)]"
-          : "bg-[#050506]/90 backdrop-blur-sm border-transparent shadow-none"
-      }`}
-    >
-      <div className="max-w-[1120px] mx-auto px-6 h-[70px] flex items-center justify-between">
-        <Link href="/" className="relative z-50 flex items-center group">
-          <span className="font-serif text-[24px] tracking-[0.01em] text-white group-hover:text-[#E7CB73] transition-colors duration-200 font-normal">
-            {logo}
-          </span>
-        </Link>
+    <>
+      <header className="relative w-full">
+        {/* Background surface isolated so backdrop-filter does not create a fixed containing block */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
+            scrolled
+              ? "bg-[#050506]/80 backdrop-blur-xl backdrop-saturate-150 border-white/[0.09] shadow-[0_14px_38px_-6px_rgba(0,0,0,0.85),0_4px_16px_rgba(0,0,0,0.55)]"
+              : "bg-[#050506]/90 backdrop-blur-sm border-transparent shadow-none"
+          }`}
+        />
 
-        <nav className="hidden md:flex items-center gap-9">
+        <div className="relative z-10 max-w-[1120px] mx-auto px-5 sm:px-6 h-[54px] sm:h-[70px] flex items-center justify-between">
+          <Link href="/" className="relative z-50 flex items-center group py-1">
+            <span className="font-serif text-[21px] sm:text-[24px] tracking-[0.01em] text-white group-hover:text-[#E7CB73] transition-colors duration-200 font-normal">
+              {logo}
+            </span>
+          </Link>
+
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-9">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -86,10 +106,12 @@ export default function Header() {
           </Link>
 
           <button
-            className="md:hidden relative p-2 -mr-2 text-zinc-200 hover:text-[#E7CB73] transition-colors focus:outline-none z-[60]"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle mobile menu"
+            type="button"
+            className="md:hidden relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 text-zinc-200 hover:text-[#E7CB73] transition-colors z-[70] cursor-pointer"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
           >
             <div className="w-5 h-4 relative flex justify-center items-center">
               <span
@@ -112,31 +134,35 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Subtle 1px scroll progress hairline */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1px] origin-left bg-gradient-to-r from-[#D4AF37]/30 via-[#E7CB73]/75 to-[#D4AF37]/30 transition-opacity duration-300 ${
-          scrolled ? "opacity-100" : "opacity-0"
-        }`}
-        style={{ transform: `scaleX(${scrollProgress})` }}
-      />
+        {/* Subtle 1px scroll progress hairline */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1px] origin-left bg-gradient-to-r from-[#D4AF37]/30 via-[#E7CB73]/75 to-[#D4AF37]/30 transition-opacity duration-300 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer outside <header> so fixed inset-0 covers full 100dvh reliably */}
       <div
-        className={`fixed inset-0 h-[100dvh] bg-[#050506]/98 backdrop-blur-2xl z-40 flex flex-col justify-center px-8 transition-all duration-300 md:hidden ${
+        id="mobile-nav-drawer"
+        aria-hidden={!mobileMenuOpen}
+        className={`fixed inset-0 h-[100dvh] w-full bg-[#050506]/98 backdrop-blur-2xl z-[60] flex flex-col justify-center overflow-y-auto px-6 py-24 transition-all duration-300 md:hidden ${
           mobileMenuOpen
             ? "opacity-100 visible pointer-events-auto"
             : "opacity-0 invisible pointer-events-none"
         }`}
       >
-        <nav className="w-full max-w-md mx-auto">
+        <nav aria-label="Mobile navigation" className="w-full max-w-md mx-auto">
           <ul className="flex flex-col divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {navLinks.map((link) => (
               <li key={link.name}>
                 <Link
                   href={link.href}
+                  tabIndex={mobileMenuOpen ? 0 : -1}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-5 text-2xl font-serif tracking-tight text-zinc-200 hover:text-[#E7CB73] transition-colors"
+                  className="flex items-center justify-between py-4 min-h-[48px] text-[22px] font-serif tracking-tight text-zinc-200 hover:text-[#E7CB73] transition-colors"
                 >
                   <span>{link.name}</span>
                   <span className="text-zinc-500 text-sm">→</span>
@@ -148,14 +174,15 @@ export default function Header() {
           <div className="mt-8">
             <Link
               href={cta.href}
+              tabIndex={mobileMenuOpen ? 0 : -1}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center w-full py-3 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
+              className="flex items-center justify-center w-full min-h-[46px] py-3 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
             >
               {cta.text}
             </Link>
           </div>
         </nav>
       </div>
-    </header>
+    </>
   );
 }

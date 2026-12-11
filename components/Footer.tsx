@@ -4,8 +4,7 @@ import { BrandLogo } from "runeicons-react/brands";
 import { siteContent } from "../data/siteContent";
 
 export default function Footer() {
-  const { biography, columns, social, copyright } =
-    siteContent.footer;
+  const { columns, social, copyright } = siteContent.footer;
 
   const getSocialIcon = (iconName: string) => {
     switch (iconName.toLowerCase()) {
@@ -39,27 +38,15 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#050506] border-t border-white/[0.08] pt-16 pb-12 px-6">
+    <footer className="bg-[#050506] border-t border-white/[0.08] pt-10 pb-8 px-4 sm:px-6">
       <div className="max-w-[1120px] mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
-          <div className="col-span-2 md:col-span-1">
-            <Link
-              href="/"
-              className="inline-block font-serif text-[24px] tracking-[-0.03em] text-white hover:text-[#E7CB73] transition-colors duration-200 mb-3"
-            >
-              {biography.name}
-            </Link>
-            <p className="text-zinc-500 text-[12px] leading-relaxed max-w-[200px]">
-              {biography.role}
-            </p>
-          </div>
-
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 sm:gap-10 mb-8 sm:mb-12">
           {columns.map((column) => (
             <div key={column.title}>
-              <h3 className="text-zinc-200 font-medium text-[12px] mb-4 tracking-[-0.01em]">
+              <h3 className="text-zinc-200 font-medium text-[12px] mb-3.5 sm:mb-4 tracking-[-0.01em]">
                 {column.title}
               </h3>
-              <ul className="flex flex-col gap-2.5 text-[12px] text-zinc-500">
+              <ul className="flex flex-col gap-1 sm:gap-2.5 text-[12.5px] sm:text-[12px] text-zinc-500">
                 {column.links.map((link) => {
                   const isExternal =
                     link.href.startsWith("http") ||
@@ -71,14 +58,14 @@ export default function Footer() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-[#E7CB73] transition-colors duration-200"
+                          className="inline-block py-1.5 sm:py-0 hover:text-[#E7CB73] transition-colors duration-200"
                         >
                           {link.name}
                         </a>
                       ) : (
                         <Link
                           href={link.href}
-                          className="hover:text-[#E7CB73] transition-colors duration-200"
+                          className="inline-block py-1.5 sm:py-0 hover:text-[#E7CB73] transition-colors duration-200"
                         >
                           {link.name}
                         </Link>
@@ -95,7 +82,7 @@ export default function Footer() {
           <p className="text-zinc-500 text-[12px]">
             &copy; {new Date().getFullYear()} {copyright}
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
             {social.map((item) => (
               <a
                 key={item.name}
@@ -103,7 +90,7 @@ export default function Footer() {
                 aria-label={item.name}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
+                className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
               >
                 {getSocialIcon(item.icon)}
               </a>

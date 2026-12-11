@@ -78,10 +78,10 @@ function TrafficLeakVisual() {
 
   return (
     <div
-      className="relative w-full h-full flex flex-col justify-center px-4 sm:px-6"
+      className="relative w-full h-full flex flex-col justify-center px-2 sm:px-6"
       onMouseLeave={onContainerLeave}
     >
-      <div className="w-full max-w-[340px] mx-auto space-y-2">
+      <div className="w-full max-w-[340px] mx-auto space-y-1.5 sm:space-y-2">
         {stages.map((stage, idx) => {
           const isActive = activeIdx === idx;
           const isDimmed = activeIdx !== null && !isActive;
@@ -91,32 +91,32 @@ function TrafficLeakVisual() {
               key={stage.label}
               type="button"
               {...bindItem(idx)}
-              className={`block text-left ${stage.widthClass} rounded-lg border px-3 py-1.5 transition-all duration-200 cursor-pointer ${
+              className={`block text-left ${stage.widthClass} rounded-lg border px-1 py-1 sm:px-3 sm:py-1.5 transition-all duration-200 cursor-pointer ${
                 isActive
                   ? stage.isGold
-                    ? "border-[#D4AF37]/55 bg-[#12100A] shadow-[0_0_20px_rgba(212,175,55,0.12)]"
-                    : "border-white/25 bg-[#111116]"
-                  : "border-white/[0.08] bg-[#0B0B0F] hover:border-white/[0.16]"
-              } ${isDimmed ? "opacity-50" : "opacity-100"}`}
+                    ? "border-transparent bg-transparent sm:border-[#D4AF37]/55 sm:bg-[#12100A] sm:shadow-[0_0_20px_rgba(212,175,55,0.12)]"
+                    : "border-transparent bg-transparent sm:border-white/25 sm:bg-[#111116]"
+                  : "border-transparent bg-transparent sm:border-white/[0.08] sm:bg-[#0B0B0F] sm:hover:border-white/[0.16]"
+              } ${isDimmed ? "opacity-55 sm:opacity-50" : "opacity-100"}`}
             >
-              <div className="flex items-center justify-between text-[10.5px] mb-1">
+              <div className="flex items-center justify-between text-[10px] sm:text-[10.5px] mb-1">
                 <span
                   className={
                     stage.isGold || isActive
                       ? stage.isGold
                         ? "text-[#E7CB73] font-medium"
-                        : "text-white font-medium"
-                      : "text-zinc-400"
+                        : "text-zinc-200 sm:text-white font-medium"
+                      : "text-zinc-500 sm:text-zinc-400"
                   }
                 >
                   {stage.label}
                 </span>
                 <span
-                  className={`font-mono text-[9.5px] uppercase tracking-wider ${
+                  className={`font-mono text-[9px] sm:text-[9.5px] uppercase tracking-wider ${
                     stage.isGold
                       ? "text-[#E7CB73]/90"
                       : isActive
-                        ? "text-zinc-300"
+                        ? "text-zinc-400 sm:text-zinc-300"
                         : "text-zinc-600"
                   }`}
                 >
@@ -124,7 +124,7 @@ function TrafficLeakVisual() {
                 </span>
               </div>
 
-              <div className="h-1.5 w-full rounded-full bg-white/[0.04] overflow-hidden">
+              <div className="h-[3px] sm:h-1.5 w-full rounded-full bg-white/[0.05] overflow-hidden">
                 <div
                   style={{ width: stage.barWidth, animationDelay: stage.delay }}
                   className={`h-full rounded-full transition-opacity duration-200 ${
@@ -139,7 +139,7 @@ function TrafficLeakVisual() {
         })}
       </div>
 
-      <div className="h-4 mt-2 flex items-center justify-center text-[11px] text-center">
+      <div className="hidden sm:flex h-4 mt-2 items-center justify-center text-[11px] text-center">
         <span
           key={activeStage.label}
           className={`truncate max-w-[330px] ${
@@ -162,7 +162,7 @@ function DisconnectedChannelsVisual() {
       metric: "Clicks",
       fill: "w-3/4",
       detail: "Buys traffic independently of organic demand",
-      restTransform: "-rotate-3 -translate-y-1.5",
+      restTransform: "sm:-rotate-3 sm:-translate-y-1.5",
       delay: "0s",
     },
     {
@@ -170,7 +170,7 @@ function DisconnectedChannelsVisual() {
       metric: "Rankings",
       fill: "w-2/3",
       detail: "Targets keywords disconnected from sales calls",
-      restTransform: "rotate-2 translate-y-1.5",
+      restTransform: "sm:rotate-2 sm:translate-y-1.5",
       delay: "1.1s",
     },
     {
@@ -178,7 +178,7 @@ function DisconnectedChannelsVisual() {
       metric: "Posts",
       fill: "w-3/5",
       detail: "Publishes articles without conversion pathways",
-      restTransform: "rotate-3 -translate-y-1",
+      restTransform: "sm:rotate-3 sm:-translate-y-1",
       delay: "2.2s",
     },
     {
@@ -186,7 +186,7 @@ function DisconnectedChannelsVisual() {
       metric: "Views",
       fill: "w-1/2",
       detail: "Builds surface impressions without capture",
-      restTransform: "-rotate-2 translate-y-1.5",
+      restTransform: "sm:-rotate-2 sm:translate-y-1.5",
       delay: "3.3s",
     },
   ];
@@ -199,10 +199,10 @@ function DisconnectedChannelsVisual() {
 
   return (
     <div
-      className="relative w-full h-full flex flex-col items-center justify-center px-3"
+      className="relative w-full h-full flex flex-col items-center justify-center px-1 sm:px-3"
       onMouseLeave={onContainerLeave}
     >
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full max-w-[368px] py-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 w-full max-w-[368px] py-0.5 sm:py-2">
         {islands.map((item, idx) => {
           const isActive = activeIdx === idx;
           const isDimmed = activeIdx !== null && !isActive;
@@ -213,23 +213,23 @@ function DisconnectedChannelsVisual() {
               type="button"
               {...bindItem(idx)}
               style={{ animationDelay: item.delay }}
-              className={`text-left rounded-lg border px-3 py-2.5 shadow-[0_12px_26px_rgba(0,0,0,0.6)] transition-all duration-300 cursor-pointer ${
+              className={`text-left rounded-lg border px-2.5 py-2 sm:px-3 sm:py-2.5 sm:shadow-[0_12px_26px_rgba(0,0,0,0.6)] transition-all duration-300 cursor-pointer ${
                 isActive
-                  ? "rotate-0 translate-y-0 scale-[1.04] border-[#D4AF37]/55 bg-gradient-to-b from-[#191610] to-[#0B0A08] shadow-[0_14px_30px_rgba(212,175,55,0.12)]"
-                  : `animate-float-gentle ${item.restTransform} border-white/[0.1] bg-gradient-to-b from-[#14141A] to-[#0A0A0D] hover:border-white/25`
-              } ${isDimmed ? "opacity-45" : "opacity-100"}`}
+                  ? "rotate-0 translate-y-0 sm:scale-[1.04] border-[#D4AF37]/40 bg-[#12100A]/80 sm:border-[#D4AF37]/55 sm:bg-gradient-to-b sm:from-[#191610] sm:to-[#0B0A08] sm:shadow-[0_14px_30px_rgba(212,175,55,0.12)]"
+                  : `sm:animate-float-gentle ${item.restTransform} border-white/[0.07] bg-white/[0.015] sm:border-white/[0.1] sm:bg-gradient-to-b sm:from-[#14141A] sm:to-[#0A0A0D] hover:border-white/20`
+              } ${isDimmed ? "opacity-55 sm:opacity-50" : "opacity-100"}`}
             >
-              <div className="mb-2">
+              <div className="mb-1.5 sm:mb-2">
                 <span
                   className={`block text-[10.5px] font-medium truncate ${
-                    isActive ? "text-white" : "text-zinc-200"
+                    isActive ? "text-[#E7CB73] sm:text-white" : "text-zinc-300 sm:text-zinc-200"
                   }`}
                 >
                   {item.channel}
                 </span>
               </div>
               <div
-                className={`text-[9.5px] font-mono uppercase tracking-[0.08em] mb-2 ${
+                className={`hidden sm:block text-[9.5px] font-mono uppercase tracking-[0.08em] mb-2 ${
                   isActive ? "text-[#E7CB73]/90" : "text-zinc-500"
                 }`}
               >
@@ -249,7 +249,7 @@ function DisconnectedChannelsVisual() {
         })}
       </div>
 
-      <div className="h-4 mt-2 flex items-center justify-center text-[11px] text-center">
+      <div className="hidden sm:flex h-4 mt-2 items-center justify-center text-[11px] text-center">
         <span
           key={activeIsland.channel}
           className="animate-silver-to-gold-fade truncate max-w-[340px]"
@@ -279,16 +279,17 @@ function InconsistentPipelineVisual() {
 
   return (
     <div
-      className="relative w-full h-full flex flex-col justify-between px-5 sm:px-8 py-2"
+      className="relative w-full h-full flex flex-col justify-between px-2 sm:px-8 py-1.5 sm:py-2"
       onMouseLeave={onContainerLeave}
     >
-      <div className="w-full max-w-[320px] mx-auto flex items-center justify-between text-[10.5px] h-4">
+      <div className="w-full max-w-[320px] mx-auto flex items-center justify-between text-[10px] sm:text-[10.5px] h-4 mb-1 sm:mb-0">
         <span className="text-zinc-500 font-mono uppercase tracking-[0.1em] text-[9.5px]">
-          {activeMonth.label} Snapshot
+          {activeMonth.label}
+          <span className="hidden sm:inline"> Snapshot</span>
         </span>
         <span
           key={activeMonth.label}
-          className={`text-[11px] ${
+          className={`text-[10.5px] sm:text-[11px] ${
             activeMonth.strong
               ? "animate-silver-to-gold-fade"
               : "animate-silver-to-warm-fade"
@@ -299,7 +300,7 @@ function InconsistentPipelineVisual() {
       </div>
 
       <div className="w-full max-w-[320px] mx-auto">
-        <div className="h-[92px] flex items-end gap-2.5 sm:gap-3.5 border-b border-white/[0.1] pb-2">
+        <div className="h-[62px] sm:h-[92px] flex items-end gap-2 sm:gap-3.5 border-b border-white/[0.1] pb-1.5 sm:pb-2">
           {months.map((m, idx) => {
             const isActive = activeIdx === idx;
             const isDimmed = activeIdx !== null && !isActive;
@@ -408,9 +409,10 @@ function RisingCostsVisual() {
     >
       <div className="w-full max-w-[320px] mx-auto">
         {/* Subtle Quarter Scrubber */}
-        <div className="flex items-center justify-between mb-3.5">
+        <div className="flex items-center justify-between mb-2.5 sm:mb-3.5">
           <span className="text-[9.5px] font-mono uppercase tracking-[0.1em] text-zinc-500">
-            {activeQuarter.label} Efficiency
+            {activeQuarter.label}
+            <span className="hidden sm:inline"> Efficiency</span>
           </span>
 
           <div
@@ -425,7 +427,7 @@ function RisingCostsVisual() {
                   key={q.label}
                   type="button"
                   {...bindItem(idx)}
-                  className={`px-1.5 py-0.5 rounded text-[9.5px] font-mono transition-colors duration-200 cursor-pointer ${
+                  className={`px-2.5 py-1.5 sm:px-1.5 sm:py-0.5 rounded text-[9.5px] font-mono transition-colors duration-200 cursor-pointer ${
                     isSelected
                       ? "bg-[#D4AF37]/20 text-[#E7CB73]"
                       : "text-zinc-500 hover:text-zinc-300"
@@ -553,9 +555,9 @@ export default function PipelineGap() {
   return (
     <section
       id="challenge"
-      className="py-24 md:py-32 px-6 bg-[#050506] border-t border-white/[0.07]"
+      className="py-12 md:py-28 px-4 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
     >
-      <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.84fr_1.16fr] gap-12 lg:gap-16 items-start">
+      <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.84fr_1.16fr] gap-6 sm:gap-10 lg:gap-16 items-start">
         {/* Sticky Headline Scoped Strictly to the 4 Diagnostic Animations */}
         <div className="lg:sticky lg:top-40">
           <Reveal>
@@ -601,7 +603,7 @@ export default function PipelineGap() {
         </div>
 
         {/* Vertically Stacked Interactive Storytelling Cards */}
-        <div className="space-y-5">
+        <div className="space-y-3.5 sm:space-y-5">
           {items.map((item, idx) => {
             const isActive = activeCard === idx;
 
@@ -611,31 +613,31 @@ export default function PipelineGap() {
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                className={`group rounded-2xl border transition-all duration-300 p-6 sm:p-8 flex flex-col gap-6 ${
+                className={`group rounded-2xl border transition-all duration-300 p-4 sm:p-8 flex flex-col-reverse sm:flex-col gap-4 sm:gap-6 ${
                   isActive
-                    ? "bg-[#0A0A0E] border-[#D4AF37]/30 shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
+                    ? "bg-[#08080B] border-white/[0.1] lg:bg-[#0A0A0E] lg:border-[#D4AF37]/30 lg:shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
                     : "bg-[#08080B] border-white/[0.08] hover:border-white/[0.14] hover:bg-[#0A0A0E]"
                 }`}
               >
                 {/* Interactive Visual Canvas */}
                 <div
-                  className="h-[172px] relative flex items-center justify-center rounded-xl"
+                  className="pt-3.5 border-t border-white/[0.06] sm:pt-0 sm:border-t-0 sm:h-[172px] relative flex items-center justify-center rounded-none sm:rounded-xl"
                   style={{
                     background:
-                      "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255,255,255,0.02), transparent 80%)",
+                      "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255,255,255,0.015), transparent 80%)",
                   }}
                 >
                   <GapVisual index={idx} />
                 </div>
 
-                {/* Editorial Diagnostic Copy */}
+                {/* Editorial Diagnostic Copy (Leads on Mobile for Clean Hierarchy) */}
                 <div>
-                  <h3 className="font-serif text-[25px] sm:text-[28px] text-white tracking-[-0.02em] leading-[1.15] mb-2">
+                  <h3 className="font-serif text-[21px] sm:text-[28px] text-white tracking-[-0.02em] leading-[1.15] mb-1 sm:mb-2">
                     <span className="text-[#E7CB73] mr-2">{item.number}.</span>
                     {item.title}
                   </h3>
 
-                  <p className="text-[14px] md:text-[15px] text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300 leading-[1.65] max-w-lg">
+                  <p className="text-[13px] sm:text-[14px] md:text-[15px] text-zinc-500 sm:text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300 leading-[1.55] sm:leading-[1.65] max-w-lg">
                     {item.description}
                   </p>
                 </div>

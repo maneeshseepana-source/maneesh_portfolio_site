@@ -71,8 +71,21 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: 112px;
+    scroll-padding-top: 100px;
     color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 120px;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #e7cb73;
+    outline-offset: 2px;
   }
 
   body {
@@ -207,8 +220,8 @@
 .section-heading {
   font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
   font-weight: 400;
-  font-size: 34px;
-  line-height: 1.05;
+  font-size: 29px;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   color: #ffffff;
 }

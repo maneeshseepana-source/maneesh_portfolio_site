@@ -28,7 +28,7 @@ const InputField = ({
   onChange,
 }: InputFieldProps) => {
   const inputClasses =
-    "bg-[#0B0B0E] border border-white/[0.1] rounded-lg px-4 py-3 text-[14px] text-white placeholder-zinc-600 hover:border-white/[0.2] focus:outline-none focus:border-[#D4AF37]/60 transition-colors duration-200 w-full";
+    "bg-[#0B0B0E] border border-white/[0.1] rounded-lg px-4 py-3 text-[16px] sm:text-[14px] text-white placeholder-zinc-600 hover:border-white/[0.2] focus:outline-none focus:border-[#D4AF37]/60 transition-colors duration-200 w-full";
 
   return (
     <div className="flex flex-col gap-2 w-full">
@@ -68,6 +68,7 @@ function ApplyFormContent() {
   const { form, title, description } = siteContent.finalCta;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -87,6 +88,7 @@ function ApplyFormContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError(null);
 
     const payload = {
       access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
@@ -117,11 +119,11 @@ function ApplyFormContent() {
           bottleneck: "",
         });
       } else {
-        alert("Something went wrong. Please try again.");
+        setSubmitError("Something went wrong. Please try again.");
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Connection error. Please try again later.");
+      setSubmitError("Connection error. Please try again later.");
     } finally {
       setIsSubmitting(false);
     }
@@ -140,7 +142,7 @@ function ApplyFormContent() {
           <span>Back to Home</span>
         </Link>
 
-        <h1 className="font-serif font-normal text-[44px] md:text-[56px] text-white mb-4 leading-[1.02] tracking-[-0.03em]">
+        <h1 className="font-serif font-normal text-[34px] sm:text-[44px] md:text-[56px] text-white mb-4 leading-[1.04] tracking-[-0.03em] text-balance">
           {title.main}{" "}
           <span className="italic font-normal text-slash-gold">
             {title.highlight}
@@ -172,7 +174,7 @@ function ApplyFormContent() {
           </div>
         ) : (
           <form
-            className="studio-card rounded-xl p-7 md:p-10 text-left shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+            className="studio-card rounded-xl p-5 sm:p-7 md:p-10 text-left shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
             onSubmit={handleSubmit}
           >
             {selectedSystem && (
@@ -234,11 +236,20 @@ function ApplyFormContent() {
               />
             </div>
 
+            {submitError && (
+              <p
+                role="alert"
+                className="mb-4 text-[13px] text-amber-300/95 bg-amber-500/10 border border-amber-400/25 rounded-lg px-3.5 py-2.5"
+              >
+                {submitError}
+              </p>
+            )}
+
             <div className="flex items-center justify-end">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`group flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#050506] rounded-lg bg-white cursor-pointer btn-gold-hover ${isSubmitting ? "opacity-60 cursor-not-allowed" : ""
+                className={`group flex w-full md:w-auto min-h-[44px] items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#050506] rounded-lg bg-white cursor-pointer btn-gold-hover ${isSubmitting ? "opacity-60 cursor-not-allowed" : ""
                   }`}
               >
                 <span>{isSubmitting ? "Submitting..." : form.submit}</span>
@@ -258,7 +269,10 @@ function ApplyFormContent() {
 
 export default function ApplyPage() {
   return (
-    <main className="min-h-[calc(100dvh-100px)] bg-[#050506] py-16 md:py-24 px-6 relative overflow-hidden flex flex-col items-center justify-center">
+    <main
+      id="main-content"
+      className="min-h-[calc(100dvh-100px)] bg-[#050506] py-12 sm:py-16 md:py-24 px-5 sm:px-6 relative overflow-x-clip flex flex-col items-center justify-center"
+    >
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
