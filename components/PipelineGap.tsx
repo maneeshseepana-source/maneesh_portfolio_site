@@ -5,26 +5,32 @@ import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
 function useInteractiveIndex(length: number, intervalMs: number) {
-  const [autoIdx, setAutoIdx] = useState(0);
+  const [autoIdx, setAutoIdx] = useState<number | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [pinnedIdx, setPinnedIdx] = useState<number | null>(null);
 
   const isManual = hoveredIdx !== null || pinnedIdx !== null;
 
   useEffect(() => {
-    if (isManual || length <= 1) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (isManual || length <= 1 || typeof window === "undefined") return;
+    const isDesktop = window.innerWidth >= 768;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isDesktop || reduced) {
       return;
     }
 
+    const initRaf = window.requestAnimationFrame(() => {
+      setAutoIdx((prev) => prev ?? 0);
+    });
+
     const timer = window.setInterval(() => {
-      setAutoIdx((prev) => (prev + 1) % length);
+      setAutoIdx((prev) => ((prev ?? 0) + 1) % length);
     }, intervalMs);
 
-    return () => window.clearInterval(timer);
+    return () => {
+      window.cancelAnimationFrame(initRaf);
+      window.clearInterval(timer);
+    };
   }, [isManual, length, intervalMs]);
 
   return {
@@ -74,7 +80,7 @@ function TrafficLeakVisual() {
     stages.length,
     2100
   );
-  const activeStage = stages[activeIdx] ?? stages[0];
+  const activeStage = activeIdx !== null ? stages[activeIdx] : null;
 
   return (
     <div
@@ -140,16 +146,18 @@ function TrafficLeakVisual() {
       </div>
 
       <div className="hidden sm:flex h-4 mt-2 items-center justify-center text-[11px] text-center">
-        <span
-          key={activeStage.label}
-          className={`truncate max-w-[330px] ${
-            activeStage.isGold
-              ? "animate-silver-to-gold-fade"
-              : "animate-silver-to-warm-fade"
-          }`}
-        >
-          {activeStage.detail}
-        </span>
+        {activeStage && (
+          <span
+            key={activeStage.label}
+            className={`truncate max-w-[330px] ${
+              activeStage.isGold
+                ? "animate-silver-to-gold-fade"
+                : "animate-silver-to-warm-fade"
+            }`}
+          >
+            {activeStage.detail}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -195,7 +203,7 @@ function DisconnectedChannelsVisual() {
     islands.length,
     1900
   );
-  const activeIsland = islands[activeIdx] ?? islands[0];
+  const activeIsland = activeIdx !== null ? islands[activeIdx] : null;
 
   return (
     <div
@@ -250,12 +258,14 @@ function DisconnectedChannelsVisual() {
       </div>
 
       <div className="hidden sm:flex h-4 mt-2 items-center justify-center text-[11px] text-center">
-        <span
-          key={activeIsland.channel}
-          className="animate-silver-to-gold-fade truncate max-w-[340px]"
-        >
-          {activeIsland.detail}
-        </span>
+        {activeIsland && (
+          <span
+            key={activeIsland.channel}
+            className="animate-silver-to-gold-fade truncate max-w-[340px]"
+          >
+            {activeIsland.detail}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -275,7 +285,7 @@ function InconsistentPipelineVisual() {
     months.length,
     1600
   );
-  const activeMonth = months[activeIdx] ?? months[0];
+  const activeMonth = activeIdx !== null ? months[activeIdx] : null;
 
   return (
     <div
@@ -284,18 +294,20 @@ function InconsistentPipelineVisual() {
     >
       <div className="w-full max-w-[320px] mx-auto flex items-center justify-between text-[10px] sm:text-[10.5px] h-4 mb-1 sm:mb-0">
         <span className="text-zinc-500 font-mono uppercase tracking-[0.1em] text-[9.5px]">
-          {activeMonth.label}
-          <span className="hidden sm:inline"> Snapshot</span>
+          {activeMonth ? activeMonth.label : "6-Month Rhythm"}
+          {activeMonth && <span className="hidden sm:inline"> Snapshot</span>}
         </span>
         <span
-          key={activeMonth.label}
+          key={activeMonth ? activeMonth.label : "idle"}
           className={`text-[10.5px] sm:text-[11px] ${
-            activeMonth.strong
-              ? "animate-silver-to-gold-fade"
-              : "animate-silver-to-warm-fade"
+            activeMonth
+              ? activeMonth.strong
+                ? "animate-silver-to-gold-fade"
+                : "animate-silver-to-warm-fade"
+              : "text-zinc-400"
           }`}
         >
-          {activeMonth.summary}
+          {activeMonth ? activeMonth.summary : "Peaks & Droughts"}
         </span>
       </div>
 
@@ -400,11 +412,12 @@ function RisingCostsVisual() {
     quarters.length,
     1600
   );
-  const activeQuarter = quarters[activeIdx] ?? quarters[0];
+  const displayQuarterIdx = activeIdx ?? quarters.length - 1;
+  const activeQuarter = quarters[displayQuarterIdx];
 
   return (
     <div
-      className="relative w-full h-full flex flex-col justify-center px-5 sm:px-8"
+      className="relative w-full h-full flex flex-col justify-center px-2 sm:px-8"
       onMouseLeave={onContainerLeave}
     >
       <div className="w-full max-w-[320px] mx-auto">
@@ -421,7 +434,7 @@ function RisingCostsVisual() {
             className="inline-flex items-center rounded-md border border-white/[0.08] bg-[#0B0B0F] p-0.5 gap-0.5"
           >
             {quarters.map((q, idx) => {
-              const isSelected = activeIdx === idx;
+              const isSelected = displayQuarterIdx === idx;
               return (
                 <button
                   key={q.label}
@@ -555,9 +568,9 @@ export default function PipelineGap() {
   return (
     <section
       id="challenge"
-      className="py-12 md:py-28 px-4 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
+      className="py-16 md:py-28 px-5 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
     >
-      <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.84fr_1.16fr] gap-6 sm:gap-10 lg:gap-16 items-start">
+      <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.84fr_1.16fr] gap-8 sm:gap-10 lg:gap-16 items-start">
         {/* Sticky Headline Scoped Strictly to the 4 Diagnostic Animations */}
         <div className="lg:sticky lg:top-40">
           <Reveal>
@@ -603,7 +616,7 @@ export default function PipelineGap() {
         </div>
 
         {/* Vertically Stacked Interactive Storytelling Cards */}
-        <div className="space-y-3.5 sm:space-y-5">
+        <div className="space-y-5">
           {items.map((item, idx) => {
             const isActive = activeCard === idx;
 
@@ -613,7 +626,7 @@ export default function PipelineGap() {
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                className={`group rounded-2xl border transition-all duration-300 p-4 sm:p-8 flex flex-col-reverse sm:flex-col gap-4 sm:gap-6 ${
+                className={`group rounded-2xl border transition-all duration-300 p-5 sm:p-8 flex flex-col-reverse sm:flex-col gap-5 sm:gap-6 ${
                   isActive
                     ? "bg-[#08080B] border-white/[0.1] lg:bg-[#0A0A0E] lg:border-[#D4AF37]/30 lg:shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
                     : "bg-[#08080B] border-white/[0.08] hover:border-white/[0.14] hover:bg-[#0A0A0E]"
@@ -621,7 +634,7 @@ export default function PipelineGap() {
               >
                 {/* Interactive Visual Canvas */}
                 <div
-                  className="pt-3.5 border-t border-white/[0.06] sm:pt-0 sm:border-t-0 sm:h-[172px] relative flex items-center justify-center rounded-none sm:rounded-xl"
+                  className="pt-4 border-t border-white/[0.06] sm:pt-0 sm:border-t-0 sm:h-[172px] relative flex items-center justify-center rounded-none sm:rounded-xl"
                   style={{
                     background:
                       "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255,255,255,0.015), transparent 80%)",
@@ -632,12 +645,12 @@ export default function PipelineGap() {
 
                 {/* Editorial Diagnostic Copy (Leads on Mobile for Clean Hierarchy) */}
                 <div>
-                  <h3 className="font-serif text-[21px] sm:text-[28px] text-white tracking-[-0.02em] leading-[1.15] mb-1 sm:mb-2">
+                  <h3 className="font-serif text-[22px] sm:text-[28px] text-white tracking-[-0.02em] leading-[1.15] mb-2">
                     <span className="text-[#E7CB73] mr-2">{item.number}.</span>
                     {item.title}
                   </h3>
 
-                  <p className="text-[13px] sm:text-[14px] md:text-[15px] text-zinc-500 sm:text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300 leading-[1.55] sm:leading-[1.65] max-w-lg">
+                  <p className="text-[14px] md:text-[15px] text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300 leading-[1.6] sm:leading-[1.65] max-w-lg">
                     {item.description}
                   </p>
                 </div>

@@ -13,15 +13,15 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="py-12 md:py-28 px-4 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
+      className="py-16 md:py-28 px-5 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
     >
-      <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-6 sm:gap-10 lg:gap-16 items-start">
+      <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-8 sm:gap-10 lg:gap-16 items-start">
         <Reveal className="lg:sticky lg:top-24">
           <div>
-            <h2 className="section-heading mb-2.5 sm:mb-4 max-w-xs">
+            <h2 className="section-heading mb-3 sm:mb-4 max-w-xs">
               {title}
             </h2>
-            <p className="text-[13.5px] sm:text-[14px] md:text-[15px] text-zinc-400 leading-[1.6] max-w-xs">
+            <p className="text-[14px] md:text-[15px] text-zinc-400 leading-[1.6] max-w-xs">
               {description}{" "}
               <Link
                 href="/apply"
@@ -46,7 +46,7 @@ export default function FAQ() {
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${i}`}
-                    className="group w-full flex justify-between items-center text-left py-4 sm:py-6 cursor-pointer"
+                    className="group w-full flex justify-between items-center text-left py-5 sm:py-6 cursor-pointer"
                   >
                     <span
                       className={`text-[14px] sm:text-[15px] md:text-[16px] font-medium tracking-[-0.01em] pr-4 sm:pr-6 transition-colors duration-200 ${

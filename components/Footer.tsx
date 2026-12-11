@@ -38,7 +38,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#050506] border-t border-white/[0.08] pt-10 pb-8 sm:pt-12 sm:pb-9 px-5 sm:px-6">
+    <footer className="bg-[#050506] border-t border-white/[0.08] pt-12 pb-10 sm:pt-12 sm:pb-9 px-5 sm:px-6">
       <div className="max-w-[1120px] mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12 mb-8 sm:mb-10">
           <div className="lg:max-w-[270px] shrink-0">

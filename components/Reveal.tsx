@@ -89,7 +89,7 @@ export default function Reveal({
         transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
         willChange: visible ? "auto" : "opacity, transform",
       }}
-      className={`transition-[opacity,transform] duration-300 ${
+      className={`reveal-mobile-instant transition-[opacity,transform] duration-300 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
       } ${className}`}
     >

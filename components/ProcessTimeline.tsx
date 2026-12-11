@@ -222,20 +222,20 @@ export default function ProcessTimeline() {
   return (
     <section
       id="process"
-      className="pt-12 md:pt-28 pb-8 md:pb-14 bg-[#050506] border-t border-white/[0.07]"
+      className="pt-16 md:pt-28 pb-12 md:pb-14 bg-[#050506] border-t border-white/[0.07]"
     >
-      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 pb-10 sm:pb-20 md:pb-24">
+      <div className="max-w-[1120px] mx-auto px-5 sm:px-6 pb-14 sm:pb-20 md:pb-24">
         {/* Left Sticky Narrative + Right 5-Stage Vertical Timeline (Sticky scoped to these 5 steps) */}
-        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.14fr] gap-7 sm:gap-10 lg:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.86fr_1.14fr] gap-9 sm:gap-10 lg:gap-20 items-start">
           <div className="lg:sticky lg:top-40">
             <Reveal>
-              <h2 className="section-heading mb-3 sm:mb-6">
+              <h2 className="section-heading mb-4 sm:mb-6">
                 {title.main}{" "}
                 <span className="italic font-normal text-slash-gold">
                   {title.highlight}
                 </span>
               </h2>
-              <div className="space-y-3 text-[14px] sm:text-[15px] md:text-[16px] leading-[1.6] sm:leading-[1.7] max-w-md">
+              <div className="space-y-3.5 text-[14.5px] sm:text-[15px] md:text-[16px] leading-[1.65] sm:leading-[1.7] max-w-md">
                 {descriptionParagraphs.map((paragraph, idx) => (
                   <p
                     key={paragraph}
@@ -250,7 +250,7 @@ export default function ProcessTimeline() {
 
           <div className="lg:pt-1">
             {/* Timeline Subheading clearly ranked below the primary section headline */}
-            <h3 className="font-serif font-normal text-[21px] sm:text-[26px] lg:text-[28px] text-zinc-200 leading-[1.15] tracking-[-0.02em] mb-5 sm:mb-7">
+            <h3 className="font-serif font-normal text-[23px] sm:text-[26px] lg:text-[28px] text-zinc-200 leading-[1.15] tracking-[-0.02em] mb-6 sm:mb-7">
               {timelineHeading}
             </h3>
 
@@ -258,17 +258,17 @@ export default function ProcessTimeline() {
               {/* Continuous 1px vertical rail centered through first-to-last squircle nodes */}
               <div
                 aria-hidden="true"
-                className="absolute left-[15.5px] sm:left-[19.5px] top-4 sm:top-5 bottom-14 sm:bottom-12 w-px bg-white/[0.08]"
+                className="absolute left-[17.5px] sm:left-[19.5px] top-4 sm:top-5 bottom-14 sm:bottom-12 w-px bg-white/[0.08]"
               />
 
               {/* Smooth scroll-driven champagne-gold line fill synced to node centers */}
               <div
                 aria-hidden="true"
-                className="absolute left-[15.5px] sm:left-[19.5px] top-4 sm:top-5 bottom-14 sm:bottom-12 w-px origin-top bg-gradient-to-b from-[#E7CB73] via-[#D4AF37] to-[#D4AF37]/60 transition-transform duration-150 ease-out"
+                className="absolute left-[17.5px] sm:left-[19.5px] top-4 sm:top-5 bottom-14 sm:bottom-12 w-px origin-top bg-gradient-to-b from-[#E7CB73] via-[#D4AF37] to-[#D4AF37]/60 transition-transform duration-150 ease-out"
                 style={{ transform: `scaleY(${scrollProgress})` }}
               />
 
-              <div className="space-y-5 sm:space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 {steps.map((step, index) => {
                   const Icon = stageIcons[index] ?? Compass;
                   const isReached = index <= activeStep;
@@ -285,19 +285,19 @@ export default function ProcessTimeline() {
                       <button
                         type="button"
                         onClick={() => scrollToStep(index)}
-                        className="w-full text-left grid grid-cols-[32px_1fr] sm:grid-cols-[40px_1fr] gap-3.5 sm:gap-7 items-start cursor-pointer"
+                        className="w-full text-left grid grid-cols-[36px_1fr] sm:grid-cols-[40px_1fr] gap-4 sm:gap-7 items-start cursor-pointer"
                       >
                         {/* Centered squircle icon node that stays filled gold once reached */}
                         <div className="pt-0.5">
                           <div
-                            className={`relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-lg border flex items-center justify-center transition-all duration-300 ease-out ${isCurrent
+                            className={`relative z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-lg border flex items-center justify-center transition-all duration-300 ease-out ${isCurrent
                                 ? "card-metallic-gold border-[#F5E6BA]/75 text-[#050506] scale-105 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_22px_rgba(212,175,55,0.28)]"
                                 : isReached
                                   ? "card-metallic-gold border-[#F5E6BA]/55 text-[#050506] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_12px_rgba(212,175,55,0.16)]"
                                   : "border-white/[0.12] bg-[#0B0B0E] text-zinc-400 group-hover:border-[#D4AF37]/40 group-hover:text-zinc-200"
                               }`}
                           >
-                            <span className="inline-flex scale-[0.88] sm:scale-100">
+                            <span className="inline-flex scale-90 sm:scale-100">
                               <Icon size={17} />
                             </span>
                           </div>
@@ -306,7 +306,7 @@ export default function ProcessTimeline() {
                         {/* Open borderless step copy with clear active / reached / upcoming hierarchy */}
                         <div className="pt-0.5 sm:pt-1">
                           <h4
-                            className={`font-serif text-[20px] sm:text-[25px] tracking-[-0.02em] leading-[1.18] mb-1 sm:mb-1.5 transition-colors duration-300 ${isCurrent
+                            className={`font-serif text-[21px] sm:text-[25px] tracking-[-0.02em] leading-[1.18] mb-1.5 transition-colors duration-300 ${isCurrent
                                 ? "text-white"
                                 : isReached
                                   ? "text-zinc-200 group-hover:text-white"
@@ -326,7 +326,7 @@ export default function ProcessTimeline() {
                             {step.title}
                           </h4>
                           <p
-                            className={`text-[13px] sm:text-[14px] md:text-[15px] leading-[1.55] sm:leading-[1.65] max-w-lg transition-colors duration-300 ${isCurrent
+                            className={`text-[13.5px] sm:text-[14px] md:text-[15px] leading-[1.6] sm:leading-[1.65] max-w-lg transition-colors duration-300 ${isCurrent
                                 ? "text-zinc-400"
                                 : isReached
                                   ? "text-zinc-500"
@@ -347,13 +347,13 @@ export default function ProcessTimeline() {
       </div>
 
       {/* Editorial Pull-Quote + Inline Brushed Gold Metrics */}
-      <div className="border-t border-white/[0.07] pt-10 md:pt-24 px-4 sm:px-6">
+      <div className="border-t border-white/[0.07] pt-14 md:pt-24 px-5 sm:px-6">
         <div className="max-w-[1120px] mx-auto">
           <div className="max-w-4xl mx-auto text-center">
             <blockquote
               ref={quoteRef}
               aria-label={`“${quote.text}”`}
-              className="font-serif font-normal text-[25px] sm:text-[38px] md:text-[44px] text-white leading-[1.16] sm:leading-[1.12] tracking-[-0.025em] mb-4 sm:mb-6 text-balance"
+              className="font-serif font-normal text-[27px] sm:text-[38px] md:text-[44px] text-white leading-[1.18] sm:leading-[1.12] tracking-[-0.025em] mb-5 sm:mb-6 text-balance"
             >
               {quoteTokens.map((token, idx) => (
                 <span key={`${token.prefix}${token.highlighted}${token.suffix}-${idx}`} aria-hidden="true">
@@ -364,7 +364,7 @@ export default function ProcessTimeline() {
                       transitionTimingFunction: "cubic-bezier(0.25, 1, 0.35, 1)",
                       willChange: quoteVisible ? "auto" : "opacity, transform, filter",
                     }}
-                    className={`inline-block transition-[opacity,transform,filter] ${quoteVisible
+                    className={`reveal-mobile-instant inline-block transition-[opacity,transform,filter] ${quoteVisible
                         ? "opacity-100 translate-y-0 blur-0"
                         : "opacity-0 translate-y-2 blur-[2.5px]"
                       }`}

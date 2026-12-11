@@ -21,11 +21,11 @@ export default function WhatMakesDifferent() {
   return (
     <section
       id="differentiation"
-      className="py-12 md:py-24 px-4 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
+      className="py-16 md:py-24 px-5 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
     >
       <div className="max-w-[940px] mx-auto">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="section-heading">
               <span className="italic font-normal text-slash-gold">
                 {comparisonTitle.highlight}
@@ -36,21 +36,21 @@ export default function WhatMakesDifferent() {
         </Reveal>
 
         <Reveal delay={60}>
-          <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-3.5 sm:gap-5 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-5 items-stretch">
             {/* Left Recessed Card: Most Agencies */}
-            <div className="rounded-2xl border border-white/[0.07] bg-[#070709] p-4 sm:p-7 flex flex-col justify-between">
+            <div className="rounded-2xl border border-white/[0.07] bg-[#070709] p-5 sm:p-7 flex flex-col justify-between">
               <div>
-                <div className="text-[10px] sm:text-[10.5px] font-mono uppercase tracking-[0.16em] text-zinc-500 mb-1.5 sm:mb-2">
+                <div className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-zinc-500 mb-2">
                   {mostAgencies.title}
                 </div>
-                <h3 className="font-serif text-[23px] sm:text-[28px] text-zinc-400 leading-[1.1] tracking-[-0.02em] mb-1.5 sm:mb-2">
+                <h3 className="font-serif text-[25px] sm:text-[28px] text-zinc-400 leading-[1.1] tracking-[-0.02em] mb-2">
                   {mostAgencies.subtitle}
                 </h3>
-                <p className="text-[12.5px] sm:text-[13px] text-zinc-500 leading-[1.55] sm:leading-[1.6] max-w-sm mb-4 sm:mb-6">
+                <p className="text-[13px] text-zinc-500 leading-[1.6] max-w-sm mb-5 sm:mb-6">
                   {mostAgencies.description}
                 </p>
 
-                <ul className="space-y-2.5 sm:space-y-3.5">
+                <ul className="space-y-3.5">
                   {mostAgencies.items.map((item) => {
                     const { label, detail } = splitContrastItem(item);
                     return (
@@ -79,7 +79,7 @@ export default function WhatMakesDifferent() {
             </div>
 
             {/* Right Elevated Card: My Demand Engine */}
-            <div className="studio-card-featured rounded-2xl p-4 sm:p-7 relative overflow-hidden flex flex-col justify-between">
+            <div className="studio-card-featured rounded-2xl p-5 sm:p-7 relative overflow-hidden flex flex-col justify-between">
               {/* Subtle top ambient gold light */}
               <div
                 aria-hidden="true"
@@ -95,23 +95,23 @@ export default function WhatMakesDifferent() {
               />
 
               <div className="relative z-10">
-                <div className="flex items-center justify-between gap-2 sm:gap-3 mb-1.5 sm:mb-2">
-                  <span className="text-[10px] sm:text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#E7CB73]">
+                <div className="flex items-center justify-between gap-2 sm:gap-3 mb-2">
+                  <span className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#E7CB73]">
                     {myDemandEngine.title}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full border border-[#D4AF37]/30 bg-[#14110A] text-[9px] sm:text-[9.5px] font-mono uppercase tracking-[0.12em] text-[#E7CB73]/90">
+                  <span className="px-2 py-0.5 rounded-full border border-[#D4AF37]/30 bg-[#14110A] text-[9.5px] font-mono uppercase tracking-[0.12em] text-[#E7CB73]/90">
                     1-Year Exclusivity
                   </span>
                 </div>
 
-                <h3 className="font-serif italic text-[24px] sm:text-[30px] text-slash-gold leading-[1.1] tracking-[-0.02em] mb-1.5 sm:mb-2">
+                <h3 className="font-serif italic text-[26px] sm:text-[30px] text-slash-gold leading-[1.1] tracking-[-0.02em] mb-2">
                   {myDemandEngine.subtitle}
                 </h3>
-                <p className="text-[12.5px] sm:text-[13px] md:text-[13.5px] text-zinc-300 leading-[1.55] sm:leading-[1.6] max-w-md mb-4 sm:mb-6">
+                <p className="text-[13px] md:text-[13.5px] text-zinc-300 leading-[1.6] max-w-md mb-5 sm:mb-6">
                   {myDemandEngine.description}
                 </p>
 
-                <ul className="space-y-2.5 sm:space-y-3.5">
+                <ul className="space-y-3.5">
                   {myDemandEngine.items.map((item) => {
                     const { label, detail } = splitContrastItem(item);
                     return (

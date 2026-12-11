@@ -72,7 +72,7 @@ export default function Hero() {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full overflow-x-clip overflow-y-hidden bg-[#050506] pt-4 pb-6 sm:pt-6 sm:pb-10 md:pt-8 md:pb-14 flex flex-col justify-center"
+      className="relative w-full overflow-x-clip overflow-y-hidden bg-[#050506] pt-7 pb-12 sm:pt-8 sm:pb-12 md:pt-8 md:pb-14 flex flex-col justify-center"
     >
       {/* Subtle cursor-reactive studio light */}
       <div
@@ -89,15 +89,15 @@ export default function Hero() {
           {/* Left Column on Desktop; dissolved via `contents` on mobile to place portrait right beneath eyebrow pill */}
           <div className="contents lg:flex lg:flex-col lg:items-start lg:text-left lg:max-w-xl">
             <div
-              className="order-1 lg:order-none inline-flex items-center px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[11.5px] sm:text-[13px] text-[#E7CB73]/95 mb-2 sm:mb-4 lg:mb-6 animate-hero-enter"
+              className="order-1 lg:order-none inline-flex items-center px-3.5 sm:px-4 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[12px] sm:text-[13px] text-[#E7CB73]/95 mb-4 sm:mb-5 lg:mb-6 animate-hero-enter"
               style={{ animationDelay: "40ms" }}
             >
               {eyebrow}
             </div>
 
             <h1
-              className="order-3 lg:order-none font-serif font-normal text-white leading-[1.03] sm:leading-[1.0] tracking-[-0.03em] mb-2.5 sm:mb-4 lg:mb-6 max-w-xl"
-              style={{ fontSize: "clamp(33px, 5.8vw, 70px)" }}
+              className="order-3 lg:order-none font-serif font-normal text-white leading-[1.04] sm:leading-[1.0] tracking-[-0.03em] mt-1 mb-3.5 sm:mb-4 lg:mb-6 max-w-xl"
+              style={{ fontSize: "clamp(36px, 5.8vw, 70px)" }}
             >
               <span
                 className="block animate-hero-enter"
@@ -114,7 +114,7 @@ export default function Hero() {
             </h1>
 
             <p
-              className="order-4 lg:order-none text-[13.5px] sm:text-[16px] md:text-[18px] text-zinc-400 leading-[1.52] sm:leading-[1.6] max-w-md sm:max-w-lg mb-5 lg:mb-8 animate-hero-enter"
+              className="order-4 lg:order-none text-[15px] sm:text-[16px] md:text-[18px] text-zinc-400 leading-[1.6] max-w-md sm:max-w-lg mb-7 lg:mb-8 animate-hero-enter"
               style={{ animationDelay: "260ms" }}
             >
               {description}
@@ -127,7 +127,7 @@ export default function Hero() {
             >
               <Link
                 href={ctaHref}
-                className="group inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2.5 sm:gap-3 px-6 sm:px-8 py-3 sm:py-4 text-[14px] sm:text-[15px] font-medium text-[#050506] bg-white rounded-xl shadow-[0_0_32px_rgba(255,255,255,0.12)] active:scale-[0.98] btn-gold-hover"
+                className="group inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] font-medium text-[#050506] bg-white rounded-xl shadow-[0_0_32px_rgba(255,255,255,0.12)] active:scale-[0.98] btn-gold-hover"
               >
                 <span className="inline-flex shrink-0 text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6">
                   <Calendar size={16} />
@@ -142,13 +142,13 @@ export default function Hero() {
 
           {/* Right Column on Desktop / Placed directly under Eyebrow Pill on Mobile */}
           <div
-            className="order-2 lg:order-none w-full animate-hero-enter flex justify-center lg:justify-start lg:-ml-4 mt-1 mb-4 sm:mb-6 lg:my-0"
+            className="order-2 lg:order-none w-full animate-hero-enter flex justify-center lg:justify-start lg:-ml-4 mt-2 mb-5 sm:mb-6 lg:my-0"
             style={{ animationDelay: "160ms" }}
           >
             <div
               onMouseEnter={updatePortraitFeather}
               onMouseMove={updatePortraitFeather}
-              className="group relative w-full max-w-[270px] sm:max-w-[380px] lg:max-w-[462px] h-[215px] sm:h-[340px] lg:h-[475px]"
+              className="group relative w-full max-w-[295px] sm:max-w-[380px] lg:max-w-[462px] h-[248px] sm:h-[340px] lg:h-[475px]"
             >
               {/* Wide unclipped ambient champagne-gold backlight behind Maneesh */}
               <div

@@ -24,7 +24,7 @@ export default function FinalCTA() {
   return (
     <section
       id="apply"
-      className="py-12 md:py-20 px-4 sm:px-6 relative overflow-hidden bg-[#050506] border-t border-white/[0.07]"
+      className="py-16 md:py-20 px-5 sm:px-6 relative overflow-hidden bg-[#050506] border-t border-white/[0.07]"
     >
       <div
         className="absolute inset-0 pointer-events-none"
@@ -43,7 +43,7 @@ export default function FinalCTA() {
             </span>
           </h2>
 
-          <p className="text-[14px] sm:text-[15px] md:text-[16px] text-zinc-400 leading-[1.6] sm:leading-[1.65] max-w-xl mb-6 sm:mb-9">
+          <p className="text-[14.5px] sm:text-[15px] md:text-[16px] text-zinc-400 leading-[1.65] max-w-xl mb-7 sm:mb-9">
             {description}
           </p>
 

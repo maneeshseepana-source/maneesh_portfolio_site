@@ -52,12 +52,12 @@ function MetallicLogo({
   tone: "silver" | "gold";
 }) {
   return (
-    <div className="group relative flex items-center justify-center h-[80px] sm:h-[148px] px-3 sm:px-6 border-b border-r border-white/[0.06] even:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:border-0">
+    <div className="group relative flex items-center justify-center h-[92px] sm:h-[148px] px-4 sm:px-6 border-b border-r border-white/[0.06] even:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:border-0">
       <div
         role="img"
         aria-label={name}
         title={name}
-        className={`${sizeClass} max-w-full scale-[0.66] sm:scale-100 transition-all duration-300 ease-out group-hover:scale-[0.7] sm:group-hover:scale-[1.03] ${
+        className={`${sizeClass} max-w-full scale-[0.72] sm:scale-100 transition-all duration-300 ease-out group-hover:scale-[0.75] sm:group-hover:scale-[1.03] ${
           tone === "silver"
             ? "opacity-85 group-hover:opacity-100"
             : "opacity-90 group-hover:opacity-100"
@@ -96,19 +96,19 @@ export default function WhoItsFor() {
   return (
     <section
       id="who-its-for"
-      className="py-12 md:py-28 px-4 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
+      className="py-16 md:py-28 px-5 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
     >
       <div className="max-w-[1120px] mx-auto">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-14 md:mb-16">
-            <h2 className="section-heading mb-2.5 sm:mb-4">
+          <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-14 md:mb-16">
+            <h2 className="section-heading mb-3 sm:mb-4">
               {title.main}{" "}
               <span className="italic font-normal text-slash-gold">
                 {title.highlight}
               </span>
               {title.suffix ? ` ${title.suffix}` : ""}
             </h2>
-            <p className="text-[13.5px] sm:text-[15px] md:text-[16px] text-zinc-400 leading-[1.55] sm:leading-[1.65]">
+            <p className="text-[14.5px] sm:text-[15px] md:text-[16px] text-zinc-400 leading-[1.6] sm:leading-[1.65]">
               {description}
             </p>
           </div>
