@@ -282,29 +282,9 @@ export const siteContent = {
     biography: {
       name: "Maneesh Seepana",
       fullName: "Maneesh Seepana",
-      role: "B2B Demand Generation Strategist building predictable revenue pipelines for SaaS & AI teams.",
+      quote: "Clicks are rented. Compounding sales pipeline is an asset you own.",
     },
     columns: [
-      {
-        title: "Maneesh Seepana",
-        links: [
-          {
-            name: "LinkedIn",
-            href: "https://www.linkedin.com/in/maneesh-kumar-seepana/",
-          },
-          { name: "X", href: "#" },
-          { name: "Substack", href: "#" },
-          {
-            name: "YouTube",
-            href: "https://www.youtube.com/@Maneeshseepana",
-          },
-          { name: "Quora", href: "#" },
-          {
-            name: "Instagram",
-            href: "https://www.instagram.com/maneeshseepana/",
-          },
-        ],
-      },
       {
         title: "Explore",
         links: [
@@ -330,6 +310,26 @@ export const siteContent = {
           { name: "Growth Strategies", href: "/#process" },
           { name: "Demand Generation", href: "/#differentiation" },
           { name: "Customer Acquisition", href: "/#apply" },
+        ],
+      },
+      {
+        title: "My Socials",
+        links: [
+          {
+            name: "LinkedIn",
+            href: "https://www.linkedin.com/in/maneesh-kumar-seepana/",
+          },
+          { name: "X", href: "#" },
+          { name: "Substack", href: "#" },
+          {
+            name: "YouTube",
+            href: "https://www.youtube.com/@Maneeshseepana",
+          },
+          { name: "Quora", href: "#" },
+          {
+            name: "Instagram",
+            href: "https://www.instagram.com/maneeshseepana/",
+          },
         ],
       },
     ],

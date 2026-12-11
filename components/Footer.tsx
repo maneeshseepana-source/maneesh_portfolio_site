@@ -4,7 +4,7 @@ import { BrandLogo } from "runeicons-react/brands";
 import { siteContent } from "../data/siteContent";
 
 export default function Footer() {
-  const { columns, social, copyright } = siteContent.footer;
+  const { biography, columns, social, copyright } = siteContent.footer;
 
   const getSocialIcon = (iconName: string) => {
     switch (iconName.toLowerCase()) {
@@ -40,7 +40,19 @@ export default function Footer() {
   return (
     <footer className="bg-[#050506] border-t border-white/[0.08] pt-10 pb-8 px-4 sm:px-6">
       <div className="max-w-[1120px] mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 sm:gap-10 mb-8 sm:mb-12">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] gap-x-6 gap-y-8 lg:gap-8 mb-8 sm:mb-12">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-1">
+            <Link
+              href="/"
+              className="inline-block font-serif text-[22px] tracking-[-0.02em] text-white hover:text-[#E7CB73] transition-colors duration-200 mb-2.5"
+            >
+              {biography.name}
+            </Link>
+            <p className="font-serif italic text-[16px] text-zinc-400 leading-[1.45] max-w-[235px]">
+              &ldquo;{biography.quote}&rdquo;
+            </p>
+          </div>
+
           {columns.map((column) => (
             <div key={column.title}>
               <h3 className="text-zinc-200 font-medium text-[12px] mb-3.5 sm:mb-4 tracking-[-0.01em]">
