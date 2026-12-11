@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Calendar } from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -139,6 +141,13 @@ export default function Header() {
             scrolled ? "opacity-100" : "opacity-0"
           }`}
           style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+
+        {/* Subtle champagne hairline sweep on route switch */}
+        <div
+          key={pathname}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-gradient-to-r from-[#D4AF37]/20 via-[#F5E6BA] to-[#E7CB73]/40 animate-route-glint"
         />
       </header>
 

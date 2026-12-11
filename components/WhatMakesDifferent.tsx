@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Check, X } from "runeicons-react";
+import {
+  ArrowUpRight,
+  CircleCheck1Glass,
+  CircleX1Glass,
+} from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
@@ -58,8 +62,11 @@ export default function WhatMakesDifferent() {
                         key={item}
                         className="flex items-start gap-2.5 sm:gap-3 text-[12.5px] sm:text-[13px]"
                       >
-                        <span className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-white/[0.08] bg-white/[0.02] text-zinc-600 mt-0.5 shrink-0">
-                          <X size={10} />
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex items-center justify-center w-5 h-5 mt-0.5 opacity-60 shrink-0"
+                        >
+                          <CircleX1Glass size={18} />
                         </span>
                         <div>
                           <div className="text-zinc-300 font-medium leading-snug mb-0.5">
@@ -119,8 +126,11 @@ export default function WhatMakesDifferent() {
                         key={item}
                         className="flex items-start gap-2.5 sm:gap-3 text-[12.5px] sm:text-[13px]"
                       >
-                        <span className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/[0.12] text-[#E7CB73] mt-0.5 shrink-0">
-                          <Check size={10} />
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex items-center justify-center w-5 h-5 mt-0.5 shrink-0 [filter:sepia(0.55)_saturate(1.7)_hue-rotate(-8deg)_brightness(1.06)]"
+                        >
+                          <CircleCheck1Glass size={18} />
                         </span>
                         <div>
                           <div className="text-white font-medium leading-snug mb-0.5">

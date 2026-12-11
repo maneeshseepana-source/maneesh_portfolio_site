@@ -5,7 +5,6 @@ import WhoItsFor from "@/components/WhoItsFor";
 import WhatMakesDifferent from "@/components/WhatMakesDifferent";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
-import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 
 export default function Home() {
@@ -21,7 +20,6 @@ export default function Home() {
         <FinalCTA />
         <FAQ />
       </main>
-      <Footer />
     </>
   );
 }

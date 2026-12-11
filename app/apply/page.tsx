@@ -3,7 +3,7 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "runeicons-react";
+import { ArrowLeft, ArrowUpRight, CircleCheck1Glass } from "runeicons-react";
 import { siteContent } from "../../data/siteContent";
 
 interface InputFieldProps {
@@ -156,8 +156,11 @@ function ApplyFormContent() {
       <div className="w-full max-w-2xl relative z-10">
         {isSubmitted ? (
           <div className="studio-card-featured flex flex-col items-center gap-4 p-10 md:p-12 rounded-xl text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
-            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2 text-[#050506]">
-              <Check size={22} />
+            <div
+              aria-hidden="true"
+              className="w-12 h-12 rounded-xl border border-[#D4AF37]/35 bg-gradient-to-b from-[#19150C] to-[#0A0907] shadow-[inset_0_1px_0_rgba(245,230,186,0.16)] flex items-center justify-center mb-2 [filter:sepia(0.45)_saturate(1.6)_hue-rotate(-6deg)_brightness(1.05)]"
+            >
+              <CircleCheck1Glass size={26} />
             </div>
             <h3 className="font-serif font-normal text-3xl text-white">
               Application Received

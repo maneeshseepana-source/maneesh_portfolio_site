@@ -2,11 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Compass, Layers2, Search, Send, TrendingUp } from "runeicons-react";
+import {
+  Chart52Glass,
+  CompassRound2Glass,
+  MagnifyingGlass2Glass,
+  SendGlass,
+  Zap2Glass,
+} from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
-const stageIcons = [Compass, Search, Layers2, Send, TrendingUp];
+const stageIcons = [
+  CompassRound2Glass,
+  MagnifyingGlass2Glass,
+  Zap2Glass,
+  SendGlass,
+  Chart52Glass,
+];
 
 function formatMetricAtProgress(rawValue: string, progress: number): string {
   if (progress >= 1) return rawValue;
@@ -270,7 +282,7 @@ export default function ProcessTimeline() {
 
               <div className="space-y-5 sm:space-y-8">
                 {steps.map((step, index) => {
-                  const Icon = stageIcons[index] ?? Compass;
+                  const Icon = stageIcons[index] ?? CompassRound2Glass;
                   const isReached = index <= activeStep;
                   const isCurrent = index === activeStep;
 
@@ -291,14 +303,14 @@ export default function ProcessTimeline() {
                         <div className="pt-0.5">
                           <div
                             className={`relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-lg border flex items-center justify-center transition-all duration-300 ease-out ${isCurrent
-                                ? "card-metallic-gold border-[#F5E6BA]/75 text-[#050506] scale-105 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_22px_rgba(212,175,55,0.28)]"
+                                ? "bg-gradient-to-b from-[#49360E] via-[#2C2008] to-[#150F03] border-[#F5E6BA]/85 scale-105 shadow-[inset_0_1px_0_rgba(255,244,206,0.38),0_4px_22px_rgba(212,175,55,0.32)]"
                                 : isReached
-                                  ? "card-metallic-gold border-[#F5E6BA]/55 text-[#050506] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_12px_rgba(212,175,55,0.16)]"
-                                  : "border-white/[0.12] bg-[#0B0B0E] text-zinc-400 group-hover:border-[#D4AF37]/40 group-hover:text-zinc-200"
+                                  ? "bg-gradient-to-b from-[#3A2B0C] via-[#241A07] to-[#120D03] border-[#F5E6BA]/55 shadow-[inset_0_1px_0_rgba(245,230,186,0.26),0_2px_14px_rgba(212,175,55,0.2)]"
+                                  : "border-white/[0.12] bg-gradient-to-b from-[#131317] to-[#08080B] opacity-65 group-hover:opacity-100 group-hover:border-[#D4AF37]/40"
                               }`}
                           >
                             <span className="inline-flex scale-[0.88] sm:scale-100">
-                              <Icon size={17} />
+                              <Icon size={20} />
                             </span>
                           </div>
                         </div>
