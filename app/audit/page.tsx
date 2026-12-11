@@ -378,7 +378,7 @@ export default function FreePipelineAuditPage() {
   return (
     <main
       id="main-content"
-      className="min-h-[calc(100dvh-120px)] bg-[#050506] py-8 sm:py-12 md:py-16 px-4 sm:px-6 relative overflow-x-clip"
+      className="min-h-[calc(100dvh-120px)] bg-[#050506] pt-4 pb-12 sm:pt-6 sm:pb-14 md:pt-8 md:pb-16 px-4 sm:px-6 relative overflow-x-clip"
     >
       <div
         aria-hidden="true"

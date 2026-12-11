@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/apply`,
+      url: `${BASE_URL}/book-a-call`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,

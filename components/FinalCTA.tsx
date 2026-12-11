@@ -8,16 +8,16 @@ import Reveal from "./Reveal";
 export default function FinalCTA() {
   const router = useRouter();
   const [email, setEmail] = useState("");
-  const { title, description, emailPlaceholder, buttonText } =
+  const { title, emailPlaceholder, buttonText } =
     siteContent.finalCta;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = email.trim();
     if (trimmed) {
-      router.push(`/apply?email=${encodeURIComponent(trimmed)}`);
+      router.push(`/book-a-call?email=${encodeURIComponent(trimmed)}`);
     } else {
-      router.push("/apply");
+      router.push("/book-a-call");
     }
   };
 
@@ -36,16 +36,12 @@ export default function FinalCTA() {
 
       <Reveal>
         <div className="relative max-w-3xl mx-auto text-center flex flex-col items-center z-10">
-          <h2 className="section-heading mb-3 sm:mb-4 text-balance">
+          <h2 className="section-heading mb-7 sm:mb-9 text-balance">
             {title.main}{" "}
             <span className="italic font-normal text-slash-gold">
               {title.highlight}
             </span>
           </h2>
-
-          <p className="text-[14.5px] sm:text-[15px] md:text-[16px] text-zinc-400 leading-[1.65] max-w-xl mb-7 sm:mb-9">
-            {description}
-          </p>
 
           <form
             onSubmit={handleSubmit}

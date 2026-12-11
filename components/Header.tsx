@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Calendar } from "runeicons-react";
+import { Calendar, X } from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 
 export default function Header() {
@@ -155,13 +155,36 @@ export default function Header() {
       <div
         id="mobile-nav-drawer"
         aria-hidden={!mobileMenuOpen}
-        className={`fixed inset-0 h-[100dvh] w-full bg-[#050506]/98 backdrop-blur-2xl z-[60] flex flex-col justify-center overflow-y-auto px-6 py-24 transition-all duration-300 md:hidden ${
+        className={`fixed inset-0 h-[100dvh] w-full bg-[#050506]/98 backdrop-blur-2xl z-[60] flex flex-col overflow-y-auto transition-all duration-300 md:hidden ${
           mobileMenuOpen
             ? "opacity-100 visible pointer-events-auto"
             : "opacity-0 invisible pointer-events-none"
         }`}
       >
-        <nav aria-label="Mobile navigation" className="w-full max-w-md mx-auto">
+        <div className="w-full px-5 h-[56px] flex items-center justify-between border-b border-white/[0.08] shrink-0">
+          <Link
+            href="/"
+            tabIndex={mobileMenuOpen ? 0 : -1}
+            onClick={() => setMobileMenuOpen(false)}
+            className="font-serif text-[21px] tracking-[0.01em] text-white"
+          >
+            {logo}
+          </Link>
+          <button
+            type="button"
+            tabIndex={mobileMenuOpen ? 0 : -1}
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Close navigation menu"
+            className="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-zinc-100 hover:text-[#E7CB73] transition-colors cursor-pointer"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <nav
+          aria-label="Mobile navigation"
+          className="flex-1 flex flex-col justify-center w-full max-w-md mx-auto px-6 py-8"
+        >
           <ul className="flex flex-col divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {navLinks.map((link) => (
               <li key={link.name}>
@@ -185,10 +208,10 @@ export default function Header() {
               onClick={() => setMobileMenuOpen(false)}
               className="group flex items-center justify-center gap-2 w-full min-h-[46px] py-3 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
             >
-              <span className="inline-flex shrink-0 text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6">
+              <span className="inline-flex shrink-0 text-[#050506] transition-transform duration-300 group-hover:-rotate-6">
                 <Calendar size={15} />
               </span>
-              <span>{cta.text}</span>
+              <span className="text-[#050506]">{cta.text}</span>
             </Link>
           </div>
         </nav>

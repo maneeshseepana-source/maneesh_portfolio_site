@@ -18,7 +18,6 @@ export default function Hero() {
   const colorRevealMaskRef = useRef<HTMLDivElement>(null);
 
   const {
-    eyebrow,
     title,
     description,
     ctaText,
@@ -86,17 +85,10 @@ export default function Hero() {
 
       <div className="relative z-10 w-full max-w-[1120px] mx-auto px-5 sm:px-6 my-auto">
         <div className="flex flex-col items-center text-center lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:items-center lg:text-left">
-          {/* Left Column on Desktop; dissolved via `contents` on mobile to place portrait right beneath eyebrow pill */}
+          {/* Left Column on Desktop; dissolved via `contents` on mobile to reorder portrait and copy */}
           <div className="contents lg:flex lg:flex-col lg:items-start lg:text-left lg:max-w-xl">
-            <div
-              className="order-1 lg:order-none inline-flex items-center px-3.5 sm:px-4 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] hover:border-[#D4AF37]/40 transition-colors duration-200 text-[12px] sm:text-[13px] text-[#E7CB73]/95 mb-4 sm:mb-5 lg:mb-6 animate-hero-enter"
-              style={{ animationDelay: "40ms" }}
-            >
-              {eyebrow}
-            </div>
-
             <h1
-              className="order-3 lg:order-none font-serif font-normal text-white leading-[1.04] sm:leading-[1.0] tracking-[-0.03em] mt-1 mb-3.5 sm:mb-4 lg:mb-6 max-w-xl"
+              className="order-1 lg:order-none font-serif font-normal text-white leading-[1.04] sm:leading-[1.0] tracking-[-0.03em] mb-4 sm:mb-5 lg:mb-6 max-w-xl"
               style={{ fontSize: "clamp(36px, 5.8vw, 70px)" }}
             >
               <span
@@ -114,7 +106,7 @@ export default function Hero() {
             </h1>
 
             <p
-              className="order-4 lg:order-none text-[15px] sm:text-[16px] md:text-[18px] text-zinc-400 leading-[1.6] max-w-md sm:max-w-lg mb-7 lg:mb-8 animate-hero-enter"
+              className="order-3 lg:order-none text-[15px] sm:text-[16px] md:text-[18px] text-zinc-400 leading-[1.6] max-w-md sm:max-w-lg mb-7 lg:mb-8 animate-hero-enter"
               style={{ animationDelay: "260ms" }}
             >
               {description}
@@ -122,7 +114,7 @@ export default function Hero() {
 
             {/* Primary Book a Call CTA */}
             <div
-              className="order-5 lg:order-none animate-hero-enter w-full max-w-sm sm:w-auto sm:max-w-none"
+              className="order-4 lg:order-none animate-hero-enter w-full max-w-sm sm:w-auto sm:max-w-none"
               style={{ animationDelay: "330ms" }}
             >
               <Link
@@ -140,9 +132,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column on Desktop / Placed directly under Eyebrow Pill on Mobile */}
+          {/* Right Column on Desktop / Placed directly under Headline on Mobile */}
           <div
-            className="order-2 lg:order-none w-full animate-hero-enter flex justify-center lg:justify-start lg:-ml-4 mt-2 mb-5 sm:mb-6 lg:my-0"
+            className="order-2 lg:order-none w-full animate-hero-enter flex justify-center lg:justify-start lg:-ml-4 mb-5 sm:mb-6 lg:my-0"
             style={{ animationDelay: "160ms" }}
           >
             <div

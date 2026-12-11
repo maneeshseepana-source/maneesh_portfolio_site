@@ -1,41 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Mail } from "runeicons-react";
-import { BrandLogo } from "runeicons-react/brands";
 import { siteContent } from "../data/siteContent";
 
 export default function Footer() {
-  const { biography, columns, social, copyright } = siteContent.footer;
-
-  const getSocialIcon = (iconName: string) => {
-    switch (iconName.toLowerCase()) {
-      case "linkedin":
-        return (
-          <span className="inline-flex grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-200">
-            <BrandLogo name="linkedin" size={16} title="LinkedIn" />
-          </span>
-        );
-      case "instagram":
-        return (
-          <span className="inline-flex grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-200">
-            <BrandLogo name="instagram" size={16} title="Instagram" />
-          </span>
-        );
-      case "gmail":
-        return (
-          <span className="inline-flex text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200">
-            <Mail size={16} />
-          </span>
-        );
-      case "youtube":
-        return (
-          <span className="inline-flex grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-200">
-            <BrandLogo name="youtube" size={16} title="YouTube" />
-          </span>
-        );
-      default:
-        return null;
-    }
-  };
+  const { biography, columns, copyright } = siteContent.footer;
 
   return (
     <footer className="bg-[#050506] border-t border-white/[0.08] pt-12 pb-10 sm:pt-12 sm:pb-9 px-5 sm:px-6">
@@ -44,9 +12,19 @@ export default function Footer() {
           <div className="lg:max-w-[270px] shrink-0">
             <Link
               href="/"
-              className="inline-block font-serif text-[23px] leading-none tracking-[-0.02em] text-slash-silver hover:opacity-90 transition-opacity duration-200 mb-3"
+              className="group inline-flex items-center gap-2.5 hover:opacity-95 transition-opacity duration-200 mb-3"
             >
-              {biography.name}
+              <Image
+                src="/maneesh-avatar.png"
+                alt=""
+                width={28}
+                height={28}
+                unoptimized
+                className="w-7 h-7 rounded-full shrink-0"
+              />
+              <span className="font-serif text-[22px] leading-none tracking-[-0.02em] text-slash-silver">
+                {biography.name}
+              </span>
             </Link>
             <p className="font-serif italic text-[16px] text-zinc-400 leading-[1.48] max-w-[270px]">
               &ldquo;{biography.quote}&rdquo;
@@ -92,24 +70,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/[0.08] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="border-t border-white/[0.08] pt-6 flex justify-center items-center text-center">
           <p className="text-zinc-500 text-[12px]">
             &copy; {new Date().getFullYear()} {copyright}
           </p>
-          <div className="flex items-center gap-2 sm:gap-3">
-            {social.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                aria-label={item.name}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-lg text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
-              >
-                {getSocialIcon(item.icon)}
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

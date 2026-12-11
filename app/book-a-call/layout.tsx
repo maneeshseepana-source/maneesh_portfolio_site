@@ -5,18 +5,18 @@ export const metadata: Metadata = {
   description:
     "Schedule a strategy call with Maneesh Seepana to build your next $1M B2B SaaS or AI sales pipeline.",
   alternates: {
-    canonical: "/apply",
+    canonical: "/book-a-call",
   },
   openGraph: {
     title: "Book a Strategy Call | Maneesh Seepana",
     description:
       "Discuss your business, revenue targets, and growth strategy needed to bring qualified customers into your pipeline.",
-    url: "/apply",
+    url: "/book-a-call",
     images: ["/og-image.jpg"],
   },
 };
 
-export default function ApplyLayout({
+export default function BookACallLayout({
   children,
 }: {
   children: React.ReactNode;

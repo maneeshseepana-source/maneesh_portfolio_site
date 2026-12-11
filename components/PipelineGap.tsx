@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
@@ -513,125 +513,29 @@ function GapVisual({ index }: { index: number }) {
 
 export default function PipelineGap() {
   const { title, items } = siteContent.pipelineGap;
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [activeCard, setActiveCard] = useState(0);
-
-  useEffect(() => {
-    let rafId = 0;
-
-    const updateActiveCard = () => {
-      rafId = 0;
-      const anchorY = window.innerHeight * 0.45;
-      let closestIdx = 0;
-      let closestDist = Infinity;
-
-      cardRefs.current.forEach((el, idx) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const centerY = rect.top + rect.height / 2;
-        const dist = Math.abs(centerY - anchorY);
-        if (dist < closestDist) {
-          closestDist = dist;
-          closestIdx = idx;
-        }
-      });
-
-      setActiveCard(closestIdx);
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateActiveCard);
-      }
-    };
-
-    const initRaf = window.requestAnimationFrame(updateActiveCard);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      window.cancelAnimationFrame(initRaf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  const scrollToCard = (idx: number) => {
-    setActiveCard(idx);
-    cardRefs.current[idx]?.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-    });
-  };
 
   return (
     <section
       id="challenge"
       className="py-16 md:py-28 px-5 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
     >
-      <div className="max-w-[1120px] mx-auto grid grid-cols-1 lg:grid-cols-[0.84fr_1.16fr] gap-8 sm:gap-10 lg:gap-16 items-start">
-        {/* Sticky Headline Scoped Strictly to the 4 Diagnostic Animations */}
-        <div className="lg:sticky lg:top-40">
-          <Reveal>
-            <div className="text-center lg:text-left max-w-md mx-auto lg:mx-0">
-              <h2 className="section-heading text-balance">
-                {title.main}{" "}
-                <span className="italic font-normal text-slash-gold">
-                  {title.highlight}
-                </span>
-              </h2>
-            </div>
+      <div className="max-w-[1120px] mx-auto">
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <h2 className="section-heading text-balance">
+              {title.main}{" "}
+              <span className="italic font-normal text-slash-gold">
+                {title.highlight}
+              </span>
+            </h2>
+          </div>
+        </Reveal>
 
-            <nav
-              aria-label="Diagnostic stages"
-              className="hidden lg:flex flex-col gap-2 mt-8 pt-6 border-t border-white/[0.07] max-w-xs"
-            >
-              {items.map((item, idx) => {
-                const isActive = activeCard === idx;
-                return (
-                  <button
-                    key={item.number}
-                    type="button"
-                    onClick={() => scrollToCard(idx)}
-                    className={`flex items-center gap-3 py-1.5 text-left text-[13.5px] transition-colors duration-200 cursor-pointer ${
-                      isActive
-                        ? "text-white font-medium"
-                        : "text-zinc-500 hover:text-zinc-300"
-                    }`}
-                  >
-                    <span
-                      className={`font-mono text-[11px] transition-colors duration-200 ${
-                        isActive ? "text-[#E7CB73]" : "text-zinc-600"
-                      }`}
-                    >
-                      {item.number}.
-                    </span>
-                    <span className="truncate">{item.title}</span>
-                  </button>
-                );
-              })}
-            </nav>
-          </Reveal>
-        </div>
-
-        {/* Vertically Stacked Interactive Storytelling Cards */}
-        <div className="space-y-5">
-          {items.map((item, idx) => {
-            const isActive = activeCard === idx;
-
-            return (
-              <div
-                key={item.number}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                className={`group rounded-2xl border transition-all duration-300 p-5 sm:p-8 flex flex-col-reverse sm:flex-col gap-5 sm:gap-6 ${
-                  isActive
-                    ? "bg-[#08080B] border-white/[0.1] lg:bg-[#0A0A0E] lg:border-[#D4AF37]/30 lg:shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
-                    : "bg-[#08080B] border-white/[0.08] hover:border-white/[0.14] hover:bg-[#0A0A0E]"
-                }`}
-              >
+        {/* Balanced 2x2 Diagnostic Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {items.map((item, idx) => (
+            <Reveal key={item.number} delay={idx * 60}>
+              <div className="group h-full rounded-2xl border border-white/[0.08] bg-[#08080B] hover:border-[#D4AF37]/30 hover:bg-[#0A0A0E] transition-all duration-300 p-5 sm:p-7 flex flex-col-reverse sm:flex-col justify-between gap-5 sm:gap-6">
                 {/* Interactive Visual Canvas */}
                 <div
                   className="pt-4 border-t border-white/[0.06] sm:pt-0 sm:border-t-0 sm:h-[172px] relative flex items-center justify-center rounded-none sm:rounded-xl"
@@ -643,20 +547,20 @@ export default function PipelineGap() {
                   <GapVisual index={idx} />
                 </div>
 
-                {/* Editorial Diagnostic Copy (Leads on Mobile for Clean Hierarchy) */}
+                {/* Editorial Diagnostic Copy */}
                 <div>
-                  <h3 className="font-serif text-[22px] sm:text-[28px] text-white tracking-[-0.02em] leading-[1.15] mb-2">
+                  <h3 className="font-serif text-[22px] sm:text-[26px] text-white tracking-[-0.02em] leading-[1.15] mb-2">
                     <span className="text-[#E7CB73] mr-2">{item.number}.</span>
                     {item.title}
                   </h3>
 
-                  <p className="text-[14px] md:text-[15px] text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300 leading-[1.6] sm:leading-[1.65] max-w-lg">
+                  <p className="text-[14px] md:text-[15px] text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300 leading-[1.6] sm:leading-[1.65]">
                     {item.description}
                   </p>
                 </div>
               </div>
-            );
-          })}
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

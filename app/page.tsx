@@ -2,7 +2,6 @@ import Hero from "@/components/Hero";
 import PipelineGap from "@/components/PipelineGap";
 import ProcessTimeline from "@/components/ProcessTimeline";
 import WhoItsFor from "@/components/WhoItsFor";
-import WhatMakesDifferent from "@/components/WhatMakesDifferent";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import { siteContent } from "@/data/siteContent";
@@ -33,6 +32,7 @@ const structuredData = {
       "@id": "https://maneeshseepana.com/#service",
       name: "Maneesh Seepana — B2B Demand Generation Strategy",
       url: "https://maneeshseepana.com",
+      logo: "https://maneeshseepana.com/maneesh-avatar.png",
       provider: { "@id": "https://maneeshseepana.com/#person" },
       description:
         "Integrated B2B SaaS and AI demand generation strategies across paid acquisition, buyer-intent search, content, and distribution.",
@@ -65,7 +65,6 @@ export default function Home() {
         <PipelineGap />
         <ProcessTimeline />
         <WhoItsFor />
-        <WhatMakesDifferent />
         <FinalCTA />
         <FAQ />
       </main>

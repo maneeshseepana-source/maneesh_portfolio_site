@@ -12,16 +12,15 @@ export const siteContent = {
     navLinks: [
       { name: "Home", href: "/#home" },
       { name: "My Approach", href: "/#process" },
-      { name: "About", href: "/#differentiation" },
+      { name: "About", href: "/#who-its-for" },
       { name: "Insights", href: "/#challenge" },
     ],
     cta: {
       text: "Book a Call",
-      href: "/apply",
+      href: "/book-a-call",
     },
   },
   hero: {
-    eyebrow: "B2B Demand Generation Strategist",
     title: {
       main: "Let's Build Your Next",
       highlight: "$1M Sales Pipeline.",
@@ -30,7 +29,7 @@ export const siteContent = {
     description:
       "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated growth strategies across paid acquisition, search, content and distribution.",
     ctaText: "Book a Call",
-    ctaHref: "/apply",
+    ctaHref: "/book-a-call",
     portraitChannels: [
       "Paid Acquisition",
       "Buyer-Intent Search",
@@ -177,40 +176,6 @@ export const siteContent = {
       },
     ],
   },
-  whatMakesDifferent: {
-    comparisonTitle: {
-      highlight: "Clear",
-      main: "contrast vs. traditional agency retainers",
-    },
-    mostAgencies: {
-      title: "Most Agencies",
-      subtitle: "Task-driven",
-      description:
-        "Disconnected deliverables optimized for surface metrics rather than qualified pipeline.",
-      ctaText: "Explore Process",
-      ctaHref: "#process",
-      items: [
-        "Vanity metrics - focus on traffic and clicks instead of sales conversations",
-        "Siloed execution - treating SEO, content, and storytelling as separate channels",
-        "Task vendors - random acts of marketing without a unifying strategy",
-        "Zero category protection - working with your direct competitors",
-      ],
-    },
-    myDemandEngine: {
-      title: "My Demand Engine",
-      subtitle: "Revenue-architected",
-      description:
-        "One cohesive demand system uniting positioning, search, and authority around pipeline.",
-      ctaText: "Get Started",
-      ctaHref: "/apply",
-      items: [
-        "Pipeline & revenue - demand mapped directly to measurable sales outcomes",
-        "Integrated narrative - search, content, and positioning fused into one system",
-        "Compounding leverage - repeatable growth engines built for long-term ROI",
-        "1-year exclusivity - dedicated protection in your competitive category",
-      ],
-    },
-  },
   faq: {
     title: "Frequently asked questions",
     description: "Don't see the answer to the question you're looking for?",
@@ -247,31 +212,10 @@ export const siteContent = {
       main: "Let's Build Your Next",
       highlight: "$1M Sales Pipeline Together.",
     },
-    description:
-      "Let's talk about your business, your revenue targets and the growth strategy needed to bring more qualified customers into your pipeline.",
     cta: "Book a Call",
     emailPlaceholder: "What's your work email?",
     buttonText: "Book a Call",
-    href: "/apply",
-    form: {
-      title: "Application",
-      fields: {
-        firstName: { label: "First Name", placeholder: "Jane" },
-        lastName: { label: "Last Name", placeholder: "Doe" },
-        email: { label: "Work Email", placeholder: "jane@company.com" },
-        website: {
-          label: "Company Website",
-          placeholder: "https://company.com",
-        },
-        bottleneck: {
-          label: "Primary Growth Bottleneck",
-          placeholder: "What's holding your business from growing faster?",
-        },
-      },
-      submit: "Submit Application",
-      cancel: "Cancel",
-      success: "Application received. I'll be in touch soon.",
-    },
+    href: "/book-a-call",
   },
   pipelineAudit: {
     title: {
@@ -355,16 +299,16 @@ export const siteContent = {
           { name: "Home", href: "/#home" },
           { name: "My Approach", href: "/#process" },
           { name: "Case Studies", href: "/#who-its-for" },
-          { name: "About", href: "/#differentiation" },
+          { name: "About", href: "/#who-its-for" },
         ],
       },
       {
         title: "Work With Me",
         links: [
           { name: "Free Pipeline Audit", href: "/audit" },
-          { name: "Book a Call", href: "/apply" },
+          { name: "Book a Call", href: "/book-a-call" },
           { name: "Frequently Asked Questions", href: "/#faq" },
-          { name: "Contact", href: "/apply" },
+          { name: "Contact", href: "/book-a-call" },
         ],
       },
       {
@@ -372,7 +316,7 @@ export const siteContent = {
         links: [
           { name: "Insights", href: "/#challenge" },
           { name: "Growth Strategies", href: "/#process" },
-          { name: "Demand Generation", href: "/#differentiation" },
+          { name: "Demand Generation", href: "/#process" },
           { name: "Customer Acquisition", href: "/#apply" },
         ],
       },

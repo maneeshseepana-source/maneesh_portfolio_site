@@ -24,7 +24,7 @@ export default function FAQ() {
             <p className="text-[14px] md:text-[15px] text-zinc-400 leading-[1.6] max-w-xs">
               {description}{" "}
               <Link
-                href="/apply"
+                href="/book-a-call"
                 className="text-zinc-200 underline underline-offset-4 hover:text-[#E7CB73] transition-colors duration-200"
               >
                 {cta}
