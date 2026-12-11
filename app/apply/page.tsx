@@ -1,9 +1,9 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useId, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CircleCheck1Glass } from "runeicons-react";
+import { ArrowLeft, ArrowUpRight, Check } from "runeicons-react";
 import { siteContent } from "../../data/siteContent";
 
 interface InputFieldProps {
@@ -27,31 +27,44 @@ const InputField = ({
   required = true,
   onChange,
 }: InputFieldProps) => {
+  const fieldId = useId();
   const inputClasses =
     "bg-[#0B0B0E] border border-white/[0.1] rounded-lg px-4 py-3 text-[16px] sm:text-[14px] text-white placeholder-zinc-600 hover:border-white/[0.2] focus:outline-none focus:border-[#D4AF37]/60 transition-colors duration-200 w-full";
 
   return (
     <div className="flex flex-col gap-2 w-full">
-      <label className="text-[12px] font-medium text-zinc-400 tracking-[-0.01em]">
+      <label
+        htmlFor={fieldId}
+        className="text-[12px] font-medium text-zinc-300 tracking-[-0.01em]"
+      >
         {label}
+        {required && (
+          <span aria-hidden="true" className="text-[#E7CB73] ml-1">
+            *
+          </span>
+        )}
       </label>
       {type === "textarea" ? (
         <textarea
+          id={fieldId}
           name={name}
           value={value}
           onChange={onChange}
           required={required}
+          aria-required={required}
           rows={4}
           className={`${inputClasses} resize-none`}
           placeholder={placeholder}
         />
       ) : (
         <input
+          id={fieldId}
           type={type}
           name={name}
           value={value}
           onChange={onChange}
           required={required}
+          aria-required={required}
           className={inputClasses}
           placeholder={placeholder}
         />
@@ -156,11 +169,8 @@ function ApplyFormContent() {
       <div className="w-full max-w-2xl relative z-10">
         {isSubmitted ? (
           <div className="studio-card-featured flex flex-col items-center gap-4 p-10 md:p-12 rounded-xl text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
-            <div
-              aria-hidden="true"
-              className="w-12 h-12 rounded-xl border border-[#D4AF37]/35 bg-gradient-to-b from-[#19150C] to-[#0A0907] shadow-[inset_0_1px_0_rgba(245,230,186,0.16)] flex items-center justify-center mb-2 [filter:sepia(0.45)_saturate(1.6)_hue-rotate(-6deg)_brightness(1.05)]"
-            >
-              <CircleCheck1Glass size={26} />
+            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center mb-2 text-[#050506]">
+              <Check size={22} />
             </div>
             <h3 className="font-serif font-normal text-3xl text-white">
               Application Received

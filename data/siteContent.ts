@@ -1,9 +1,4 @@
-import {
-  CompassRound2Glass,
-  MagnifyingGlass2Glass,
-  SendGlass,
-  Zap2Glass,
-} from "runeicons-react";
+import { Layers2, Search, Send, Zap } from "runeicons-react";
 
 export const siteContent = {
   announcement: {
@@ -47,25 +42,25 @@ export const siteContent = {
     journeyPillars: [
       {
         title: "Positioning Depth",
-        icon: CompassRound2Glass,
+        icon: Layers2,
         outcome: "Market narrative & differentiation",
         desc: "Clarify why buyers choose you over incumbents and anchor every asset around high-value commercial pain.",
       },
       {
         title: "Search Capture",
-        icon: MagnifyingGlass2Glass,
+        icon: Search,
         outcome: "High-intent organic & AI search",
         desc: "Own category comparisons, problem-aware queries, and decision-stage pages where active buyers evaluate solutions.",
       },
       {
         title: "Authority Amplification",
-        icon: SendGlass,
+        icon: Send,
         outcome: "Executive & founder trust",
         desc: "Turn founder domain expertise into consistent LinkedIn and video storytelling that builds trust before sales calls.",
       },
       {
         title: "Conversion Architecture",
-        icon: Zap2Glass,
+        icon: Zap,
         outcome: "Predictable inbound demos",
         desc: "Connect content, landing journeys, and attribution directly to sales-qualified pipeline rather than vanity clicks.",
       },

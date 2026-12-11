@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Book a Strategy Call",
+  description:
+    "Schedule a strategy call with Maneesh Seepana to build your next $1M B2B SaaS or AI sales pipeline.",
+  alternates: {
+    canonical: "/apply",
+  },
+  openGraph: {
+    title: "Book a Strategy Call | Maneesh Seepana",
+    description:
+      "Discuss your business, revenue targets, and growth strategy needed to bring qualified customers into your pipeline.",
+    url: "/apply",
+    images: ["/og-image.jpg"],
+  },
+};
+
+export default function ApplyLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
+}

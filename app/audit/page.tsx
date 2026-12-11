@@ -5,12 +5,11 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpRight,
-  Chart42Glass,
+  ChartBar,
   Check,
   ChevronDown,
-  CircleCheck1Glass,
-  Video2Glass,
-  Zap2Glass,
+  TrendingUp,
+  Video,
 } from "runeicons-react";
 import { siteContent } from "../../data/siteContent";
 
@@ -170,12 +169,12 @@ function DeliverableIcon({
 }) {
   switch (kind) {
     case "scorecard":
-      return <Chart42Glass size={19} />;
+      return <ChartBar size={16} />;
     case "video":
-      return <Video2Glass size={19} />;
+      return <Video size={16} />;
     case "recommendations":
     default:
-      return <Zap2Glass size={19} />;
+      return <TrendingUp size={16} />;
   }
 }
 
@@ -428,7 +427,7 @@ export default function FreePipelineAuditPage() {
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#D4AF37]/30 bg-gradient-to-b from-[#19150C] to-[#0A0907] shadow-[inset_0_1px_0_rgba(245,230,186,0.16),0_4px_14px_rgba(0,0,0,0.45)] shrink-0"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-lg card-metallic-gold border border-[#F5E6BA]/60 text-[#050506] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_2px_12px_rgba(212,175,55,0.18)] shrink-0"
                   >
                     <DeliverableIcon kind={item.key} />
                   </span>
@@ -448,11 +447,8 @@ export default function FreePipelineAuditPage() {
                 aria-live="polite"
                 className="studio-card-featured rounded-2xl p-6 sm:p-8 text-center"
               >
-                <div
-                  aria-hidden="true"
-                  className="w-12 h-12 rounded-xl border border-[#D4AF37]/35 bg-gradient-to-b from-[#19150C] to-[#0A0907] shadow-[inset_0_1px_0_rgba(245,230,186,0.16)] inline-flex items-center justify-center mb-3 [filter:sepia(0.45)_saturate(1.6)_hue-rotate(-6deg)_brightness(1.05)]"
-                >
-                  <CircleCheck1Glass size={26} />
+                <div className="w-11 h-11 rounded-full bg-white text-[#050506] inline-flex items-center justify-center mb-3">
+                  <Check size={20} />
                 </div>
                 <h2 className="font-serif text-[26px] sm:text-[32px] text-white tracking-[-0.02em] mb-2">
                   {enrichmentSubmitted

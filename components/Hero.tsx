@@ -6,8 +6,8 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Calendar,
-  Chart52Glass,
-  Dollar2Glass,
+  ChartBar,
+  TrendingUp,
 } from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 
@@ -171,8 +171,8 @@ export default function Hero() {
                 className="hidden sm:block absolute top-[54%] left-0 lg:-left-2 z-20"
               >
                 <div className="animate-float-gentle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0B0E]/90 backdrop-blur-md border border-white/[0.1] hover:border-[#D4AF37]/40 transition-colors">
-                  <span className="inline-flex shrink-0">
-                    <Chart52Glass size={15} />
+                  <span className="inline-flex shrink-0 text-[#E7CB73]">
+                    <TrendingUp size={12} />
                   </span>
                   <span className="text-[10px] whitespace-nowrap">
                     <strong className="text-[#E7CB73] font-semibold">$1M+</strong>{" "}
@@ -192,8 +192,8 @@ export default function Hero() {
                   className="animate-float-gentle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0B0E]/90 backdrop-blur-md border border-white/[0.1] hover:border-[#D4AF37]/40 transition-colors"
                   style={{ animationDelay: "1.6s" }}
                 >
-                  <span className="inline-flex shrink-0">
-                    <Dollar2Glass size={15} />
+                  <span className="inline-flex shrink-0 text-[#E7CB73]">
+                    <ChartBar size={12} />
                   </span>
                   <span className="text-[10px] whitespace-nowrap">
                     <strong className="text-[#E7CB73] font-semibold">$44.5K+</strong>{" "}

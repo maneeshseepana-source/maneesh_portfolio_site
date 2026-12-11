@@ -25,26 +25,40 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Maneesh Seepana - B2B Demand Generation Strategist",
+  title: {
+    default: "Maneesh Seepana - B2B Demand Generation Strategist",
+    template: "%s | Maneesh Seepana",
+  },
   description:
     "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
   metadataBase: new URL("https://maneeshseepana.com"),
+  alternates: {
+    canonical: "/",
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     title: "Maneesh Seepana - B2B Demand Generation Strategist",
     description:
       "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
+    url: "https://maneeshseepana.com",
+    siteName: "Maneesh Seepana",
     type: "website",
     images: ["/og-image.jpg"],
   },
   twitter: {
     card: "summary_large_image",
+    creator: "@maneeshseepana",
     title: "Maneesh Seepana - B2B Demand Generation Strategist",
     description:
       "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
     images: ["/og-image.jpg"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -52,6 +66,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#050506",
 };
 
 export default function RootLayout({
