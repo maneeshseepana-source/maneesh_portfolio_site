@@ -109,12 +109,11 @@ export default function ProcessTimeline() {
       const quoteEl = quoteRef.current;
       if (quoteEl) {
         const qRect = quoteEl.getBoundingClientRect();
-        if (qRect.top >= vh) {
+        if (qRect.top >= vh + 40) {
           // Reset only when cleanly below the viewport so top->down scroll replays
           setQuoteVisible(false);
-        } else if (qRect.bottom < 0 || qRect.top <= vh * 0.82) {
-          // Already above viewport or scrolled into view from above -> visible
-          // (keeps it solid with no animation when scrolling back up from below)
+        } else if (qRect.bottom < 0 || qRect.top <= vh * 0.94) {
+          // Reveal promptly as the quote enters the bottom of the viewport
           setQuoteVisible(true);
         }
       }
@@ -122,13 +121,13 @@ export default function ProcessTimeline() {
       const metricsEl = metricsRef.current;
       if (metricsEl) {
         const mRect = metricsEl.getBoundingClientRect();
-        if (mRect.top >= vh) {
+        if (mRect.top >= vh + 40) {
           setMetricProgress(0);
         } else if (mRect.top < 0) {
           setMetricProgress(1);
         } else if (!scrollingUp) {
-          const startY = vh * 0.9;
-          const endY = vh * 0.62;
+          const startY = vh * 0.96;
+          const endY = vh * 0.72;
           const raw = (startY - mRect.top) / Math.max(1, startY - endY);
           const clamped = Math.min(1, Math.max(0, raw));
           setMetricProgress((prev) => Math.max(prev, clamped));
@@ -174,7 +173,10 @@ export default function ProcessTimeline() {
       const lastEl = stepRefs.current[steps.length - 1];
       if (!firstEl || !lastEl) return;
 
-      const triggerY = Math.max(250, window.innerHeight * 0.44);
+      const triggerY =
+        window.innerWidth < 1024
+          ? window.innerHeight * 0.58
+          : Math.max(250, window.innerHeight * 0.46);
       const startY = firstEl.getBoundingClientRect().top + 22;
       const endY = lastEl.getBoundingClientRect().top + 22;
       const total = Math.max(1, endY - startY);
@@ -357,8 +359,8 @@ export default function ProcessTimeline() {
                 <span key={`${token.prefix}${token.highlighted}${token.suffix}-${idx}`} aria-hidden="true">
                   <span
                     style={{
-                      transitionDelay: quoteVisible ? `${idx * 65}ms` : "0ms",
-                      transitionDuration: quoteVisible ? "950ms" : "240ms",
+                      transitionDelay: quoteVisible ? `${idx * 35}ms` : "0ms",
+                      transitionDuration: quoteVisible ? "520ms" : "180ms",
                       transitionTimingFunction: "cubic-bezier(0.25, 1, 0.35, 1)",
                       willChange: quoteVisible ? "auto" : "opacity, transform, filter",
                     }}
@@ -380,7 +382,7 @@ export default function ProcessTimeline() {
               ))}
             </blockquote>
 
-            <Reveal delay={260}>
+            <Reveal delay={40}>
               <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[12px] sm:text-[13px] text-zinc-400 mb-8 sm:mb-14">
                 <Image
                   src="/maneesh_revamp.png"

@@ -4,7 +4,7 @@ export const siteContent = {
   announcement: {
     text: "Get My Free Pipeline Audit",
     ctaText: "Claim Audit",
-    href: "/apply?system=Free%20Pipeline%20Audit",
+    href: "/audit",
   },
   header: {
     logo: "Maneesh Seepana",
@@ -273,6 +273,75 @@ export const siteContent = {
       success: "Application received. I'll be in touch soon.",
     },
   },
+  pipelineAudit: {
+    title: {
+      main: "Find What's Holding Back Your",
+      highlight: "Sales Pipeline.",
+    },
+    description:
+      "Tell me a little about your business and how you're currently acquiring customers. I'll review your acquisition strategy and identify opportunities to build a stronger qualified sales pipeline.",
+    deliverablesHeading: "Deliverables",
+    deliverables: [
+      {
+        title: "Personalised Pipeline Growth Scorecard.",
+        key: "scorecard" as const,
+      },
+      {
+        title: "5-8 minute video walkthrough.",
+        key: "video" as const,
+      },
+      {
+        title: "Three actionable growth recommendations.",
+        key: "recommendations" as const,
+      },
+    ],
+    channelOptions: [
+      "Google Ads",
+      "LinkedIn Ads",
+      "Meta Ads",
+      "SEO / Organic Search",
+      "AI Search (ChatGPT, Perplexity, etc.)",
+      "Content Marketing",
+      "Social Media",
+      "Outbound / Cold Email",
+      "Referral / Partnerships",
+      "Other",
+    ],
+    challengeOptions: [
+      "Generating enough qualified leads.",
+      "Attracting the right target customers.",
+      "Converting website visitors into leads.",
+      "Turning leads into sales opportunities.",
+      "Building a predictable sales pipeline.",
+      "High customer acquisition costs.",
+      "Not sure which channels to prioritise.",
+      "Other.",
+    ],
+    budgetOptions: [
+      "Under $3,000 / month",
+      "$3,000 – $10,000 / month",
+      "$10,000 – $25,000 / month",
+      "$25,000 – $50,000 / month",
+      "$50,000+ / month",
+      "Not sure yet",
+    ],
+    dealSizeOptions: [
+      "Under $2,500",
+      "$2,500 – $10,000",
+      "$10,000 – $25,000",
+      "$25,000 – $75,000",
+      "$75,000+",
+      "Custom amount",
+    ],
+    trafficOptions: [
+      "Under 1,000 / month",
+      "1,000 – 5,000 / month",
+      "5,000 – 25,000 / month",
+      "25,000 – 100,000 / month",
+      "100,000+ / month",
+      "Not sure",
+    ],
+  },
   footer: {
     biography: {
       name: "Maneesh Seepana",
@@ -292,7 +361,7 @@ export const siteContent = {
       {
         title: "Work With Me",
         links: [
-          { name: "Free Pipeline Audit", href: "/apply" },
+          { name: "Free Pipeline Audit", href: "/audit" },
           { name: "Book a Call", href: "/apply" },
           { name: "Frequently Asked Questions", href: "/#faq" },
           { name: "Contact", href: "/apply" },
