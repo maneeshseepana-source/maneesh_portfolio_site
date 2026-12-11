@@ -2,26 +2,21 @@ import { Layers2, Search, Send, Zap } from "runeicons-react";
 
 export const siteContent = {
   announcement: {
-    text: "Partnering with one B2B team per category to build predictable sales pipeline",
-    ctaText: "Book a Call",
-    href: "/apply",
+    text: "Get My Free Pipeline Audit",
+    ctaText: "Claim Audit",
+    href: "/apply?system=Free%20Pipeline%20Audit",
   },
   header: {
     logo: "Maneesh Seepana",
     fullName: "Maneesh Seepana",
     navLinks: [
-      { name: "Challenge", href: "/#challenge" },
-      { name: "Process", href: "/#process" },
-      { name: "Partners", href: "/#who-its-for" },
-      { name: "Difference", href: "/#differentiation" },
-      { name: "FAQ", href: "/#faq" },
+      { name: "Home", href: "/#home" },
+      { name: "My Approach", href: "/#process" },
+      { name: "About", href: "/#differentiation" },
+      { name: "Insights", href: "/#challenge" },
     ],
-    secondaryCta: {
-      text: "Contact",
-      href: "/apply",
-    },
     cta: {
-      text: "Get Started",
+      text: "Book a Call",
       href: "/apply",
     },
   },
@@ -319,13 +314,16 @@ export const siteContent = {
             name: "LinkedIn",
             href: "https://www.linkedin.com/in/maneesh-kumar-seepana/",
           },
-          { name: "X", href: "#" },
-          { name: "Substack", href: "#" },
+          { name: "X", href: "https://x.com/maneeshseepana" },
+          { name: "Substack", href: "https://substack.com/@maneeshseepana" },
           {
             name: "YouTube",
             href: "https://www.youtube.com/@Maneeshseepana",
           },
-          { name: "Quora", href: "#" },
+          {
+            name: "Quora",
+            href: "https://www.quora.com/profile/Maneesh-Kumar-Seepana",
+          },
           {
             name: "Instagram",
             href: "https://www.instagram.com/maneeshseepana/",

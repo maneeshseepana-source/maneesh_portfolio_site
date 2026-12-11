@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { Calendar } from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 
 export default function Header() {
@@ -57,7 +58,7 @@ export default function Header() {
     };
   }, [mobileMenuOpen]);
 
-  const { logo, navLinks, secondaryCta, cta } = siteContent.header;
+  const { logo, navLinks, cta } = siteContent.header;
 
   return (
     <>
@@ -91,18 +92,15 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-6 relative z-50">
-          <Link
-            href={secondaryCta.href}
-            className="hidden md:inline-block text-[14px] font-normal text-zinc-300 hover:text-[#E7CB73] transition-colors duration-200"
-          >
-            {secondaryCta.text}
-          </Link>
+        <div className="flex items-center gap-4 relative z-50">
           <Link
             href={cta.href}
-            className="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
+            className="group hidden md:inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
           >
-            {cta.text}
+            <span className="inline-flex shrink-0 text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6">
+              <Calendar size={15} />
+            </span>
+            <span>{cta.text}</span>
           </Link>
 
           <button
@@ -176,9 +174,12 @@ export default function Header() {
               href={cta.href}
               tabIndex={mobileMenuOpen ? 0 : -1}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center w-full min-h-[46px] py-3 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
+              className="group flex items-center justify-center gap-2 w-full min-h-[46px] py-3 text-[14px] font-medium text-[#050506] bg-white rounded-lg btn-gold-hover"
             >
-              {cta.text}
+              <span className="inline-flex shrink-0 text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6">
+                <Calendar size={15} />
+              </span>
+              <span>{cta.text}</span>
             </Link>
           </div>
         </nav>

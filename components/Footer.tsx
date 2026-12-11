@@ -38,56 +38,58 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#050506] border-t border-white/[0.08] pt-10 pb-8 px-4 sm:px-6">
+    <footer className="bg-[#050506] border-t border-white/[0.08] pt-10 pb-8 sm:pt-12 sm:pb-9 px-5 sm:px-6">
       <div className="max-w-[1120px] mx-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-x-6 gap-y-8 md:gap-8 mb-8 sm:mb-12">
-          <div className="col-span-2 sm:col-span-4 md:col-span-1 md:pr-2">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12 mb-8 sm:mb-10">
+          <div className="lg:max-w-[270px] shrink-0">
             <Link
               href="/"
-              className="inline-block font-serif text-[22px] tracking-[-0.02em] text-white hover:text-[#E7CB73] transition-colors duration-200 mb-2.5"
+              className="inline-block font-serif text-[23px] leading-none tracking-[-0.02em] text-slash-silver hover:opacity-90 transition-opacity duration-200 mb-3"
             >
               {biography.name}
             </Link>
-            <p className="font-serif italic text-[16px] text-zinc-400 leading-[1.45] max-w-[235px]">
+            <p className="font-serif italic text-[16px] text-zinc-400 leading-[1.48] max-w-[270px]">
               &ldquo;{biography.quote}&rdquo;
             </p>
           </div>
 
-          {columns.map((column) => (
-            <div key={column.title}>
-              <h3 className="text-zinc-200 font-medium text-[12px] mb-3.5 sm:mb-4 tracking-[-0.01em]">
-                {column.title}
-              </h3>
-              <ul className="flex flex-col gap-1 sm:gap-2.5 text-[12.5px] sm:text-[12px] text-zinc-500">
-                {column.links.map((link) => {
-                  const isExternal =
-                    link.href.startsWith("http") ||
-                    link.href.startsWith("mailto:");
-                  return (
-                    <li key={link.name}>
-                      {isExternal ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-block py-1.5 sm:py-0 hover:text-[#E7CB73] transition-colors duration-200"
-                        >
-                          {link.name}
-                        </a>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          className="inline-block py-1.5 sm:py-0 hover:text-[#E7CB73] transition-colors duration-200"
-                        >
-                          {link.name}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-start gap-x-6 gap-y-7 sm:gap-8 lg:gap-12 xl:gap-14">
+            {columns.map((column) => (
+              <div key={column.title}>
+                <h3 className="text-[#E7CB73] font-medium text-[12px] mb-3 sm:mb-3.5 tracking-[0.01em]">
+                  {column.title}
+                </h3>
+                <ul className="flex flex-col gap-1 sm:gap-2 text-[12.5px] sm:text-[12px] text-zinc-400">
+                  {column.links.map((link) => {
+                    const isExternal =
+                      link.href.startsWith("http") ||
+                      link.href.startsWith("mailto:");
+                    return (
+                      <li key={link.name}>
+                        {isExternal ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block py-1 sm:py-0 whitespace-nowrap hover:text-[#E7CB73] transition-colors duration-200"
+                          >
+                            {link.name}
+                          </a>
+                        ) : (
+                          <Link
+                            href={link.href}
+                            className="inline-block py-1 sm:py-0 whitespace-nowrap hover:text-[#E7CB73] transition-colors duration-200"
+                          >
+                            {link.name}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="border-t border-white/[0.08] pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
