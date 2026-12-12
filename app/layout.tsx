@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import AnnouncementBar from "@/components/AnnouncementBar";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,27 +25,50 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Maneesh Seepana - B2B Demand Generation Strategist",
+  title: {
+    default: "Maneesh Seepana - B2B Demand Generation Strategist",
+    template: "%s | Maneesh Seepana",
+  },
   description:
     "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
   metadataBase: new URL("https://maneeshseepana.com"),
+  alternates: {
+    canonical: "/",
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     title: "Maneesh Seepana - B2B Demand Generation Strategist",
     description:
       "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
+    url: "https://maneeshseepana.com",
+    siteName: "Maneesh Seepana",
     type: "website",
     images: ["/og-image.jpg"],
   },
   twitter: {
     card: "summary_large_image",
+    creator: "@maneeshseepana",
     title: "Maneesh Seepana - B2B Demand Generation Strategist",
     description:
       "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
     images: ["/og-image.jpg"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#050506",
 };
 
 export default function RootLayout({
@@ -54,10 +79,20 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#050507] text-[#F4F4F5] font-sans antialiased selection:bg-[#D4AF37]/30 selection:text-white`}
+        className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} bg-[#050506] text-white font-sans antialiased selection:bg-white/20 selection:text-white`}
       >
-        <Header />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#E7CB73] focus:text-[#050506] focus:text-[13px] focus:font-medium"
+        >
+          Skip to main content
+        </a>
+        <div className="sticky top-0 left-0 w-full z-50">
+          <AnnouncementBar />
+          <Header />
+        </div>
         {children}
+        <Footer />
       </body>
     </html>
   );

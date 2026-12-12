@@ -1,287 +1,272 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Activity, ArrowUpRight, Target, TrendingUp } from "lucide-react";
+import {
+  ArrowUpRight,
+  Calendar,
+  ChartBar,
+  TrendingUp,
+} from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 
-const pillarVisuals = [
-  {
-    code: "SYS-01",
-    metricLabel: "Narrative Clarity",
-    metricValue: "Category Ownable",
-    bars: [42, 58, 74, 88, 96],
-    signal: "ICP Positioning Locked",
-  },
-  {
-    code: "SYS-02",
-    metricLabel: "Intent Capture",
-    metricValue: "High-Intent SERP",
-    bars: [35, 52, 68, 84, 94],
-    signal: "Buyer Search Mapped",
-  },
-  {
-    code: "SYS-03",
-    metricLabel: "Trust Velocity",
-    metricValue: "Founder Authority",
-    bars: [48, 60, 72, 86, 95],
-    signal: "Executive Distribution",
-  },
-  {
-    code: "SYS-04",
-    metricLabel: "Inbound Pipeline",
-    metricValue: "Revenue Qualified",
-    bars: [40, 56, 75, 90, 98],
-    signal: "Demo Flow Active",
-  },
-];
-
 export default function Hero() {
-  const { badge, title, description, ctas, journeyPillars, framework } =
-    siteContent.hero;
-  const [activePillar, setActivePillar] = useState(0);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const sectionRef = useRef<HTMLElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const colorRevealMaskRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActivePillar((prev) => (prev + 1) % journeyPillars.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [journeyPillars.length]);
+  const {
+    title,
+    description,
+    ctaText,
+    ctaHref,
+    frameworkTitle,
+  } = siteContent.hero;
 
-  const currentVisual = pillarVisuals[activePillar] ?? pillarVisuals[0];
-  const activeItem = journeyPillars[activePillar] ?? journeyPillars[0];
+  const supportsFineHover = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!supportsFineHover()) return;
+    const section = sectionRef.current;
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+
+    if (spotlightRef.current) {
+      spotlightRef.current.style.background = `radial-gradient(620px circle at ${nx * 100}% ${ny * 100}%, rgba(212,175,55,0.065), transparent 65%)`;
+    }
+
+    setParallax({
+      x: (nx - 0.5) * 10,
+      y: (ny - 0.5) * 8,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setParallax({ x: 0, y: 0 });
+  };
+
+  const updatePortraitFeather = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!supportsFineHover()) return;
+    const maskEl = colorRevealMaskRef.current;
+    if (!maskEl) return;
+
+    const rect = maskEl.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const gradient = `radial-gradient(135px circle at ${x}px ${y}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.16) 72%, transparent 100%)`;
+
+    maskEl.style.maskImage = gradient;
+    maskEl.style.webkitMaskImage = gradient;
+  };
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative w-full overflow-hidden bg-[#050507] pt-14 pb-20 md:pt-20 md:pb-28 lg:pt-24 lg:pb-32"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full overflow-x-clip overflow-y-hidden bg-[#050506] pt-7 pb-12 sm:pt-8 sm:pb-12 md:pt-8 md:pb-14 flex flex-col justify-center"
     >
-      {/* Atmospheric architectural backdrop */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute inset-0 bg-architectural-grid opacity-70"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse 80% 70% at 50% 25%, black 20%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 80% 70% at 50% 25%, black 20%, transparent 100%)",
-          }}
-        />
-        <div
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[480px] rounded-full opacity-55 blur-[120px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(212,175,55,0.16) 0%, rgba(212,175,55,0.03) 45%, transparent 75%)",
-          }}
-        />
-      </div>
+      {/* Subtle cursor-reactive studio light */}
+      <div
+        ref={spotlightRef}
+        className="absolute inset-0 pointer-events-none transition-[background] duration-300 ease-out"
+        style={{
+          background:
+            "radial-gradient(620px circle at 68% 38%, rgba(212,175,55,0.055), transparent 65%)",
+        }}
+      />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-14 items-center">
-        {/* Left: Editorial Copy */}
-        <div className="flex flex-col items-start text-left">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/[0.1] bg-white/[0.03] backdrop-blur-md mb-7">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4AF37] opacity-60" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D4AF37]" />
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300">
-              {badge}
-            </span>
-          </div>
+      <div className="relative z-10 w-full max-w-[1120px] mx-auto px-5 sm:px-6 my-auto">
+        <div className="flex flex-col items-center text-center lg:grid lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:items-center lg:text-left">
+          {/* Left Column on Desktop; dissolved via `contents` on mobile to reorder portrait and copy */}
+          <div className="contents lg:flex lg:flex-col lg:items-start lg:text-left lg:max-w-xl">
+            <h1
+              className="order-1 lg:order-none font-serif font-normal text-white leading-[1.04] sm:leading-[1.0] tracking-[-0.03em] mb-4 sm:mb-5 lg:mb-6 max-w-xl"
+              style={{ fontSize: "clamp(36px, 5.8vw, 70px)" }}
+            >
+              <span
+                className="block animate-hero-enter"
+                style={{ animationDelay: "110ms" }}
+              >
+                {title.main}
+              </span>
+              <span
+                className="block italic font-normal text-slash-gold-shimmer mt-1 animate-hero-enter"
+                style={{ animationDelay: "190ms" }}
+              >
+                {title.highlight}
+              </span>
+            </h1>
 
-          <h1
-            className="font-serif font-normal text-[#FAFAFA] leading-[0.98] tracking-[-0.025em] mb-6 text-balance"
-            style={{ fontSize: "clamp(42px, 5.2vw, 72px)" }}
-          >
-            {title.main}{" "}
-            <span className="italic text-[#E7CB73]">{title.highlight}</span>{" "}
-            {title.suffix}
-          </h1>
+            <p
+              className="order-3 lg:order-none text-[15px] sm:text-[16px] md:text-[18px] text-zinc-400 leading-[1.6] max-w-md sm:max-w-lg mb-7 lg:mb-8 animate-hero-enter"
+              style={{ animationDelay: "260ms" }}
+            >
+              {description}
+            </p>
 
-          <p className="font-sans text-[16px] md:text-[18px] text-zinc-400 leading-[1.65] max-w-xl mb-9 font-light">
-            {description}
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-            {ctas.map((cta) => {
-              const isPrimary = cta.variant === "primary";
-              return (
-                <Link
-                  key={cta.text}
-                  href={cta.href}
-                  className={
-                    isPrimary
-                      ? "group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] font-medium text-[#050507] bg-white hover:bg-zinc-200 rounded-full transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.12)]"
-                      : "group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] font-normal text-zinc-200 border border-white/[0.14] bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/[0.28] rounded-full transition-all duration-200"
-                  }
-                >
-                  {!isPrimary && (
-                    <Activity className="w-4 h-4 text-[#D4AF37]" strokeWidth={1.75} />
-                  )}
-                  <span>{cta.text}</span>
-                  {isPrimary && (
-                    <ArrowUpRight
-                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      strokeWidth={2}
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Restrained Telemetry Bar */}
-          <div className="mt-10 pt-6 border-t border-white/[0.08] w-full max-w-lg grid grid-cols-3 gap-6">
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
-                Traction
-              </div>
-              <div className="text-[15px] font-medium text-zinc-200 mt-1">
-                60–90 Days
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
-                Vertical
-              </div>
-              <div className="text-[15px] font-medium text-zinc-200 mt-1">
-                B2B SaaS &amp; AI
-              </div>
-            </div>
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">
-                Exclusivity
-              </div>
-              <div className="text-[15px] font-medium text-[#E7CB73] mt-1">
-                1-Yr Protection
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Cinematic Demand Engine Hardware Console */}
-        <div className="relative w-full">
-          <div className="relative rounded-2xl border border-white/[0.1] bg-[#0B0B0F] shadow-[0_30px_90px_rgba(0,0,0,0.85)] hairline-sheen-gold overflow-hidden">
-            {/* Ambient card glow */}
+            {/* Primary Book a Call CTA */}
             <div
-              className="absolute -top-24 right-0 w-72 h-72 rounded-full pointer-events-none blur-[90px] transition-all duration-700"
-              style={{
-                background: "rgba(212, 175, 55, 0.12)",
-                transform: `translateY(${activePillar * 18}px)`,
-              }}
-            />
+              className="order-4 lg:order-none animate-hero-enter w-full max-w-sm sm:w-auto sm:max-w-none"
+              style={{ animationDelay: "330ms" }}
+            >
+              <Link
+                href={ctaHref}
+                className="group inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] font-medium text-[#050506] bg-white rounded-xl shadow-[0_0_32px_rgba(255,255,255,0.12)] active:scale-[0.98] btn-gold-hover"
+              >
+                <span className="inline-flex shrink-0 text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6">
+                  <Calendar size={16} />
+                </span>
+                <span>{ctaText}</span>
+                <span className="inline-flex shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={16} />
+                </span>
+              </Link>
+            </div>
+          </div>
 
-            {/* Console Header */}
-            <div className="relative z-10 px-6 py-4 border-b border-white/[0.07] flex items-center justify-between bg-white/[0.015]">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#14141A] border border-white/[0.08] flex items-center justify-center">
-                  <Target className="w-4 h-4 text-[#D4AF37]" strokeWidth={1.75} />
-                </div>
-                <div>
-                  <h2 className="text-[14px] font-medium text-zinc-100 tracking-[-0.01em]">
-                    {framework.title}
-                  </h2>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-                    {framework.subtitle}
-                  </p>
+          {/* Right Column on Desktop / Placed directly under Headline on Mobile */}
+          <div
+            className="order-2 lg:order-none w-full animate-hero-enter flex justify-center lg:justify-start lg:-ml-4 mb-5 sm:mb-6 lg:my-0"
+            style={{ animationDelay: "160ms" }}
+          >
+            <div
+              onMouseEnter={updatePortraitFeather}
+              onMouseMove={updatePortraitFeather}
+              className="group relative w-full max-w-[295px] sm:max-w-[380px] lg:max-w-[462px] h-[248px] sm:h-[340px] lg:h-[475px]"
+            >
+              {/* Wide unclipped ambient champagne-gold backlight behind Maneesh */}
+              <div
+                className="absolute -inset-12 pointer-events-none animate-soft-breathe"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 38%, rgba(212,175,55,0.11), transparent 60%)",
+                }}
+              />
+
+              {/* Subtle compact concentric circles behind portrait */}
+              <div className="hidden sm:block absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] rounded-full border border-white/[0.045] pointer-events-none" />
+              <div className="hidden sm:block absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-[330px] h-[330px] rounded-full border border-[#D4AF37]/[0.06] pointer-events-none" />
+
+              {/* Compact floating micro-tag tucked cleanly outside left shoulder */}
+              <div
+                style={{
+                  transform: `translate3d(${parallax.x * 0.3}px, ${parallax.y * 0.2}px, 0)`,
+                }}
+                className="hidden sm:block absolute top-[54%] left-0 lg:-left-2 z-20"
+              >
+                <div className="animate-float-gentle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0B0E]/90 backdrop-blur-md border border-white/[0.1] hover:border-[#D4AF37]/40 transition-colors">
+                  <span className="inline-flex shrink-0 text-[#E7CB73]">
+                    <TrendingUp size={12} />
+                  </span>
+                  <span className="text-[10px] whitespace-nowrap">
+                    <strong className="text-[#E7CB73] font-semibold">$1M+</strong>{" "}
+                    <span className="text-zinc-300">Pipeline</span>
+                  </span>
                 </div>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E7CB73]">
-                  {currentVisual.code}
+
+              {/* Compact floating micro-tag tucked cleanly outside right shoulder */}
+              <div
+                style={{
+                  transform: `translate3d(${parallax.x * -0.25}px, ${parallax.y * 0.2}px, 0)`,
+                }}
+                className="hidden sm:block absolute top-[41%] right-0 lg:-right-2 z-20"
+              >
+                <div
+                  className="animate-float-gentle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0B0E]/90 backdrop-blur-md border border-white/[0.1] hover:border-[#D4AF37]/40 transition-colors"
+                  style={{ animationDelay: "1.6s" }}
+                >
+                  <span className="inline-flex shrink-0 text-[#E7CB73]">
+                    <ChartBar size={12} />
+                  </span>
+                  <span className="text-[10px] whitespace-nowrap">
+                    <strong className="text-[#E7CB73] font-semibold">$44.5K+</strong>{" "}
+                    <span className="text-zinc-300">ARR</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Outer horizontal mask feathers left & right cropped sleeves seamlessly */}
+              <div
+                className="relative w-full h-full transition-transform duration-500 ease-out"
+                style={{
+                  transform: `translate3d(${parallax.x * -0.5}px, ${parallax.y * -0.4}px, 0)`,
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+                }}
+              >
+                {/* Inner vertical mask fades bottom of blazer cleanly above signature pill */}
+                <div
+                  className="relative w-full h-full"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to top, transparent 10%, black 34%, black 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to top, transparent 10%, black 34%, black 100%)",
+                  }}
+                >
+                  <Image
+                    src="/maneesh_revamp.png"
+                    alt="Maneesh Seepana - B2B Demand Generation Strategist"
+                    fill
+                    priority
+                    unoptimized
+                    style={{
+                      filter:
+                        "grayscale(0.72) sepia(0.22) contrast(1.08) brightness(0.95) saturate(1.14)",
+                    }}
+                    className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                  />
+
+                  {/* Feathered original-color spotlight reveal following cursor on hover */}
+                  <div
+                    ref={colorRevealMaskRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+                    style={{
+                      maskImage:
+                        "radial-gradient(135px circle at 50% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.16) 72%, transparent 100%)",
+                      WebkitMaskImage:
+                        "radial-gradient(135px circle at 50% 42%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 36%, rgba(0,0,0,0.16) 72%, transparent 100%)",
+                    }}
+                  >
+                    <Image
+                      src="/maneesh_revamp.png"
+                      alt=""
+                      fill
+                      priority
+                      unoptimized
+                      className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Balanced signature pill */}
+              <div
+                style={{
+                  transform: `translate3d(${parallax.x * 0.3}px, ${parallax.y * 0.2}px, 0)`,
+                }}
+                className="absolute left-1/2 -translate-x-1/2 bottom-0 z-10 inline-flex items-center gap-2.5 sm:gap-3.5 px-4 py-2 sm:px-5 sm:py-2.5 max-w-[calc(100%-16px)] rounded-full bg-[#0C0C0F]/95 backdrop-blur-md border border-white/[0.1] group-hover:border-[#D4AF37]/40 transition-colors duration-300 whitespace-nowrap"
+              >
+                <span className="font-serif text-[16px] sm:text-[19px] text-white leading-none tracking-[0.01em]">
+                  {frameworkTitle}
+                </span>
+                <span className="h-3.5 w-px bg-white/[0.14] shrink-0" />
+                <span className="text-[12px] sm:text-[13px] font-medium text-[#E7CB73]">
+                  B2B SaaS &amp; AI
                 </span>
               </div>
-            </div>
-
-            {/* Active Pillar Telemetry Display */}
-            <div className="relative z-10 px-6 py-5 border-b border-white/[0.07] bg-gradient-to-b from-[#0E0E13] to-[#0A0A0D]">
-              <div className="flex items-end justify-between gap-4 mb-4">
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1">
-                    {currentVisual.metricLabel}
-                  </div>
-                  <div className="font-serif text-[26px] leading-none text-white tracking-tight">
-                    {currentVisual.metricValue}
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 text-[#E7CB73] font-mono text-[11px]">
-                  <TrendingUp className="w-3.5 h-3.5" />
-                  <span>{currentVisual.signal}</span>
-                </div>
-              </div>
-
-              {/* Minimal architectural bar visualizer */}
-              <div className="grid grid-cols-5 gap-2 items-end h-12 pt-2">
-                {currentVisual.bars.map((height, idx) => (
-                  <div
-                    key={idx}
-                    className="w-full rounded-sm bg-white/[0.04] h-full flex items-end overflow-hidden"
-                  >
-                    <div
-                      className="w-full rounded-sm transition-all duration-500 ease-out"
-                      style={{
-                        height: `${height}%`,
-                        background:
-                          idx === currentVisual.bars.length - 1
-                            ? "linear-gradient(180deg, #E7CB73 0%, #D4AF37 100%)"
-                            : "rgba(255, 255, 255, 0.16)",
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
-              <p className="mt-4 text-[13px] text-zinc-400 leading-relaxed min-h-[40px]">
-                {activeItem.desc}
-              </p>
-            </div>
-
-            {/* Interactive Pillar List */}
-            <div className="relative z-10 divide-y divide-white/[0.06]">
-              {journeyPillars.map((pillar, idx) => {
-                const isActive = idx === activePillar;
-                const Icon = pillar.icon;
-
-                return (
-                  <button
-                    key={pillar.title}
-                    type="button"
-                    onClick={() => setActivePillar(idx)}
-                    className={`w-full text-left px-6 py-3.5 flex items-center justify-between gap-4 transition-colors duration-200 cursor-pointer ${
-                      isActive
-                        ? "bg-white/[0.04]"
-                        : "hover:bg-white/[0.02]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3.5">
-                      <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-colors ${
-                          isActive
-                            ? "bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#E7CB73]"
-                            : "bg-[#121217] border-white/[0.06] text-zinc-500"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" strokeWidth={1.75} />
-                      </div>
-                      <span
-                        className={`text-[14px] font-medium tracking-[-0.01em] transition-colors ${
-                          isActive ? "text-white" : "text-zinc-400"
-                        }`}
-                      >
-                        {pillar.title}
-                      </span>
-                    </div>
-
-                    <span
-                      className={`font-mono text-[11px] transition-colors ${
-                        isActive ? "text-[#D4AF37]" : "text-zinc-600"
-                      }`}
-                    >
-                      0{idx + 1}
-                    </span>
-                  </button>
-                );
-              })}
             </div>
           </div>
         </div>

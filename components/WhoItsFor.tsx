@@ -1,168 +1,223 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Minus, Users } from "lucide-react";
 import { siteContent } from "../data/siteContent";
+import Reveal from "./Reveal";
+
+const SILVER_GRADIENT =
+  "linear-gradient(180deg, #f6f6fa 0%, #c8c8d4 46%, #747482 82%, #2c2c34 100%)";
+const GOLD_GRADIENT =
+  "linear-gradient(180deg, #fbf0cd 0%, #e7cb73 48%, #9b782b 82%, #3a2d13 100%)";
+
+const INNER_VERTICES = [
+  { left: "33.3333%", top: "50%", delay: "0s" },
+  { left: "66.6667%", top: "50%", delay: "2.4s" },
+];
+
+function VertexStar({
+  left,
+  top,
+  delay,
+}: {
+  left: string;
+  top: string;
+  delay: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      style={{ left, top }}
+      className="pointer-events-none hidden sm:flex items-center justify-center absolute z-20 -translate-x-1/2 -translate-y-1/2"
+    >
+      <span
+        style={{ animationDelay: delay }}
+        className="animate-vertex-twinkle inline-flex items-center justify-center text-[#E7CB73] bg-[#050506] p-1 rounded-full"
+      >
+        <svg width={12} height={12} viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0 L9.45 6.55 L16 8 L9.45 9.45 L8 16 L6.55 9.45 L0 8 L6.55 6.55 Z" />
+        </svg>
+      </span>
+    </span>
+  );
+}
+
+function MetallicLogo({
+  name,
+  src,
+  sizeClass,
+  tone,
+  label,
+}: {
+  name: string;
+  src: string;
+  sizeClass: string;
+  tone: "silver" | "gold";
+  label?: string;
+}) {
+  const gradient = tone === "silver" ? SILVER_GRADIENT : GOLD_GRADIENT;
+
+  return (
+    <div className="group relative flex items-center justify-center h-[92px] sm:h-[148px] px-4 sm:px-6 border-b border-r border-white/[0.06] even:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:border-0">
+      <div
+        className={`flex items-center justify-center gap-2.5 max-w-full scale-[0.74] sm:scale-100 transition-all duration-300 ease-out group-hover:scale-[0.78] sm:group-hover:scale-[1.03] ${tone === "silver"
+            ? "opacity-85 group-hover:opacity-100"
+            : "opacity-90 group-hover:opacity-100"
+          }`}
+      >
+        <div
+          role="img"
+          aria-label={name}
+          title={name}
+          className={`${sizeClass} shrink-0`}
+          style={{
+            background: gradient,
+            WebkitMaskImage: `url("${src}")`,
+            maskImage: `url("${src}")`,
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+          }}
+        />
+        {label && (
+          <span
+            className="font-sans font-semibold text-[21px] sm:text-[23px] tracking-[-0.03em] leading-none whitespace-nowrap select-none"
+            style={{
+              background: gradient,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+            }}
+          >
+            {label}
+          </span>
+        )}
+      </div>
+      {/* Linear-style subtle dark obsidian bottom falloff across every logo */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#050506]/75 via-[#050506]/25 to-transparent transition-opacity duration-300 group-hover:opacity-35"
+      />
+    </div>
+  );
+}
+
+function AndMoreCell() {
+  return (
+    <div className="group relative flex items-center justify-center h-[92px] sm:h-[148px] px-4 sm:px-6 border-b border-r border-white/[0.06] even:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:border-0">
+      <span
+        className="font-serif italic text-[26px] sm:text-[29px] leading-none tracking-[-0.02em] opacity-90 group-hover:opacity-100 scale-[0.82] sm:scale-100 group-hover:scale-[0.86] sm:group-hover:scale-[1.03] transition-all duration-300 ease-out select-none"
+        style={{
+          background: GOLD_GRADIENT,
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
+          paddingInline: "0.08em",
+        }}
+      >
+        &amp; more
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#050506]/75 via-[#050506]/25 to-transparent transition-opacity duration-300 group-hover:opacity-35"
+      />
+    </div>
+  );
+}
 
 export default function WhoItsFor() {
-  const { badge, title, description, idealClients, notFor } =
-    siteContent.whoItsFor;
-  const [isVisible, setIsVisible] = useState(false);
-  const [isNotForVisible, setIsNotForVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const notForRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const sectionObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          sectionObserver.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) sectionObserver.observe(sectionRef.current);
-
-    const notForObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsNotForVisible(true);
-          notForObserver.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    if (notForRef.current) notForObserver.observe(notForRef.current);
-
-    return () => {
-      sectionObserver.disconnect();
-      notForObserver.disconnect();
-    };
-  }, []);
+  const { title, description, logos } = siteContent.whoItsFor;
+  const logoCells = [
+    ...logos.slice(0, 3).map((logo) => ({ ...logo, tone: "silver" as const })),
+    ...logos.slice(3, 5).map((logo) => ({ ...logo, tone: "gold" as const })),
+  ];
 
   return (
     <section
-      ref={sectionRef}
       id="who-its-for"
-      className="py-20 md:py-28 px-6 bg-[#050507] relative overflow-hidden border-t border-white/[0.07]"
+      className="py-16 md:py-28 px-5 sm:px-6 bg-[#050506] border-t border-white/[0.07]"
     >
-      <div className="relative z-10 max-w-6xl mx-auto">
-        {/* Header */}
-        <div
-          className={`flex flex-col items-start md:items-center md:text-center mb-14 md:mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/[0.08] bg-white/[0.02] mb-6">
-            <Users className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.75} />
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
-              {badge}
-            </span>
+      <div className="max-w-[1120px] mx-auto">
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-9 sm:mb-14 md:mb-16">
+            <h2 className="section-heading mb-3 sm:mb-4">
+              {title.main}{" "}
+              <span className="italic font-normal text-slash-gold">
+                {title.highlight}
+              </span>
+              {title.suffix ? ` ${title.suffix}` : ""}
+            </h2>
+            <p className="text-[14.5px] sm:text-[15px] md:text-[16px] text-zinc-400 leading-[1.6] sm:leading-[1.65]">
+              {description}
+            </p>
           </div>
+        </Reveal>
 
-          <h2 className="font-serif font-normal text-[40px] md:text-[54px] text-[#FAFAFA] mb-4 leading-[1.04] tracking-[-0.025em] max-w-3xl text-balance">
-            {title.main}{" "}
-            <span className="italic text-[#E7CB73]">{title.highlight}</span>{" "}
-            {title.suffix}
-          </h2>
-          <p className="text-zinc-400 text-[16px] md:text-[18px] max-w-2xl leading-[1.65] font-light">
-            {description}
-          </p>
-        </div>
-
-        {/* Bento Grid: 1px architectural divider style */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden mb-10 md:mb-14">
-          {idealClients.map((client, idx) => {
-            const Icon = client.icon;
-            return (
+        {/* Open 2x3 Architectural Line Grid (faded extremes, stars dead-centered on interior intersections) */}
+        <Reveal delay={60}>
+          <div className="relative max-w-[960px] mx-auto">
+            {/* Internal horizontal seam faded softly at left & right extremes */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute inset-x-0 top-1/2 -translate-y-1/2 h-px overflow-hidden"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 12%, rgba(255,255,255,0.1) 88%, transparent 100%)",
+              }}
+            >
               <div
-                key={client.title}
-                className={`group relative bg-[#08080B] hover:bg-[#0C0C11] p-8 md:p-10 flex flex-col justify-between transition-colors duration-300 ${client.colSpan}`}
-              >
-                <div className="flex items-start justify-between mb-10">
-                  <div className="w-11 h-11 rounded-xl border border-white/[0.08] bg-white/[0.03] flex items-center justify-center text-zinc-400 group-hover:border-[#D4AF37]/40 group-hover:text-[#E7CB73] transition-colors">
-                    <Icon className="w-5 h-5" strokeWidth={1.75} />
-                  </div>
-
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.07] bg-white/[0.02]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-600 group-hover:bg-[#D4AF37] transition-colors" />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 group-hover:text-zinc-300 transition-colors">
-                      0{idx + 1} · Match
-                    </span>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="font-serif font-normal text-[28px] md:text-[32px] text-[#FAFAFA] tracking-[-0.015em] mb-3 group-hover:text-[#E7CB73] transition-colors">
-                    {client.title}
-                  </h3>
-                  <p className="text-zinc-400 text-[15px] md:text-[16px] leading-[1.65] font-light max-w-xl">
-                    {client.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Not A Fit Qualification Panel */}
-        <div
-          ref={notForRef}
-          className={`rounded-2xl border border-white/[0.08] bg-[#08080B] p-8 md:p-12 transition-all duration-700 ${isNotForVisible
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-6"
-            }`}
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 items-start">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.08] bg-white/[0.02] mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-400">
-                  Qualification Filter
-                </span>
-              </div>
-
-              <h3 className="font-serif font-normal text-[34px] md:text-[42px] text-[#FAFAFA] leading-[1.08] tracking-[-0.02em] mb-4">
-                {notFor.title.main}{" "}
-                <span className="italic text-zinc-500">
-                  {notFor.title.highlight}
-                </span>{" "}
-                {notFor.title.suffix}
-              </h3>
-
-              <p className="text-zinc-400 text-[15px] md:text-[16px] leading-[1.65] font-light mb-5">
-                {notFor.description}
-              </p>
-
-              <p className="font-serif italic text-[20px] text-zinc-200 leading-snug">
-                {notFor.conclusion}
-              </p>
+                className="h-full w-44 animate-banner-shimmer"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(231, 203, 115, 0.55), transparent)",
+                }}
+              />
             </div>
 
-            <div className="rounded-xl border border-white/[0.07] bg-[#050507] p-6 md:p-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500 mb-5">
-                {notFor.preList}
-              </p>
+            {/* Internal vertical seams faded softly at top & bottom extremes */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute inset-y-0 left-1/3 -translate-x-1/2 w-px"
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.1) 16%, rgba(255,255,255,0.1) 84%, transparent 100%)",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden sm:block absolute inset-y-0 left-2/3 -translate-x-1/2 w-px"
+              style={{
+                background:
+                  "linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.1) 16%, rgba(255,255,255,0.1) 84%, transparent 100%)",
+              }}
+            />
 
-              <ul className="flex flex-col divide-y divide-white/[0.06]">
-                {notFor.items.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3.5 text-[15px] text-zinc-400 leading-relaxed"
-                  >
-                    <Minus
-                      className="w-4 h-4 text-zinc-600 mt-1 shrink-0"
-                      strokeWidth={2}
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            {/* Dead-centered 4-point champagne-gold stars at the two inner cross intersections */}
+            {INNER_VERTICES.map((v, i) => (
+              <VertexStar
+                key={i}
+                left={v.left}
+                top={v.top}
+                delay={v.delay}
+              />
+            ))}
+
+            <div className="grid grid-cols-2 sm:grid-cols-3">
+              {logoCells.map((cell, idx) => (
+                <MetallicLogo
+                  key={`${cell.tone}-${cell.name}-${idx}`}
+                  name={cell.name}
+                  src={cell.src}
+                  sizeClass={cell.sizeClass}
+                  tone={cell.tone}
+                  label={"label" in cell ? cell.label : undefined}
+                />
+              ))}
+              <AndMoreCell />
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

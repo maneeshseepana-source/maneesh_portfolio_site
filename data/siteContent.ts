@@ -1,307 +1,390 @@
-import {
-  Activity,
-  Layers,
-  Search,
-  Megaphone,
-  Workflow,
-  Building2,
-  Brain,
-  UserPlus,
-  Rocket
-} from "lucide-react";
+import { Layers2, Search, Send, Zap } from "runeicons-react";
 
 export const siteContent = {
   announcement: {
-    tickerText: "2025 Demand Engine Report  |  Get Now →     New: Pipeline Accelerator System for SaaS →     Applications now open for Q2 2025 →",
+    text: "Get My Free Pipeline Audit",
+    ctaText: "Claim Audit",
+    href: "/audit",
   },
   header: {
     logo: "Maneesh Seepana",
+    fullName: "Maneesh Seepana",
     navLinks: [
       { name: "Home", href: "/#home" },
-      { name: "Insights", href: "/#insights" },
-      { name: "Process", href: "/#process" },
-      { name: "Services", href: "/#services" },
-      { name: "faq", href: "/#faq" }
+      { name: "My Approach", href: "/#process" },
+      { name: "About", href: "/#who-its-for" },
+      { name: "Insights", href: "/#challenge" },
     ],
     cta: {
-      text: "Apply Now",
-      href: "/apply"
-    }
+      text: "Book a Call",
+      href: "/book-a-call",
+    },
   },
   hero: {
-    badge: "Strategic Growth Partner",
     title: {
-      main: "B2B Demand Generation Services for",
-      highlight: "SaaS & AI",
-      suffix: "Companies"
+      main: "Let's Build Your Next",
+      highlight: "$1M Sales Pipeline.",
+      suffix: "",
     },
-    description: "I design structured demand systems that turn content, search, and storytelling into predictable pipeline, category authority, and long-term growth.",
-    ctas: [
-      { text: "Explore My Demand Systems", href: "#process", variant: "secondary" },
-      { text: "Apply for Strategic Partnership", href: "/apply", variant: "primary" }
+    description:
+      "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated growth strategies across paid acquisition, search, content and distribution.",
+    ctaText: "Book a Call",
+    ctaHref: "/book-a-call",
+    portraitChannels: [
+      "Paid Acquisition",
+      "Buyer-Intent Search",
+      "Content Systems",
+      "Distribution",
     ],
+    frameworkTitle: "Maneesh Seepana",
+    frameworkSubtitle: "B2B Demand Generation Strategist",
     journeyPillars: [
-      { title: "Positioning Depth", icon: Layers, desc: "Solidify your market narrative & differentiation." },
-      { title: "Search Capture", icon: Search, desc: "Own high-intent search real estate & capture demand." },
-      { title: "Authority Amplification", icon: Megaphone, desc: "Scale the founder's influence and industry trust." },
-      { title: "Conversion Architecture", icon: Workflow, desc: "Turn all attention into a predictable inbound pipeline." }
+      {
+        title: "Positioning Depth",
+        icon: Layers2,
+        outcome: "Market narrative & differentiation",
+        desc: "Clarify why buyers choose you over incumbents and anchor every asset around high-value commercial pain.",
+      },
+      {
+        title: "Search Capture",
+        icon: Search,
+        outcome: "High-intent organic & AI search",
+        desc: "Own category comparisons, problem-aware queries, and decision-stage pages where active buyers evaluate solutions.",
+      },
+      {
+        title: "Authority Amplification",
+        icon: Send,
+        outcome: "Executive & founder trust",
+        desc: "Turn founder domain expertise into consistent LinkedIn and video storytelling that builds trust before sales calls.",
+      },
+      {
+        title: "Conversion Architecture",
+        icon: Zap,
+        outcome: "Predictable inbound demos",
+        desc: "Connect content, landing journeys, and attribution directly to sales-qualified pipeline rather than vanity clicks.",
+      },
     ],
-    framework: {
-      title: "The Demand Engine",
-      subtitle: "Execution Framework"
-    }
   },
-  whatDemandDelivers: {
-    badge: "The Core Philosophy",
+  pipelineGap: {
     title: {
-      main: "What Real B2B Demand Generation Should",
-      highlight: "Deliver?"
-    },
-    paragraphs: [
-      "Most agencies think demand generation equals to traffic, but real demand generation for B2B companies means generating qualified pipeline, not impressions.",
-      "The correct way of implementing demand generation for your company is aligning content with buyer intent, creating compounding inbound systems and building authority before prospects speak to sales.",
-    ],
-    highlightParaText: "If your marketing isn't driving revenue conversations, it's not demand generation."
-  },
-  processTimeline: {
-    title: "How I Build Demand",
-    description: "A systematic approach to building and scaling your B2B demand generation engine.",
-    steps: [
-      {
-        title: "Diagnose",
-        description: "Full audit of positioning, buyer intent gaps, and pipeline.",
-      },
-      {
-        title: "Architect",
-        description: "Design the demand system aligned to revenue goals.",
-      },
-      {
-        title: "Deploy",
-        description: "Execute across SEO, authority content, and storytelling.",
-      },
-      {
-        title: "Optimize",
-        description: "Refine based on pipeline data and engagement signals.",
-      },
-    ]
-  },
-  services: {
-    badge: "My Approach to Demand Generation",
-    title: {
-      main: "My Demand Engine",
-      highlight: "Framework",
+      main: "More Marketing Doesn't Always Mean",
+      highlight: "More Pipeline.",
     },
     items: [
       {
-        title: "Pipeline Accelerator System",
-        description: "For companies that need predictable demos.",
-        icon: Activity,
-        features: [
-          "Buyer-intent SEO architecture",
-          "Conversion-focused content",
-          "Revenue-led video storytelling",
-          "Lead capture and tracking systems",
-        ],
+        number: "01",
+        title: "Traffic Without Conversions",
+        description:
+          "People visit your website, but few become actual sales opportunities.",
       },
       {
-        title: "Category Leader Blueprint",
-        description: "For companies that want market dominance.",
-        icon: Layers,
-        features: [
-          "Strategic brand positioning",
-          "Authority-driven content clusters",
-          "Thought leadership strategy",
-          "Competitive visibility expansion",
-        ],
-        recommended: true,
+        number: "02",
+        title: "Disconnected Marketing",
+        description:
+          "You're active across multiple channels, but nothing connects into a unified growth strategy.",
       },
       {
-        title: "Founder Magnet Machine",
-        description: "For public-facing founders.",
-        icon: Megaphone,
-        features: [
-          "Personal authority positioning",
-          "LinkedIn and video storytelling system",
-          "Executive thought leadership content",
-          "Opportunity generation strategy",
-        ],
+        number: "03",
+        title: "An Inconsistent Pipeline",
+        description:
+          "Some months bring plenty of opportunities. Others leave your sales pipeline running dry.",
       },
+      {
+        number: "04",
+        title: "Rising Acquisition Costs",
+        description:
+          "You're spending more on marketing, but acquiring customers isn't getting any easier.",
+      },
+    ],
+  },
+  processTimeline: {
+    title: {
+      main: "I Don't Sell Marketing Channels.",
+      highlight: "I Build Strategies That Bring You Customers.",
+    },
+    descriptionParagraphs: [
+      "You don't just need someone to run ads, manage SEO, or publish content. You need a partner who understands your business and builds a strategy to reach your next customers.",
+    ],
+    timelineHeading: "Here's How I Make It Happen.",
+    steps: [
+      {
+        number: "01",
+        title: "Understand Your Business",
+        description:
+          "Audit your positioning, product value, sales motion, and current conversion bottlenecks.",
+      },
+      {
+        number: "02",
+        title: "Identify Where Your Customers Are",
+        description:
+          "Pinpoint the high-intent search queries, buyer channels, and decision triggers in your market.",
+      },
+      {
+        number: "03",
+        title: "Build & Execute Your Growth Strategy",
+        description:
+          "Launch cohesive acquisition across paid search, buyer-intent SEO, content, and distribution.",
+      },
+      {
+        number: "04",
+        title: "Turn Opportunities Into Pipeline",
+        description:
+          "Align messaging, landing journeys, and capture flows to convert interest into qualified sales conversations.",
+      },
+      {
+        number: "05",
+        title: "Measure, Optimize & Scale",
+        description:
+          "Track pipeline contribution and acquisition efficiency to double down on what compounds revenue.",
+      },
+    ],
+    quote: {
+      text: "If your marketing isn’t driving revenue conversations, it’s not demand generation.",
+      highlight: "revenue conversations",
+      author: "Maneesh Seepana",
+      role: "B2B Demand Generation Strategist",
+    },
+    metricsHeading: "A Look at My Work.",
+    metrics: [
+      { value: "$1M+", label: "Qualified Pipeline Influenced" },
+      { value: "$44.5K+", label: "Closed ARR" },
     ],
   },
   whoItsFor: {
-    badge: "Ideal Partnerships",
     title: {
-      main: "Built for Growth-Stage",
-      highlight: "SaaS & AI",
-      suffix: "Teams"
+      main: "Businesses I've",
+      highlight: "Worked With",
+      suffix: "",
     },
-    description: "My B2B demand generation services are precise systems engineered for organizations ready to scale with intent and authority.",
-    idealClients: [
+    description:
+      "B2B SaaS, AI, and technology teams I've partnered with to build predictable pipeline and category authority.",
+    logos: [
       {
-        title: "Growth-Stage SaaS",
-        description: "B2B SaaS companies with active sales motions, looking to scale past their current growth plateau with high-intent pipeline.",
-        icon: Building2,
-        colSpan: "md:col-span-2 lg:col-span-2",
-        gradient: "from-[#D4AF37]/10 via-[#D4AF37]/[0.02] to-transparent",
+        name: "WINTRACTION",
+        src: "/client%20-%20wintraction.avif",
+        sizeClass: "w-[178px] h-[38px]",
       },
       {
-        title: "AI Startups",
-        description: "AI-first platforms needing to cut through noise and establish category authority.",
-        icon: Brain,
-        colSpan: "md:col-span-1 lg:col-span-1",
-        gradient: "from-[#E2C365]/10 via-[#E2C365]/[0.02] to-transparent",
+        name: "ContractSPAN.",
+        src: "/client%20-%20ContractSPAN.avif",
+        sizeClass: "w-[196px] h-[66px]",
       },
       {
-        title: "Founder-Led Tech",
-        description: "Technical founders ready to turn their domain expertise into a massive inbound revenue engine.",
-        icon: UserPlus,
-        colSpan: "md:col-span-1 lg:col-span-1",
-        gradient: "from-[#B3932D]/10 via-[#B3932D]/[0.02] to-transparent",
+        name: "LexCounsel",
+        src: "/client%20-%20LexCounsel.avif",
+        sizeClass: "w-[186px] h-[62px]",
       },
       {
-        title: "Ready-to-Scale Teams",
-        description: "Marketing and sales teams ready to unite and invest in compounding, long-term leverage rather than short-term hacks.",
-        icon: Rocket,
-        colSpan: "md:col-span-2 lg:col-span-2",
-        gradient: "from-[#D4AF37]/10 via-[#D4AF37]/[0.02] to-transparent",
+        name: "SyncureOS",
+        src: "/client%20-%20syncureos.avif",
+        sizeClass: "w-[176px] h-[44px]",
+      },
+      {
+        name: "Unstuck AI",
+        src: "/client%20-%20unstuck_ai.png",
+        sizeClass: "w-[35px] h-[35px]",
+        label: "Unstuck AI",
       },
     ],
-    notFor: {
-      title: {
-        main: "Who this",
-        highlight: "isn't",
-        suffix: "for"
-      },
-      description: "Our approach is built for businesses committed to long-term, sustainable growth.",
-      preList: "We may not be the right fit if:",
-      items: [
-        "You’re in the early idea stage without validated traction",
-        "You’re exploring short-term marketing experiments",
-        "You’re looking for quick wins over foundational systems",
-        "You prefer tactical execution without strategic alignment"
-      ],
-      conclusion: "We partner best with teams that value clarity, consistency, and compounding results over time."
-    }
-  },
-  whatMakesDifferent: {
-    title: "What Makes Me Different from a B2B Demand Generation Agency",
-    mostAgencies: {
-      title: "Most Agencies operate on",
-      items: [
-        {
-          title: "Vanity Metrics",
-          description: "Focus on traffic and clicks instead of sales conversations.",
-        },
-        {
-          title: "Siloed Execution",
-          description: "Treating SEO, content, and storytelling as disconnected channels.",
-        },
-        {
-          title: "Task Vendors",
-          description: "Executing random acts of marketing without a unifying strategy.",
-        },
-      ]
-    },
-    myDemandEngine: {
-      title: "My Demand Engine",
-      items: [
-        {
-          title: "Pipeline & Revenue",
-          description: "Map demand generation directly to measurable sales outcomes.",
-        },
-        {
-          title: "Integrated Narrative",
-          description: "Fuse search, content, and category positioning into one system.",
-        },
-        {
-          title: "Compounding Leverage",
-          description: "Build repeatable growth engines optimized for long-term ROI.",
-        },
-      ]
-    }
   },
   faq: {
-    title: "Frequently Asked Questions",
-    description: "Don't see the answer to the question you have?",
+    title: "Frequently asked questions",
+    description: "Don't see the answer to the question you're looking for?",
     cta: "Get in touch",
     items: [
       {
-        q: "What are B2B demand generation services?",
-        a: "B2B demand generation services focus on building awareness, authority, and inbound interest that converts into qualified pipeline and revenue-not just traffic.",
+        q: "What exactly do you help businesses with?",
+        a: "I help SaaS and AI companies build strategies that attract the right customers and generate qualified sales pipeline. This can involve paid advertising, SEO, AI search, content, social media, conversion optimization and other acquisition channels, depending on what your business needs.",
       },
       {
-        q: "How is demand generation different from lead generation?",
-        a: "Lead generation captures existing demand, whereas demand generation creates and nurtures demand before prospects enter the buying stage.",
+        q: "Do you specialize in one particular marketing channel?",
+        a: "No. I look at your business, customers, market and revenue goals before deciding which channels make sense. The focus is on finding the right combination of activities to drive growth, not pushing a particular service.",
       },
       {
-        q: "How long does B2B demand generation take to work?",
-        a: "Most SaaS companies begin seeing measurable traction within 60–90 days, with compounding impact over 6–12 months.",
+        q: "Who do you typically work with?",
+        a: "I primarily work with B2B SaaS and AI companies, particularly founders and teams looking to build a more consistent customer acquisition strategy.",
       },
       {
-        q: "What do you mean by alignment in application selection?",
-        a: "I follow a strict selection process because I avoid working with direct competitors of my existing customers for at least one year.",
+        q: "Do you handle strategy as well as execution?",
+        a: "Yes. I work across both. That means understanding the growth challenge, developing the strategy and helping execute the activities needed to move the business forward.",
       },
-    ]
+      {
+        q: "How do we measure success?",
+        a: "I look beyond impressions, clicks and traffic. The focus is on qualified leads, sales opportunities, pipeline contribution, customer acquisition costs and revenue impact.",
+      },
+      {
+        q: "How do we get started?",
+        a: "Start by booking a call. We'll discuss your business, current growth challenges and goals. If there's a good fit, we can identify where I can contribute and what the next steps should look like.",
+      },
+    ],
   },
   finalCta: {
     title: {
-      main: "Growth Becomes Predictable When",
-      highlight: "Demand Is Architected"
+      main: "Let's Build Your Next",
+      highlight: "$1M Sales Pipeline Together.",
     },
-    description: "Applications are reviewed personally. If there's alignment, we'll schedule a strategy call.",
-    cta: "Apply for Strategic Partnership",
-    href: "/apply",
-    form: {
-      title: "Application",
-      fields: {
-        firstName: { label: "First Name", placeholder: "Jane" },
-        lastName: { label: "Last Name", placeholder: "Doe" },
-        email: { label: "Work Email", placeholder: "jane@company.com" },
-        website: { label: "Company Website", placeholder: "https://company.com" },
-        bottleneck: { label: "Primary Growth Bottleneck", placeholder: "What's holding your business from growing faster?" }
+    cta: "Book a Call",
+    emailPlaceholder: "What's your work email?",
+    buttonText: "Book a Call",
+    href: "/book-a-call",
+  },
+  bookACall: {
+    title: {
+      main: "Let's Build Your Next",
+      highlight: "$1M Sales Pipeline Together.",
+    },
+    description:
+      "Somewhere between where your business is today and where you want it to be, there's a growth opportunity waiting to be unlocked.",
+  },
+  pipelineAudit: {
+    title: {
+      main: "Find What's Holding Back Your",
+      highlight: "Sales Pipeline.",
+    },
+    description:
+      "Tell me a little about your business and how you're currently acquiring customers. I'll review your acquisition strategy and identify opportunities to build a stronger qualified sales pipeline.",
+    deliverablesHeading: "Deliverables",
+    deliverables: [
+      {
+        title: "Personalised Pipeline Growth Scorecard.",
+        key: "scorecard" as const,
       },
-      submit: "Submit Application",
-      cancel: "Cancel",
-      success: "Application received. I'll be in touch soon."
-    }
+      {
+        title: "5-8 minute video walkthrough.",
+        key: "video" as const,
+      },
+      {
+        title: "Three actionable growth recommendations.",
+        key: "recommendations" as const,
+      },
+    ],
+    channelOptions: [
+      "Google Ads",
+      "LinkedIn Ads",
+      "Meta Ads",
+      "SEO / Organic Search",
+      "AI Search (ChatGPT, Perplexity, etc.)",
+      "Content Marketing",
+      "Social Media",
+      "Outbound / Cold Email",
+      "Referral / Partnerships",
+      "Other",
+    ],
+    challengeOptions: [
+      "Generating enough qualified leads.",
+      "Attracting the right target customers.",
+      "Converting website visitors into leads.",
+      "Turning leads into sales opportunities.",
+      "Building a predictable sales pipeline.",
+      "High customer acquisition costs.",
+      "Not sure which channels to prioritise.",
+      "Other.",
+    ],
+    budgetOptions: [
+      "Under $3,000 / month",
+      "$3,000 – $10,000 / month",
+      "$10,000 – $25,000 / month",
+      "$25,000 – $50,000 / month",
+      "$50,000+ / month",
+      "Not sure yet",
+    ],
+    dealSizeOptions: [
+      "Under $2,500",
+      "$2,500 – $10,000",
+      "$10,000 – $25,000",
+      "$25,000 – $75,000",
+      "$75,000+",
+      "Custom amount",
+    ],
+    trafficOptions: [
+      "Under 1,000 / month",
+      "1,000 – 5,000 / month",
+      "5,000 – 25,000 / month",
+      "25,000 – 100,000 / month",
+      "100,000+ / month",
+      "Not sure",
+    ],
   },
   footer: {
     biography: {
       name: "Maneesh Seepana",
-      role: "B2B Demand Generation Strategist building predictable revenue pipelines."
+      fullName: "Maneesh Seepana",
+      quote: "Clicks are rented. Compounding sales pipeline is an asset you own.",
     },
     columns: [
       {
-        title: "Services",
+        title: "Explore",
         links: [
-          { name: "Pipeline Accelerator", href: "#services" },
-          { name: "Category Leader", href: "#services" },
-          { name: "Founder Magnet", href: "#services" }
-        ]
+          { name: "Home", href: "/#home" },
+          { name: "My Approach", href: "/#process" },
+          { name: "Case Studies", href: "/#who-its-for" },
+          { name: "About", href: "/#who-its-for" },
+        ],
       },
       {
-        title: "Insights",
+        title: "Work With Me",
         links: [
-          { name: "Demand Engines", href: "#insights" },
-          { name: "B2B Strategy", href: "#insights" },
-          { name: "Case Studies", href: "#insights" }
-        ]
+          { name: "Free Pipeline Audit", href: "/audit" },
+          { name: "Book a Call", href: "/book-a-call" },
+          { name: "Frequently Asked Questions", href: "/#faq" },
+          { name: "Contact", href: "/book-a-call" },
+        ],
       },
       {
-        title: "Company",
+        title: "Resources",
         links: [
-          { name: "About", href: "#about" },
-          { name: "Contact", href: "/apply" },
-          { name: "Apply", href: "/apply" }
-        ]
-      }
+          { name: "Insights", href: "/#challenge" },
+          { name: "Growth Strategies", href: "/#process" },
+          { name: "Demand Generation", href: "/#process" },
+          { name: "Customer Acquisition", href: "/#apply" },
+        ],
+      },
+      {
+        title: "My Socials",
+        links: [
+          {
+            name: "LinkedIn",
+            href: "https://www.linkedin.com/in/maneesh-kumar-seepana/",
+          },
+          { name: "X", href: "https://x.com/maneeshseepana" },
+          { name: "Substack", href: "https://substack.com/@maneeshseepana" },
+          {
+            name: "YouTube",
+            href: "https://www.youtube.com/@Maneeshseepana",
+          },
+          {
+            name: "Quora",
+            href: "https://www.quora.com/profile/Maneesh-Kumar-Seepana",
+          },
+          {
+            name: "Instagram",
+            href: "https://www.instagram.com/maneeshseepana/",
+          },
+        ],
+      },
     ],
     social: [
-      { name: "LinkedIn", href: "https://www.linkedin.com/in/maneesh-kumar-seepana/", icon: "linkedin" },
-      { name: "Instagram", href: "https://www.instagram.com/maneeshseepana/", icon: "instagram" },
-      { name: "YouTube", href: "https://www.youtube.com/@Maneeshseepana", icon: "youtube" },
-      { name: "Gmail", href: "mailto:growth@maneeshseepana.com", icon: "gmail" },
+      {
+        name: "LinkedIn",
+        href: "https://www.linkedin.com/in/maneesh-kumar-seepana/",
+        icon: "linkedin",
+      },
+      {
+        name: "Instagram",
+        href: "https://www.instagram.com/maneeshseepana/",
+        icon: "instagram",
+      },
+      {
+        name: "YouTube",
+        href: "https://www.youtube.com/@Maneeshseepana",
+        icon: "youtube",
+      },
+      {
+        name: "Gmail",
+        href: "mailto:growth@maneeshseepana.com",
+        icon: "gmail",
+      },
     ],
-    copyright: "Maneesh Seepana. All rights reserved."
-  }
+    copyright: "Maneesh Seepana. All rights reserved.",
+  },
 };
