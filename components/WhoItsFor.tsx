@@ -45,35 +45,55 @@ function MetallicLogo({
   src,
   sizeClass,
   tone,
+  label,
 }: {
   name: string;
   src: string;
   sizeClass: string;
   tone: "silver" | "gold";
+  label?: string;
 }) {
+  const gradient = tone === "silver" ? SILVER_GRADIENT : GOLD_GRADIENT;
+
   return (
     <div className="group relative flex items-center justify-center h-[92px] sm:h-[148px] px-4 sm:px-6 border-b border-r border-white/[0.06] even:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:border-0">
       <div
-        role="img"
-        aria-label={name}
-        title={name}
-        className={`${sizeClass} max-w-full scale-[0.72] sm:scale-100 transition-all duration-300 ease-out group-hover:scale-[0.75] sm:group-hover:scale-[1.03] ${
-          tone === "silver"
+        className={`flex items-center justify-center gap-2.5 max-w-full scale-[0.74] sm:scale-100 transition-all duration-300 ease-out group-hover:scale-[0.78] sm:group-hover:scale-[1.03] ${tone === "silver"
             ? "opacity-85 group-hover:opacity-100"
             : "opacity-90 group-hover:opacity-100"
-        }`}
-        style={{
-          background: tone === "silver" ? SILVER_GRADIENT : GOLD_GRADIENT,
-          WebkitMaskImage: `url("${src}")`,
-          maskImage: `url("${src}")`,
-          WebkitMaskSize: "contain",
-          maskSize: "contain",
-          WebkitMaskRepeat: "no-repeat",
-          maskRepeat: "no-repeat",
-          WebkitMaskPosition: "center",
-          maskPosition: "center",
-        }}
-      />
+          }`}
+      >
+        <div
+          role="img"
+          aria-label={name}
+          title={name}
+          className={`${sizeClass} shrink-0`}
+          style={{
+            background: gradient,
+            WebkitMaskImage: `url("${src}")`,
+            maskImage: `url("${src}")`,
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+          }}
+        />
+        {label && (
+          <span
+            className="font-sans font-semibold text-[21px] sm:text-[23px] tracking-[-0.03em] leading-none whitespace-nowrap select-none"
+            style={{
+              background: gradient,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+            }}
+          >
+            {label}
+          </span>
+        )}
+      </div>
       {/* Linear-style subtle dark obsidian bottom falloff across every logo */}
       <span
         aria-hidden="true"
@@ -87,7 +107,7 @@ function AndMoreCell() {
   return (
     <div className="group relative flex items-center justify-center h-[92px] sm:h-[148px] px-4 sm:px-6 border-b border-r border-white/[0.06] even:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:border-0">
       <span
-        className="font-serif italic text-[28px] sm:text-[34px] leading-none tracking-[-0.02em] opacity-90 group-hover:opacity-100 scale-[0.82] sm:scale-100 group-hover:scale-[0.86] sm:group-hover:scale-[1.03] transition-all duration-300 ease-out select-none"
+        className="font-serif italic text-[26px] sm:text-[29px] leading-none tracking-[-0.02em] opacity-90 group-hover:opacity-100 scale-[0.82] sm:scale-100 group-hover:scale-[0.86] sm:group-hover:scale-[1.03] transition-all duration-300 ease-out select-none"
         style={{
           background: GOLD_GRADIENT,
           WebkitBackgroundClip: "text",
@@ -191,6 +211,7 @@ export default function WhoItsFor() {
                   src={cell.src}
                   sizeClass={cell.sizeClass}
                   tone={cell.tone}
+                  label={"label" in cell ? cell.label : undefined}
                 />
               ))}
               <AndMoreCell />
