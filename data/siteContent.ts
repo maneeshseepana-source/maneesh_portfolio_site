@@ -161,18 +161,28 @@ export const siteContent = {
     logos: [
       {
         name: "WINTRACTION",
-        src: "/sample%20company%20logo1.png",
-        sizeClass: "w-[196px] h-[50px]",
+        src: "/client%20-%20wintraction.avif",
+        sizeClass: "w-[216px] h-[46px]",
       },
       {
-        name: "Gemini",
-        src: "/sample%20company%20logo2.png",
-        sizeClass: "w-[188px] h-[82px]",
+        name: "ContractSPAN.",
+        src: "/client%20-%20ContractSPAN.avif",
+        sizeClass: "w-[196px] h-[64px]",
+      },
+      {
+        name: "LexCounsel",
+        src: "/client%20-%20LexCounsel.avif",
+        sizeClass: "w-[190px] h-[62px]",
       },
       {
         name: "SyncureOS",
-        src: "/sample%20company%20logo3.png",
-        sizeClass: "w-[214px] h-[44px]",
+        src: "/client%20-%20syncureos.avif",
+        sizeClass: "w-[214px] h-[54px]",
+      },
+      {
+        name: "Unstuck AI",
+        src: "/client%20-%20unstuck_ai.png",
+        sizeClass: "w-[58px] h-[58px]",
       },
     ],
   },

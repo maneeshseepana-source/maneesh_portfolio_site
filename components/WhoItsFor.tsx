@@ -83,14 +83,34 @@ function MetallicLogo({
   );
 }
 
+function AndMoreCell() {
+  return (
+    <div className="group relative flex items-center justify-center h-[92px] sm:h-[148px] px-4 sm:px-6 border-b border-r border-white/[0.06] even:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 sm:border-0">
+      <span
+        className="font-serif italic text-[28px] sm:text-[34px] leading-none tracking-[-0.02em] opacity-90 group-hover:opacity-100 scale-[0.82] sm:scale-100 group-hover:scale-[0.86] sm:group-hover:scale-[1.03] transition-all duration-300 ease-out select-none"
+        style={{
+          background: GOLD_GRADIENT,
+          WebkitBackgroundClip: "text",
+          backgroundClip: "text",
+          color: "transparent",
+          paddingInline: "0.08em",
+        }}
+      >
+        &amp; more
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#050506]/75 via-[#050506]/25 to-transparent transition-opacity duration-300 group-hover:opacity-35"
+      />
+    </div>
+  );
+}
+
 export default function WhoItsFor() {
   const { title, description, logos } = siteContent.whoItsFor;
-  const cells = [
-    ...logos.map((logo) => ({ ...logo, tone: "silver" as const })),
-    ...[logos[2], logos[0], logos[1]].map((logo) => ({
-      ...logo,
-      tone: "gold" as const,
-    })),
+  const logoCells = [
+    ...logos.slice(0, 3).map((logo) => ({ ...logo, tone: "silver" as const })),
+    ...logos.slice(3, 5).map((logo) => ({ ...logo, tone: "gold" as const })),
   ];
 
   return (
@@ -164,7 +184,7 @@ export default function WhoItsFor() {
             ))}
 
             <div className="grid grid-cols-2 sm:grid-cols-3">
-              {cells.map((cell, idx) => (
+              {logoCells.map((cell, idx) => (
                 <MetallicLogo
                   key={`${cell.tone}-${cell.name}-${idx}`}
                   name={cell.name}
@@ -173,6 +193,7 @@ export default function WhoItsFor() {
                   tone={cell.tone}
                 />
               ))}
+              <AndMoreCell />
             </div>
           </div>
         </Reveal>
