@@ -97,7 +97,7 @@ function initCalEmbed(win: Window) {
       light: { "cal-brand": "#cfb066" },
       dark: { "cal-brand": "#cfb066" },
     },
-    hideEventTypeDetails: false,
+    hideEventTypeDetails: true,
     layout: "month_view",
   });
 }
@@ -140,12 +140,12 @@ export default function BookACallPage() {
         </h1>
       </div>
 
-      <div className="w-full max-w-5xl relative z-10">
+      <div className="w-full max-w-4xl relative z-10">
         <div
           ref={embedContainerRef}
           id="my-cal-inline-revenue-growth-strategy-call"
           style={{ width: "100%", height: "100%", overflow: "auto" }}
-          className="w-full min-h-[600px] sm:min-h-[650px]"
+          className="w-full min-h-[540px] sm:min-h-[600px]"
         />
       </div>
     </main>

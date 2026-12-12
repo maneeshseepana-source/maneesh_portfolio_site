@@ -534,11 +534,11 @@ export default function PipelineGap() {
         {/* Balanced 2x2 Diagnostic Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {items.map((item, idx) => (
-            <Reveal key={item.number} delay={idx * 60}>
-              <div className="group h-full rounded-2xl border border-white/[0.08] bg-[#08080B] hover:border-[#D4AF37]/30 hover:bg-[#0A0A0E] transition-all duration-300 p-5 sm:p-7 flex flex-col-reverse sm:flex-col justify-between gap-5 sm:gap-6">
+            <Reveal key={item.number} delay={idx * 60} className="h-full">
+              <div className="group h-full rounded-2xl border border-white/[0.08] bg-[#08080B] hover:border-[#D4AF37]/30 hover:bg-[#0A0A0E] transition-all duration-300 p-5 sm:p-7 flex flex-col-reverse sm:flex-col gap-5 sm:gap-0">
                 {/* Interactive Visual Canvas */}
                 <div
-                  className="pt-4 border-t border-white/[0.06] sm:pt-0 sm:border-t-0 sm:h-[172px] relative flex items-center justify-center rounded-none sm:rounded-xl"
+                  className="pt-4 border-t border-white/[0.08] sm:pt-0 sm:border-t-0 sm:pb-6 sm:h-[188px] relative flex items-center justify-center rounded-none sm:rounded-xl"
                   style={{
                     background:
                       "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255,255,255,0.015), transparent 80%)",
@@ -548,7 +548,7 @@ export default function PipelineGap() {
                 </div>
 
                 {/* Editorial Diagnostic Copy */}
-                <div>
+                <div className="sm:border-t sm:border-white/[0.08] sm:pt-5">
                   <h3 className="font-serif text-[22px] sm:text-[26px] text-white tracking-[-0.02em] leading-[1.15] mb-2">
                     <span className="text-[#E7CB73] mr-2">{item.number}.</span>
                     {item.title}
