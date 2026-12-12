@@ -126,7 +126,7 @@ export default function BookACallPage() {
   return (
     <main
       id="main-content"
-      className="min-h-[calc(100dvh-110px)] bg-[#050506] pt-6 pb-12 sm:pt-10 sm:pb-14 lg:py-16 px-4 sm:px-6 relative overflow-x-clip flex items-center"
+      className="min-h-[calc(100dvh-110px)] bg-[#050506] pt-6 pb-12 sm:pt-10 sm:pb-14 lg:py-16 px-4 sm:px-6 relative overflow-x-clip"
     >
       <div
         aria-hidden="true"
@@ -137,9 +137,9 @@ export default function BookACallPage() {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1160px] mx-auto flex flex-col lg:flex-row lg:items-center gap-7 lg:gap-6 xl:gap-7">
-        {/* Left Column: Display Headline, Description & Call Details */}
-        <div className="w-full lg:w-[320px] xl:w-[350px] shrink-0">
+      <div className="relative z-10 w-full max-w-[1160px] mx-auto flex flex-col lg:flex-row lg:items-start gap-7 lg:gap-6 xl:gap-7">
+        {/* Left Column: Top-Left Aligned Headline, Description & Call Details */}
+        <div className="w-full lg:w-[320px] xl:w-[350px] shrink-0 lg:sticky lg:top-28 lg:pt-1">
           <h1 className="font-serif font-normal text-[32px] sm:text-[38px] lg:text-[42px] xl:text-[44px] text-white mb-3 sm:mb-3.5 leading-[1.05] tracking-[-0.025em] text-balance">
             {title.main}{" "}
             <span className="italic font-normal text-slash-gold">
