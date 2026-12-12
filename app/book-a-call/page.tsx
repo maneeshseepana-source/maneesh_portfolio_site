@@ -104,7 +104,7 @@ function initCalEmbed(win: Window) {
 
 export default function BookACallPage() {
   const embedContainerRef = useRef<HTMLDivElement>(null);
-  const { title } = siteContent.finalCta;
+  const { title, description } = siteContent.bookACall;
 
   useEffect(() => {
     const container = embedContainerRef.current;
@@ -121,32 +121,40 @@ export default function BookACallPage() {
   return (
     <main
       id="main-content"
-      className="min-h-[calc(100dvh-110px)] bg-[#050506] flex flex-col items-center pt-7 pb-12 sm:pt-9 sm:pb-14 md:pt-11 md:pb-16 px-4 sm:px-6 relative overflow-x-clip"
+      className="min-h-[calc(100dvh-110px)] bg-[#050506] pt-6 pb-12 sm:pt-10 sm:pb-14 lg:py-16 px-4 sm:px-6 relative overflow-x-clip"
     >
       <div
-        className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[380px]"
         style={{
           background:
-            "radial-gradient(ellipse 60% 45% at 50% 0%, rgba(212,175,55,0.065), transparent 72%)",
+            "radial-gradient(ellipse 65% 55% at 28% 0%, rgba(212,175,55,0.065), transparent 72%)",
         }}
       />
 
-      <div className="relative max-w-2xl w-full mx-auto text-center flex flex-col items-center z-10 mb-4 sm:mb-5">
-        <h1 className="font-serif font-normal text-[34px] sm:text-[44px] md:text-[54px] text-white leading-[1.04] tracking-[-0.03em] text-balance">
-          {title.main}{" "}
-          <span className="italic font-normal text-slash-gold">
-            {title.highlight}
-          </span>
-        </h1>
-      </div>
+      <div className="relative z-10 max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-[0.72fr_1.28fr] gap-7 sm:gap-10 lg:gap-12 items-start">
+        {/* Left Column: Title & Description */}
+        <div className="lg:sticky lg:top-28">
+          <h1 className="font-serif font-normal text-[32px] sm:text-[42px] lg:text-[48px] text-white mb-3.5 sm:mb-4 leading-[1.05] tracking-[-0.025em] text-balance">
+            {title.main}{" "}
+            <span className="italic font-normal text-slash-gold">
+              {title.highlight}
+            </span>
+          </h1>
+          <p className="text-[14.5px] sm:text-[15.5px] text-zinc-400 leading-[1.65] max-w-md">
+            {description}
+          </p>
+        </div>
 
-      <div className="w-full max-w-4xl relative z-10">
-        <div
-          ref={embedContainerRef}
-          id="my-cal-inline-revenue-growth-strategy-call"
-          style={{ width: "100%", height: "100%", overflow: "auto" }}
-          className="w-full min-h-[540px] sm:min-h-[600px]"
-        />
+        {/* Right Column: Cal.com Inline Scheduler */}
+        <div className="w-full min-w-0">
+          <div
+            ref={embedContainerRef}
+            id="my-cal-inline-revenue-growth-strategy-call"
+            style={{ width: "100%", overflow: "visible" }}
+            className="w-full min-h-[480px] lg:min-h-[580px]"
+          />
+        </div>
       </div>
     </main>
   );

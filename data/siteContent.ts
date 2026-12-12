@@ -217,6 +217,14 @@ export const siteContent = {
     buttonText: "Book a Call",
     href: "/book-a-call",
   },
+  bookACall: {
+    title: {
+      main: "Let's Build Your Next",
+      highlight: "$1M Sales Pipeline Together.",
+    },
+    description:
+      "Somewhere between where your business is today and where you want it to be, there's a growth opportunity waiting to be unlocked.",
+  },
   pipelineAudit: {
     title: {
       main: "Find What's Holding Back Your",
