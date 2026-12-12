@@ -194,6 +194,7 @@ export default function FreePipelineAuditPage() {
     trafficOptions,
   } = siteContent.pipelineAudit;
 
+  const [submissionId, setSubmissionId] = useState("");
   const [step1Submitting, setStep1Submitting] = useState(false);
   const [step1Submitted, setStep1Submitted] = useState(false);
   const [step1Error, setStep1Error] = useState<string | null>(null);
@@ -286,11 +287,17 @@ export default function FreePipelineAuditPage() {
         : c
     );
 
+    const generatedId =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `audit-${Date.now()}`;
+    setSubmissionId(generatedId);
+
     const payload = {
-      access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
-      subject: `Free Pipeline Audit Request — ${coreData.companyName}`,
+      stage: "core" as const,
+      submissionId: generatedId,
       fullName: coreData.fullName,
-      email: coreData.workEmail,
+      workEmail: coreData.workEmail,
       companyName: coreData.companyName,
       companyWebsite: websiteNormalized,
       whatCompanySells: coreData.productDescription,
@@ -300,7 +307,7 @@ export default function FreePipelineAuditPage() {
     };
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/audit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -311,11 +318,13 @@ export default function FreePipelineAuditPage() {
 
       const result = await res.json();
 
-      if (result.success) {
+      if (res.ok && result.success) {
         setStep1Submitted(true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        setStep1Error("Unable to submit right now. Please try again.");
+        setStep1Error(
+          result.error || "Unable to submit right now. Please try again."
+        );
       }
     } catch (err) {
       console.error("Audit submit error:", err);
@@ -337,10 +346,10 @@ export default function FreePipelineAuditPage() {
         : enrichmentData.dealSize;
 
     const payload = {
-      access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
-      subject: `Pipeline Audit Enrichment — ${coreData.companyName}`,
+      stage: "enrichment" as const,
+      submissionId,
       fullName: coreData.fullName,
-      email: coreData.workEmail,
+      workEmail: coreData.workEmail,
       companyName: coreData.companyName,
       monthlyMarketingBudget: enrichmentData.monthlyBudget || "Not specified",
       averageDealSize: resolvedDealSize || "Not specified",
@@ -351,7 +360,7 @@ export default function FreePipelineAuditPage() {
     };
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/audit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -362,10 +371,12 @@ export default function FreePipelineAuditPage() {
 
       const result = await res.json();
 
-      if (result.success) {
+      if (res.ok && result.success) {
         setEnrichmentSubmitted(true);
       } else {
-        setEnrichmentError("Unable to send additional details. Please retry.");
+        setEnrichmentError(
+          result.error || "Unable to send additional details. Please retry."
+        );
       }
     } catch (err) {
       console.error("Audit enrichment error:", err);
