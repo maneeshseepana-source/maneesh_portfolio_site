@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Calendar, Compass, Video } from "runeicons-react";
 import { siteContent } from "../../data/siteContent";
 
 interface CalNamespaceFn {
@@ -110,18 +111,22 @@ export default function BookACallPage() {
     const container = embedContainerRef.current;
     if (!container) return;
 
-    container.innerHTML = "";
-    initCalEmbed(window);
+    const rafId = window.requestAnimationFrame(() => {
+      initCalEmbed(window);
+    });
 
     return () => {
-      container.innerHTML = "";
+      window.cancelAnimationFrame(rafId);
+      if (container.hasChildNodes()) {
+        container.innerHTML = "";
+      }
     };
   }, []);
 
   return (
     <main
       id="main-content"
-      className="min-h-[calc(100dvh-110px)] bg-[#050506] pt-6 pb-12 sm:pt-10 sm:pb-14 lg:py-16 px-4 sm:px-6 relative overflow-x-clip"
+      className="min-h-[calc(100dvh-110px)] bg-[#050506] pt-6 pb-12 sm:pt-10 sm:pb-14 lg:py-16 px-4 sm:px-6 relative overflow-x-clip flex items-center"
     >
       <div
         aria-hidden="true"
@@ -132,27 +137,49 @@ export default function BookACallPage() {
         }}
       />
 
-      <div className="relative z-10 max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-[0.72fr_1.28fr] gap-7 sm:gap-10 lg:gap-12 items-start">
-        {/* Left Column: Title & Description */}
-        <div className="lg:sticky lg:top-28">
-          <h1 className="font-serif font-normal text-[32px] sm:text-[42px] lg:text-[48px] text-white mb-3.5 sm:mb-4 leading-[1.05] tracking-[-0.025em] text-balance">
+      <div className="relative z-10 w-full max-w-[1160px] mx-auto flex flex-col lg:flex-row lg:items-center gap-7 lg:gap-6 xl:gap-7">
+        {/* Left Column: Display Headline, Description & Call Details */}
+        <div className="w-full lg:w-[320px] xl:w-[350px] shrink-0">
+          <h1 className="font-serif font-normal text-[32px] sm:text-[38px] lg:text-[42px] xl:text-[44px] text-white mb-3 sm:mb-3.5 leading-[1.05] tracking-[-0.025em] text-balance">
             {title.main}{" "}
             <span className="italic font-normal text-slash-gold">
               {title.highlight}
             </span>
           </h1>
-          <p className="text-[14.5px] sm:text-[15.5px] text-zinc-400 leading-[1.65] max-w-md">
+
+          <p className="text-[14px] sm:text-[15px] text-zinc-400 leading-[1.6] max-w-md mb-5 sm:mb-6">
             {description}
           </p>
+
+          <div className="border-t border-white/[0.08] pt-4 sm:pt-5 flex flex-wrap lg:flex-col gap-x-5 gap-y-2.5 text-[12.5px] sm:text-[13px] text-zinc-300">
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex shrink-0 text-[#E7CB73]">
+                <Calendar size={14} />
+              </span>
+              <span>30-minute 1:1 session</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex shrink-0 text-[#E7CB73]">
+                <Video size={14} />
+              </span>
+              <span>Google Meet video call</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex shrink-0 text-[#E7CB73]">
+                <Compass size={14} />
+              </span>
+              <span>Pipeline audit &amp; growth roadmap</span>
+            </div>
+          </div>
         </div>
 
         {/* Right Column: Cal.com Inline Scheduler */}
-        <div className="w-full min-w-0">
+        <div className="w-full lg:flex-1 min-w-0">
           <div
             ref={embedContainerRef}
             id="my-cal-inline-revenue-growth-strategy-call"
             style={{ width: "100%", overflow: "visible" }}
-            className="w-full min-h-[480px] lg:min-h-[580px]"
+            className="w-full min-h-[480px] lg:min-h-[560px]"
           />
         </div>
       </div>
