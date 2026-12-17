@@ -224,7 +224,6 @@ export const siteContent = {
       highlight: "$1M Sales Pipeline Together.",
     },
     cta: "Book a Call",
-    emailPlaceholder: "What's your work email?",
     buttonText: "Book a Call",
     href: "/book-a-call",
   },
