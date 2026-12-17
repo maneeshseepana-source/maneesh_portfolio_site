@@ -26,9 +26,6 @@ export default function Footer() {
                 {biography.name}
               </span>
             </Link>
-            <p className="font-serif italic text-[16px] text-zinc-400 leading-[1.48] max-w-[270px]">
-              &ldquo;{biography.quote}&rdquo;
-            </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-start gap-x-6 gap-y-7 sm:gap-8 lg:gap-12 xl:gap-14">
