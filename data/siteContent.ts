@@ -142,7 +142,6 @@ export const siteContent = {
       text: "If your marketing isn’t driving revenue conversations, it’s not demand generation.",
       highlight: "revenue conversations",
       author: "Maneesh Seepana",
-      role: "B2B Demand Generation Strategist",
     },
     metricsHeading: "A Look at My Work.",
     metrics: [
@@ -308,7 +307,6 @@ export const siteContent = {
     biography: {
       name: "Maneesh Seepana",
       fullName: "Maneesh Seepana",
-      quote: "Clicks are rented. Compounding sales pipeline is an asset you own.",
     },
     columns: [
       {
