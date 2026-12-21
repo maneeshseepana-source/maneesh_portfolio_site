@@ -27,12 +27,15 @@ export default function Footer() {
               </span>
             </Link>
 
-            <a
-              href={`mailto:${biography.email}`}
-              className="inline-block py-1 sm:py-0 text-[12.5px] sm:text-[12px] text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
-            >
-              {biography.email}
-            </a>
+            <p className="text-[12.5px] sm:text-[12px] text-zinc-500">
+              Contact me:{" "}
+              <a
+                href={`mailto:${biography.email}`}
+                className="inline-block py-1 sm:py-0 text-zinc-300 hover:text-[#E7CB73] transition-colors duration-200"
+              >
+                {biography.email}
+              </a>
+            </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-start gap-x-6 gap-y-7 sm:gap-8 lg:gap-12 xl:gap-14">
