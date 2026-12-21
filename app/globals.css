@@ -206,6 +206,10 @@
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.04em 0.06em 0.14em;
+  margin: -0.04em -0.06em -0.14em;
   color: transparent;
   animation: gold-text-shimmer 7s ease-in-out infinite;
 }

@@ -97,19 +97,15 @@ export default function ApproachHero() {
           {/* Left Narrative Column */}
           <div className="contents lg:flex lg:flex-col lg:items-start lg:text-left lg:max-w-xl">
             <div className="order-1 lg:order-none w-full">
-              <p className="text-[12.5px] font-medium tracking-[0.04em] text-[#E7CB73] mb-3">
-                My Approach
-              </p>
-
               <h1
-                className="font-serif font-normal text-white leading-[1.03] sm:leading-[1.01] tracking-[-0.03em] mb-4 sm:mb-5 text-balance"
-                style={{ fontSize: "clamp(34px, 5vw, 60px)" }}
+                className="font-serif font-normal text-white leading-[1.08] tracking-[-0.03em] mb-4 sm:mb-5 text-balance"
+                style={{ fontSize: "clamp(32px, 4.3vw, 52px)" }}
               >
                 <span className="block animate-hero-enter">
-                  Growth Doesn&apos;t Come From Doing More.
+                  My Approach: Growth Doesn&apos;t Come From Doing More.
                 </span>
                 <span
-                  className="block italic font-normal text-slash-gold-shimmer mt-1 animate-hero-enter"
+                  className="block italic font-normal text-slash-gold-shimmer mt-1.5 animate-hero-enter"
                   style={{ animationDelay: "120ms" }}
                 >
                   It Comes From Doing What Matters.
