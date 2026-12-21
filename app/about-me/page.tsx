@@ -54,13 +54,13 @@ export default function AboutMePage() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[440px]"
           style={{
             background:
-              "radial-gradient(ellipse 68% 55% at 72% 18%, rgba(212,175,55,0.065), transparent 72%)",
+              "radial-gradient(ellipse 68% 55% at 28% 18%, rgba(212,175,55,0.065), transparent 72%)",
           }}
         />
 
-        <div className="relative z-10 max-w-[1120px] mx-auto flex flex-col lg:grid lg:grid-cols-[1.12fr_0.88fr] gap-8 lg:gap-14 items-center">
-          {/* Dissolved via `contents` on mobile so headline leads cleanly above portrait */}
-          <div className="contents lg:block">
+        <div className="relative z-10 max-w-[1120px] mx-auto flex flex-col lg:grid lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-14 items-center">
+          {/* Dissolved via `contents` on mobile so headline leads cleanly above portrait; placed right on desktop */}
+          <div className="contents lg:block lg:order-2">
             <div className="order-1 lg:order-none w-full">
               <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#E7CB73] mb-3.5 sm:mb-4">
                 About Me
@@ -102,8 +102,8 @@ export default function AboutMePage() {
             </div>
           </div>
 
-          {/* Editorial Portrait Card */}
-          <div className="order-2 lg:order-none w-full flex justify-center lg:justify-end">
+          {/* Editorial Portrait Card (Left on Desktop, Under Headline on Mobile) */}
+          <div className="order-2 lg:order-1 w-full flex justify-center lg:justify-start">
             <div className="relative w-full max-w-[310px] sm:max-w-[380px] lg:max-w-[420px] rounded-2xl border border-white/[0.09] bg-[#08080B] overflow-hidden pt-4 sm:pt-6">
               <div
                 aria-hidden="true"
