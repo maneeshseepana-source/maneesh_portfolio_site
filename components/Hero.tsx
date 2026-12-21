@@ -216,10 +216,12 @@ export default function Hero() {
                   }}
                 >
                   <Image
-                    src="/maneesh_revamp.png"
+                    src="/maneesh_revamp.webp"
                     alt="Maneesh Seepana - B2B Demand Generation Strategist"
                     fill
                     priority
+                    fetchPriority="high"
+                    decoding="sync"
                     unoptimized
                     style={{
                       filter:
@@ -241,10 +243,10 @@ export default function Hero() {
                     }}
                   >
                     <Image
-                      src="/maneesh_revamp.png"
+                      src="/maneesh_revamp.webp"
                       alt=""
                       fill
-                      priority
+                      loading="eager"
                       unoptimized
                       className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     />

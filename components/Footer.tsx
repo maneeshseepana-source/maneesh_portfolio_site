@@ -15,7 +15,7 @@ export default function Footer() {
               className="group inline-flex items-center gap-2.5 hover:opacity-95 transition-opacity duration-200"
             >
               <Image
-                src="/maneesh-avatar.png"
+                src="/maneesh-avatar.webp"
                 alt=""
                 width={28}
                 height={28}

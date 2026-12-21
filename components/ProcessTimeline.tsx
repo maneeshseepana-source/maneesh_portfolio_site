@@ -385,11 +385,12 @@ export default function ProcessTimeline() {
             <Reveal delay={40}>
               <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[12px] sm:text-[13px] text-zinc-400 mb-8 sm:mb-14">
                 <Image
-                  src="/maneesh_revamp.png"
+                  src="/maneesh-avatar.webp"
                   alt="Maneesh Seepana"
                   width={24}
                   height={24}
-                  className="w-6 h-6 rounded-full object-cover object-top border border-[#D4AF37]/40 bg-[#101014]"
+                  unoptimized
+                  className="w-6 h-6 rounded-full object-cover border border-[#D4AF37]/40 bg-[#101014]"
                 />
                 <span className="text-white font-medium">{quote.author}</span>
               </div>
