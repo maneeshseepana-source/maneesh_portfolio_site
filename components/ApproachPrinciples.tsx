@@ -1,41 +1,44 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  Check,
-  Compass,
-  Layers2,
-  Search,
-  Send,
-  TrendingUp,
-  Zap,
-} from "runeicons-react";
+import { Layers2, Search, Send, TrendingUp, Zap } from "runeicons-react";
 
-function useCycleIndex(length: number, intervalMs: number) {
+function useInteractiveIndex(length: number, intervalMs: number) {
   const [autoIdx, setAutoIdx] = useState<number | null>(null);
-  const [manualIdx, setManualIdx] = useState<number | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [pinnedIdx, setPinnedIdx] = useState<number | null>(null);
+
+  const isManual = hoveredIdx !== null || pinnedIdx !== null;
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches || window.innerWidth < 768) return;
+    if (isManual || length <= 1 || typeof window === "undefined") return;
+    const isDesktop = window.innerWidth >= 768;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!isDesktop || reduced) return;
 
-    const rafId = window.requestAnimationFrame(() => {
-      setAutoIdx(0);
+    const initRaf = window.requestAnimationFrame(() => {
+      setAutoIdx((prev) => prev ?? 0);
     });
-    const id = window.setInterval(() => {
+
+    const timer = window.setInterval(() => {
       setAutoIdx((prev) => ((prev ?? 0) + 1) % length);
     }, intervalMs);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.clearInterval(id);
+      window.cancelAnimationFrame(initRaf);
+      window.clearInterval(timer);
     };
-  }, [length, intervalMs]);
+  }, [isManual, length, intervalMs]);
 
   return {
-    activeIdx: manualIdx ?? autoIdx,
-    manualIdx,
-    setManualIdx,
+    activeIdx: pinnedIdx ?? hoveredIdx ?? autoIdx,
+    bindItem: (idx: number) => ({
+      onMouseEnter: () => setHoveredIdx(idx),
+      onFocus: () => setHoveredIdx(idx),
+      onBlur: () => setHoveredIdx(null),
+      onClick: () => setPinnedIdx((prev) => (prev === idx ? null : idx)),
+    }),
+    onContainerLeave: () => setHoveredIdx(null),
   };
 }
 
@@ -44,104 +47,86 @@ export function BusinessFoundationVisual() {
   const foundations = [
     {
       label: "Business Model",
-      lens: "ACV, sales cycle length, and unit economics set acquisition guardrails.",
+      detail: "Unit economics & sales cycle define acquisition guardrails",
     },
     {
       label: "Positioning",
-      lens: "How your product differentiates before a single ad dollar is spent.",
+      detail: "Differentiation settles before channel spend begins",
     },
     {
       label: "Target Market",
-      lens: "Exact buyer segment and competitive dynamics shaping demand capture.",
+      detail: "Competitive landscape shapes where demand is won",
     },
     {
       label: "Sales Objectives",
-      lens: "Pipeline and revenue targets that dictate channel priorities.",
+      detail: "Revenue targets dictate what marketing must deliver",
     },
   ];
-  const { activeIdx, setManualIdx } = useCycleIndex(foundations.length, 2600);
-  const highlightedIdx = activeIdx ?? 0;
+
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    foundations.length,
+    2200
+  );
+  const activeItem = activeIdx !== null ? foundations[activeIdx] : null;
 
   return (
-    <div className="w-full max-w-[420px] mx-auto select-none">
-      {/* Top North Star */}
-      <div className="flex justify-center">
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[#E7CB73]/50 bg-gradient-to-b from-[#1A160C] to-[#110E08] shadow-[0_6px_28px_rgba(212,175,55,0.16)]">
-          <span className="inline-flex items-center justify-center w-5 h-5 rounded-md card-metallic-gold text-[#050506]">
-            <Compass size={12} />
-          </span>
-          <span className="text-[12.5px] font-medium text-[#FAF0D7] tracking-[-0.01em]">
+    <div
+      className="relative w-full flex flex-col justify-center px-1 sm:px-6"
+      onMouseLeave={onContainerLeave}
+    >
+      <div className="w-full max-w-[350px] mx-auto">
+        <div className="flex justify-center">
+          <div className="px-3.5 py-1.5 rounded-lg border border-[#D4AF37]/45 bg-[#12100A] shadow-[0_0_20px_rgba(212,175,55,0.1)] text-[11.5px] font-medium text-[#FAF0D7]">
             Business &amp; Sales Objectives
+          </div>
+        </div>
+
+        <div className="flex justify-center" aria-hidden="true">
+          <div className="w-px h-4 bg-gradient-to-b from-[#D4AF37]/50 to-white/15" />
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          {foundations.map((item, idx) => {
+            const isActive = activeIdx === idx;
+            const isDimmed = activeIdx !== null && !isActive;
+
+            return (
+              <button
+                key={item.label}
+                type="button"
+                {...bindItem(idx)}
+                className={`px-3 py-2.5 rounded-lg border text-[11.5px] font-medium text-center transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? "border-[#D4AF37]/55 bg-[#12100A] text-[#FAF0D7] shadow-[0_0_20px_rgba(212,175,55,0.1)]"
+                    : "border-white/[0.08] bg-[#0B0B0F] text-zinc-300 hover:border-white/[0.16]"
+                } ${isDimmed ? "opacity-55" : "opacity-100"}`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex justify-center" aria-hidden="true">
+          <div className="w-px h-4 bg-gradient-to-b from-white/15 to-white/[0.06]" />
+        </div>
+
+        <div className="flex justify-center">
+          <div className="px-3.5 py-1.5 rounded-lg border border-white/[0.08] bg-[#0B0B0F] text-[10.5px] font-mono uppercase tracking-[0.12em] text-zinc-400">
+            Channel Strategy Follows
+          </div>
+        </div>
+      </div>
+
+      <div className="hidden sm:flex h-4 mt-4 items-center justify-center text-[11px] text-center">
+        {activeItem && (
+          <span
+            key={activeItem.label}
+            className="animate-silver-to-gold-fade truncate max-w-[340px]"
+          >
+            {activeItem.detail}
           </span>
-        </div>
-      </div>
-
-      {/* Animated Vertical Trace */}
-      <div className="flex justify-center" aria-hidden="true">
-        <div className="relative w-px h-6 bg-white/15 overflow-hidden">
-          <div className="absolute inset-x-0 h-3 bg-gradient-to-b from-transparent via-[#F5E6BA] to-transparent animate-timeline-beam" />
-        </div>
-      </div>
-
-      {/* 4 Strategic Evaluation Nodes */}
-      <div className="grid grid-cols-2 gap-2.5">
-        {foundations.map((item, idx) => {
-          const isFocused = activeIdx === idx;
-          return (
-            <button
-              key={item.label}
-              type="button"
-              onClick={() =>
-                setManualIdx((prev) => (prev === idx ? null : idx))
-              }
-              aria-pressed={isFocused}
-              className={`group relative px-3.5 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
-                isFocused
-                  ? "border-[#E7CB73]/60 bg-gradient-to-b from-[#17130A] to-[#0E0C08] shadow-[0_8px_24px_rgba(212,175,55,0.12)]"
-                  : "border-white/[0.09] bg-[#0B0B10]/90 hover:border-[#D4AF37]/35"
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`text-[12px] font-medium transition-colors ${
-                    isFocused ? "text-[#FAF0D7]" : "text-zinc-300"
-                  }`}
-                >
-                  {item.label}
-                </span>
-                <span
-                  className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                    isFocused
-                      ? "bg-[#E7CB73] shadow-[0_0_8px_rgba(231,203,115,0.9)]"
-                      : "bg-zinc-600"
-                  }`}
-                />
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Diagnostic Lens Readout */}
-      <div className="mt-2.5 rounded-xl border border-white/[0.08] bg-[#08080C]/90 px-3.5 py-2.5 min-h-[54px] flex items-center">
-        <p className="text-[11.5px] leading-[1.45] text-zinc-300">
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E7CB73] mr-2">
-            {foundations[highlightedIdx].label}:
-          </span>
-          {foundations[highlightedIdx].lens}
-        </p>
-      </div>
-
-      {/* Converging Trace into Channel Execution */}
-      <div className="flex justify-center" aria-hidden="true">
-        <div className="w-px h-4 bg-gradient-to-b from-[#D4AF37]/45 to-white/10" />
-      </div>
-
-      <div className="flex justify-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.1] bg-[#09090D] text-[10.5px] font-mono uppercase tracking-[0.14em] text-zinc-300">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E7CB73]/80" />
-          <span>Channel Strategy Follows</span>
-        </div>
+        )}
       </div>
     </div>
   );
@@ -152,72 +137,84 @@ export function BuyingBehaviorVisual() {
   const rows = [
     {
       signal: "Problem to solve",
-      question: "What problems are they trying to solve?",
       shapes: "Messaging",
+      question: "What problems are buyers trying to solve?",
     },
     {
       signal: "Alternatives weighed",
-      question: "What alternatives are they considering?",
       shapes: "Positioning",
+      question: "What alternatives are they actively comparing?",
     },
     {
       signal: "Buying triggers",
-      question: "What influences their buying decisions?",
       shapes: "Priorities",
+      question: "What influences their final buying decisions?",
     },
   ];
-  const { activeIdx, setManualIdx } = useCycleIndex(rows.length, 2600);
+
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    rows.length,
+    2200
+  );
+  const activeRow = activeIdx !== null ? rows[activeIdx] : null;
 
   return (
-    <div className="w-full max-w-[420px] mx-auto space-y-2.5 select-none">
-      <div className="flex items-center justify-between px-1 text-[10px] font-mono uppercase tracking-[0.15em] text-zinc-500">
-        <span>Customer Signal</span>
-        <span>Strategy Output</span>
-      </div>
+    <div
+      className="relative w-full flex flex-col justify-center px-1 sm:px-6"
+      onMouseLeave={onContainerLeave}
+    >
+      <div className="w-full max-w-[360px] mx-auto space-y-2">
+        <div className="flex items-center justify-between px-1 text-[9.5px] font-mono uppercase tracking-[0.12em] text-zinc-500">
+          <span>Buyer Insight</span>
+          <span>Strategy Focus</span>
+        </div>
 
-      {rows.map((row, idx) => {
-        const highlighted = activeIdx === idx;
-        const dimOthers = activeIdx !== null && activeIdx !== idx;
-        return (
-          <button
-            key={row.signal}
-            type="button"
-            onClick={() =>
-              setManualIdx((prev) => (prev === idx ? null : idx))
-            }
-            aria-pressed={highlighted}
-            className={`w-full flex flex-col gap-1.5 px-3.5 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
-              highlighted
-                ? "border-[#D4AF37]/55 bg-gradient-to-r from-[#16120A] to-[#0D0C0A] shadow-[0_8px_24px_rgba(212,175,55,0.1)]"
-                : dimOthers
-                  ? "border-white/[0.06] bg-[#08080C]/85 opacity-70 hover:opacity-100"
-                  : "border-white/[0.1] bg-[#0C0C11] hover:border-[#D4AF37]/35"
-            }`}
-          >
-            <div className="w-full flex items-center justify-between gap-2">
-              <span className="text-[12.5px] text-white font-medium">
+        {rows.map((row, idx) => {
+          const isActive = activeIdx === idx;
+          const isDimmed = activeIdx !== null && !isActive;
+
+          return (
+            <button
+              key={row.signal}
+              type="button"
+              {...bindItem(idx)}
+              className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border text-left transition-all duration-200 cursor-pointer ${
+                isActive
+                  ? "border-[#D4AF37]/55 bg-[#12100A] shadow-[0_0_20px_rgba(212,175,55,0.1)]"
+                  : "border-white/[0.08] bg-[#0B0B0F] hover:border-white/[0.16]"
+              } ${isDimmed ? "opacity-55" : "opacity-100"}`}
+            >
+              <span
+                className={`text-[12px] font-medium ${
+                  isActive ? "text-white" : "text-zinc-300"
+                }`}
+              >
                 {row.signal}
               </span>
               <span
-                className={`text-[11px] font-mono px-2.5 py-1 rounded-md border shrink-0 transition-colors duration-300 ${
-                  highlighted
-                    ? "border-[#E7CB73]/55 bg-[#E7CB73]/15 text-[#FAF0D7]"
-                    : "border-white/[0.09] bg-[#121218] text-[#E7CB73]/90"
+                className={`text-[10.5px] font-mono px-2 py-0.5 rounded border shrink-0 transition-colors duration-200 ${
+                  isActive
+                    ? "border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#E7CB73]"
+                    : "border-white/[0.08] bg-[#121217] text-zinc-400"
                 }`}
               >
                 &rarr; {row.shapes}
               </span>
-            </div>
-            <p
-              className={`text-[11.5px] leading-[1.4] transition-colors duration-300 ${
-                highlighted ? "text-zinc-300" : "text-zinc-500"
-              }`}
-            >
-              {row.question}
-            </p>
-          </button>
-        );
-      })}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="hidden sm:flex h-4 mt-4 items-center justify-center text-[11px] text-center">
+        {activeRow && (
+          <span
+            key={activeRow.signal}
+            className="animate-silver-to-gold-fade truncate max-w-[340px]"
+          >
+            {activeRow.question}
+          </span>
+        )}
+      </div>
     </div>
   );
 }
@@ -227,81 +224,98 @@ export function IntentDualEngineVisual() {
   const tracks = [
     {
       label: "Active Intent Capture",
-      sub: "Buyers actively searching for solutions right now",
+      sub: "Buyers actively searching for a solution",
       badge: "In-Market",
-      width: "w-[88%]",
-      gold: true,
+      width: "88%",
+      isGold: true,
+      detail: "Captures high-intent buyers evaluating options today",
     },
     {
       label: "Future Demand Creation",
-      sub: "Educating audiences before they start actively looking",
+      sub: "Audiences understanding the problem early",
       badge: "Pre-Search",
-      width: "w-[74%]",
-      gold: false,
+      width: "72%",
+      isGold: false,
+      detail: "Builds category trust before active search starts",
     },
   ];
-  const { activeIdx, setManualIdx } = useCycleIndex(tracks.length, 2800);
+
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    tracks.length,
+    2400
+  );
+  const activeTrack = activeIdx !== null ? tracks[activeIdx] : null;
 
   return (
-    <div className="w-full max-w-[420px] mx-auto space-y-3 select-none">
-      {tracks.map((track, idx) => {
-        const focused = activeIdx === idx;
-        return (
-          <button
-            key={track.label}
-            type="button"
-            onClick={() =>
-              setManualIdx((prev) => (prev === idx ? null : idx))
-            }
-            aria-pressed={focused}
-            className={`w-full text-left rounded-xl border p-3.5 sm:p-4 transition-all duration-300 cursor-pointer ${
-              track.gold
-                ? focused
-                  ? "border-[#E7CB73]/60 bg-gradient-to-br from-[#19150B] to-[#0E0C08] shadow-[0_8px_26px_rgba(212,175,55,0.12)]"
-                  : "border-[#D4AF37]/35 bg-[#120F09] hover:border-[#E7CB73]/55"
-                : focused
-                  ? "border-white/30 bg-[#121218]"
-                  : "border-white/[0.1] bg-[#0B0B10] hover:border-white/20"
+    <div
+      className="relative w-full flex flex-col justify-center px-1 sm:px-6"
+      onMouseLeave={onContainerLeave}
+    >
+      <div className="w-full max-w-[360px] mx-auto space-y-2.5">
+        {tracks.map((track, idx) => {
+          const isActive = activeIdx === idx;
+          const isDimmed = activeIdx !== null && !isActive;
+
+          return (
+            <button
+              key={track.label}
+              type="button"
+              {...bindItem(idx)}
+              className={`w-full text-left rounded-xl border p-3.5 transition-all duration-200 cursor-pointer ${
+                isActive
+                  ? track.isGold
+                    ? "border-[#D4AF37]/55 bg-[#12100A] shadow-[0_0_20px_rgba(212,175,55,0.1)]"
+                    : "border-white/25 bg-[#111116]"
+                  : "border-white/[0.08] bg-[#0B0B0F] hover:border-white/[0.16]"
+              } ${isDimmed ? "opacity-55" : "opacity-100"}`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span
+                  className={`text-[12px] font-medium ${
+                    track.isGold ? "text-[#FAF0D7]" : "text-zinc-200"
+                  }`}
+                >
+                  {track.label}
+                </span>
+                <span
+                  className={`font-mono text-[9.5px] uppercase tracking-wider px-2 py-0.5 rounded border ${
+                    track.isGold
+                      ? "border-[#D4AF37]/40 text-[#E7CB73]"
+                      : "border-white/[0.1] text-zinc-400"
+                  }`}
+                >
+                  {track.badge}
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-400 mb-2.5">{track.sub}</p>
+              <div className="h-1.5 w-full rounded-full bg-white/[0.05] overflow-hidden">
+                <div
+                  style={{ width: track.width }}
+                  className={`h-full rounded-full transition-opacity duration-200 ${
+                    track.isGold
+                      ? "animate-soft-breathe bg-gradient-to-r from-[#D4AF37] to-[#F5E6BA]"
+                      : "animate-funnel-pulse origin-left bg-gradient-to-r from-zinc-500/75 to-zinc-300/80"
+                  }`}
+                />
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="hidden sm:flex h-4 mt-4 items-center justify-center text-[11px] text-center">
+        {activeTrack && (
+          <span
+            key={activeTrack.label}
+            className={`truncate max-w-[340px] ${
+              activeTrack.isGold
+                ? "animate-silver-to-gold-fade"
+                : "animate-silver-to-warm-fade"
             }`}
           >
-            <div className="flex items-center justify-between gap-2 mb-1.5">
-              <span className="text-[12.5px] font-medium text-white">
-                {track.label}
-              </span>
-              <span
-                className={`text-[10px] font-mono uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full border shrink-0 ${
-                  track.gold
-                    ? "border-[#E7CB73]/45 bg-[#E7CB73]/10 text-[#E7CB73]"
-                    : "border-white/[0.14] bg-white/[0.04] text-zinc-300"
-                }`}
-              >
-                {track.badge}
-              </span>
-            </div>
-            <p className="text-[11.5px] text-zinc-400 mb-3 leading-[1.4]">
-              {track.sub}
-            </p>
-            <div className="relative h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
-              <div
-                className={`h-full rounded-full transition-all duration-500 ${track.width} ${
-                  track.gold
-                    ? "bg-gradient-to-r from-[#C69F48] via-[#E7CB73] to-[#F7E9C2] animate-funnel-pulse"
-                    : "bg-gradient-to-r from-zinc-600 via-zinc-400 to-zinc-200"
-                }`}
-              />
-            </div>
-          </button>
-        );
-      })}
-
-      {/* Convergence Bar */}
-      <div className="rounded-xl border border-[#D4AF37]/30 bg-[#0D0B07] px-3.5 py-2.5 flex items-center justify-between gap-2">
-        <span className="text-[10.5px] font-mono uppercase tracking-[0.13em] text-[#E7CB73]">
-          Combined Horizon
-        </span>
-        <span className="text-[11.5px] font-medium text-[#FAF0D7]">
-          Capture Today + Create Tomorrow
-        </span>
+            {activeTrack.detail}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -311,87 +325,99 @@ export function IntentDualEngineVisual() {
 export function ConnectedEcosystemVisual() {
   const channels = [
     {
-      name: "Paid Acquisition",
-      short: "Paid",
+      name: "Paid",
       Icon: Zap,
-      role: "Captures active demand & validates positioning at speed.",
+      detail: "Accelerates reach using insights from search & content",
     },
     {
       name: "Search",
-      short: "Search",
       Icon: Search,
-      role: "Intercepts high-intent evaluation & compounds organic discovery.",
+      detail: "Captures active buying intent and real buyer language",
     },
     {
       name: "Content",
-      short: "Content",
       Icon: Layers2,
-      role: "Clarifies product value & equips buyers across every touchpoint.",
+      detail: "Strengthens positioning across every evaluation stage",
     },
     {
       name: "Distribution",
-      short: "Distribution",
       Icon: Send,
-      role: "Turns insights and assets into consistent market visibility.",
+      detail: "Compounds visibility across buyer-relevant touchpoints",
     },
   ];
-  const { activeIdx, setManualIdx } = useCycleIndex(channels.length, 2400);
-  const currentIdx = activeIdx ?? 0;
+
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    channels.length,
+    2200
+  );
+  const activeChannel = activeIdx !== null ? channels[activeIdx] : null;
 
   return (
-    <div className="w-full max-w-[420px] mx-auto select-none">
-      {/* 2x2 Connected Node Grid */}
-      <div className="grid grid-cols-2 gap-2.5 mb-3">
-        {channels.map(({ short, Icon }, idx) => {
-          const isFocused = activeIdx === idx;
-          return (
-            <button
-              key={short}
-              type="button"
-              onClick={() =>
-                setManualIdx((prev) => (prev === idx ? null : idx))
-              }
-              aria-pressed={isFocused}
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
-                isFocused
-                  ? "border-[#E7CB73]/60 bg-gradient-to-br from-[#17130A] to-[#0D0B08] text-white shadow-[0_8px_24px_rgba(212,175,55,0.12)]"
-                  : "border-white/[0.09] bg-[#0B0B10] text-zinc-200 hover:border-[#D4AF37]/35"
-              }`}
-            >
-              <span
-                className={`inline-flex items-center justify-center w-7 h-7 rounded-lg shrink-0 transition-all duration-300 ${
-                  isFocused
-                    ? "card-metallic-gold text-[#050506]"
-                    : "bg-[#14141B] border border-white/[0.09] text-[#E7CB73]"
-                }`}
+    <div
+      className="relative w-full flex flex-col justify-center px-1 sm:px-6"
+      onMouseLeave={onContainerLeave}
+    >
+      <div className="w-full max-w-[350px] mx-auto">
+        <div className="grid grid-cols-2 gap-2.5">
+          {channels.map(({ name, Icon }, idx) => {
+            const isActive = activeIdx === idx;
+            const isDimmed = activeIdx !== null && !isActive;
+
+            return (
+              <button
+                key={name}
+                type="button"
+                {...bindItem(idx)}
+                className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg border text-left transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? "border-[#D4AF37]/55 bg-[#12100A] shadow-[0_0_18px_rgba(212,175,55,0.1)]"
+                    : "border-white/[0.08] bg-[#0B0B0F] hover:border-white/[0.16]"
+                } ${isDimmed ? "opacity-55" : "opacity-100"}`}
               >
-                <Icon size={13} />
-              </span>
-              <span className="text-[12px] font-medium truncate">{short}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Animated Circuit Connector */}
-      <div
-        aria-hidden="true"
-        className="relative h-px w-full bg-white/[0.08] overflow-hidden mb-3"
-      >
-        <div className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#E7CB73] to-transparent animate-circuit-right" />
-      </div>
-
-      {/* Reinforcing Ecosystem Core */}
-      <div className="rounded-xl border border-[#D4AF37]/40 bg-gradient-to-b from-[#131009] to-[#0B0906] px-4 py-3 text-center shadow-[0_8px_28px_rgba(212,175,55,0.08)]">
-        <div className="text-[11.5px] font-medium text-[#FAF0D7] mb-1">
-          Shared Positioning, Messaging &amp; Customer Insight
+                <span
+                  className={`inline-flex items-center justify-center w-6 h-6 rounded-md border shrink-0 transition-colors duration-200 ${
+                    isActive
+                      ? "border-[#D4AF37]/45 bg-[#D4AF37]/15 text-[#E7CB73]"
+                      : "border-white/[0.08] bg-[#141419] text-[#E7CB73]/85"
+                  }`}
+                >
+                  <Icon size={12} />
+                </span>
+                <span
+                  className={`text-[12px] font-medium ${
+                    isActive ? "text-white" : "text-zinc-300"
+                  }`}
+                >
+                  {name}
+                </span>
+              </button>
+            );
+          })}
         </div>
-        <p className="text-[11px] text-zinc-400 leading-[1.4]">
-          <span className="text-[#E7CB73] font-medium">
-            {channels[currentIdx].name}:
-          </span>{" "}
-          {channels[currentIdx].role}
-        </p>
+
+        <div
+          aria-hidden="true"
+          className="relative h-px w-full bg-white/[0.08] my-3 overflow-hidden"
+        >
+          <div className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#E7CB73]/80 to-transparent animate-circuit-right" />
+        </div>
+
+        <div className="rounded-lg border border-[#D4AF37]/30 bg-[#100E09] px-3.5 py-2 text-center">
+          <span className="text-[11px] font-medium text-[#FAF0D7]">
+            Shared Positioning, Messaging &amp; Customer Insight
+          </span>
+        </div>
+      </div>
+
+      <div className="hidden sm:flex h-4 mt-4 items-center justify-center text-[11px] text-center">
+        {activeChannel && (
+          <span
+            key={activeChannel.name}
+            className="animate-silver-to-gold-fade truncate max-w-[340px]"
+          >
+            {activeChannel.detail}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -399,68 +425,100 @@ export function ConnectedEcosystemVisual() {
 
 /** 05. Commercial Outcomes Over Vanity Metrics */
 export function CommercialOutcomesVisual() {
-  const vanity = ["Impressions", "Clicks", "Raw Traffic", "Engagement"];
+  const vanity = ["Impressions", "Clicks", "Traffic", "Engagement"];
   const outcomes = [
-    "Audience Quality",
-    "Conversion Performance",
-    "Acquisition Efficiency",
-    "Qualified Sales Pipeline",
+    {
+      label: "Audience Quality",
+      detail: "Right-fit buyers matching your target ICP",
+    },
+    {
+      label: "Conversion Rate",
+      detail: "Interest turning cleanly into qualified pipeline",
+    },
+    {
+      label: "Acquisition Efficiency",
+      detail: "Sustainable CAC across paid and organic growth",
+    },
+    {
+      label: "Qualified Pipeline",
+      detail: "Commercial opportunities that drive real revenue",
+    },
   ];
 
+  const { activeIdx, bindItem, onContainerLeave } = useInteractiveIndex(
+    outcomes.length,
+    2200
+  );
+  const activeOutcome = activeIdx !== null ? outcomes[activeIdx] : null;
+
   return (
-    <div className="w-full max-w-[420px] mx-auto space-y-3 select-none">
-      {/* Recessed Vanity Layer */}
-      <div className="rounded-xl border border-white/[0.06] bg-[#08080C] px-3.5 py-3">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-zinc-500">
-            Leading Indicators Only
-          </span>
-          <span className="text-[9.5px] font-mono text-zinc-600">
-            Surface Layer
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {vanity.map((item) => (
-            <span
-              key={item}
-              className="px-2.5 py-1 rounded-md bg-white/[0.025] border border-white/[0.06] text-[11px] text-zinc-500"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Vertical Gold Signal Filter */}
-      <div className="flex justify-center" aria-hidden="true">
-        <div className="relative w-px h-5 bg-white/15 overflow-hidden">
-          <div className="absolute inset-x-0 h-3 bg-gradient-to-b from-transparent via-[#E7CB73] to-transparent animate-timeline-beam" />
-        </div>
-      </div>
-
-      {/* Illuminated Commercial Outcomes Layer */}
-      <div className="rounded-xl border border-[#D4AF37]/45 bg-gradient-to-b from-[#17130A] to-[#0D0B07] px-3.5 py-3.5 shadow-[0_10px_32px_rgba(212,175,55,0.1)]">
-        <div className="flex items-center justify-between mb-2.5">
-          <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E7CB73]">
-            Commercial Growth Impact
-          </span>
-          <span className="inline-flex items-center justify-center w-6 h-6 rounded-md card-metallic-gold text-[#050506]">
-            <TrendingUp size={12} />
-          </span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {outcomes.map((item) => (
-            <div
-              key={item}
-              className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#090806]/90 border border-[#D4AF37]/25 text-[11.5px] font-medium text-[#FAF0D7]"
-            >
-              <span className="inline-flex shrink-0 text-[#E7CB73]">
-                <Check size={12} />
+    <div
+      className="relative w-full flex flex-col justify-center px-1 sm:px-6"
+      onMouseLeave={onContainerLeave}
+    >
+      <div className="w-full max-w-[360px] mx-auto space-y-2.5">
+        <div className="rounded-lg border border-white/[0.06] bg-[#08080B] px-3 py-2">
+          <div className="text-[9.5px] font-mono uppercase tracking-[0.12em] text-zinc-500 mb-1.5">
+            Leading Indicators
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {vanity.map((item) => (
+              <span
+                key={item}
+                className="px-2 py-0.5 rounded bg-white/[0.025] border border-white/[0.06] text-[10.5px] text-zinc-500"
+              >
+                {item}
               </span>
-              <span className="leading-tight">{item}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+
+        <div className="flex justify-center" aria-hidden="true">
+          <div className="w-px h-3 bg-gradient-to-b from-white/15 to-[#E7CB73]/60" />
+        </div>
+
+        <div className="rounded-xl border border-[#D4AF37]/35 bg-[#110F09] p-3">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[9.5px] font-mono uppercase tracking-[0.12em] text-[#E7CB73]">
+              Commercial Outcomes
+            </span>
+            <span className="inline-flex text-[#E7CB73]">
+              <TrendingUp size={12} />
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            {outcomes.map((item, idx) => {
+              const isActive = activeIdx === idx;
+              const isDimmed = activeIdx !== null && !isActive;
+
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  {...bindItem(idx)}
+                  className={`px-2.5 py-1.5 rounded-md border text-[11px] font-medium text-left transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? "border-[#E7CB73]/60 bg-[#1A150B] text-white"
+                      : "border-[#D4AF37]/25 bg-[#0A0906] text-[#FAF0D7] hover:border-[#D4AF37]/45"
+                  } ${isDimmed ? "opacity-60" : "opacity-100"}`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div className="hidden sm:flex h-4 mt-4 items-center justify-center text-[11px] text-center">
+        {activeOutcome && (
+          <span
+            key={activeOutcome.label}
+            className="animate-silver-to-gold-fade truncate max-w-[340px]"
+          >
+            {activeOutcome.detail}
+          </span>
+        )}
       </div>
     </div>
   );

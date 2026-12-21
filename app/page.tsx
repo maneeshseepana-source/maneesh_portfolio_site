@@ -30,7 +30,7 @@ const structuredData = {
     {
       "@type": "ProfessionalService",
       "@id": "https://maneeshseepana.com/#service",
-      name: "Maneesh Seepana — B2B Demand Generation Strategy",
+      name: "Maneesh Seepana - B2B Demand Generation Strategy",
       url: "https://maneeshseepana.com",
       logo: "https://maneeshseepana.com/android-chrome-512x512.png",
       provider: { "@id": "https://maneeshseepana.com/#person" },

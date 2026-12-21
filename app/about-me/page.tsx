@@ -125,7 +125,7 @@ export default function AboutMePage() {
               >
                 <Image
                   src="/maneesh_revamp.webp"
-                  alt="Maneesh Seepana — B2B Demand Generation Strategist"
+                  alt="Maneesh Seepana - B2B Demand Generation Strategist"
                   fill
                   priority
                   fetchPriority="high"

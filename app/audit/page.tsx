@@ -468,7 +468,7 @@ export default function FreePipelineAuditPage() {
                 </h2>
                 <p className="text-[13.5px] sm:text-[14.5px] text-zinc-400 max-w-md mx-auto leading-[1.6]">
                   {enrichmentSubmitted
-                    ? "Thank you — I have your full business metrics and will send your personalised scorecard and 5-8 minute video walkthrough soon."
+                    ? "Thank you - I have your full business metrics and will send your personalised scorecard and 5-8 minute video walkthrough soon."
                     : `I'll review ${coreData.companyName}'s acquisition setup and send your personalised scorecard and video walkthrough to ${coreData.workEmail}.`}
                 </p>
 
@@ -494,7 +494,7 @@ export default function FreePipelineAuditPage() {
                       Optional context to sharpen your audit
                     </h3>
                     <p className="text-[13px] text-zinc-400 mt-1">
-                      Skip any field you aren&apos;t sure about — your request is already saved.
+                      Skip any field you aren&apos;t sure about - your request is already saved.
                     </p>
                   </div>
 
