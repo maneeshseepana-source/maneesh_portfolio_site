@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="bg-[#050506] border-t border-white/[0.08] pt-12 pb-10 sm:pt-12 sm:pb-9 px-5 sm:px-6">
       <div className="max-w-[1120px] mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12 mb-8 sm:mb-10">
-          <div className="shrink-0">
+          <div className="shrink-0 flex flex-col items-start gap-2.5">
             <Link
               href="/"
               className="group inline-flex items-center gap-2.5 hover:opacity-95 transition-opacity duration-200"
@@ -26,6 +26,13 @@ export default function Footer() {
                 {biography.name}
               </span>
             </Link>
+
+            <a
+              href={`mailto:${biography.email}`}
+              className="inline-block py-1 sm:py-0 text-[12.5px] sm:text-[12px] text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
+            >
+              {biography.email}
+            </a>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-start gap-x-6 gap-y-7 sm:gap-8 lg:gap-12 xl:gap-14">

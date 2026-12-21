@@ -307,6 +307,7 @@ export const siteContent = {
     biography: {
       name: "Maneesh Seepana",
       fullName: "Maneesh Seepana",
+      email: "growth@maneeshseepana.com",
     },
     columns: [
       {
