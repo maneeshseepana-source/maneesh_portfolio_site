@@ -12,7 +12,14 @@ export const metadata: Metadata = {
     description:
       "Discuss your business, revenue targets, and growth strategy needed to bring qualified customers into your pipeline.",
     url: "/book-a-call",
-    images: ["/og-image.jpg"],
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Maneesh Seepana — Book a Strategy Call",
+      },
+    ],
   },
 };
 

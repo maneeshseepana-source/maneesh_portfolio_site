@@ -12,7 +12,14 @@ export const metadata: Metadata = {
     description:
       "Find what's holding back your sales pipeline. Receive a personalised Pipeline Growth Scorecard, 5-8 minute video walkthrough, and three actionable recommendations.",
     url: "/audit",
-    images: ["/og-image.jpg"],
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Maneesh Seepana — Free Pipeline Audit",
+      },
+    ],
   },
 };
 
