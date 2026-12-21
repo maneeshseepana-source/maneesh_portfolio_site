@@ -80,64 +80,50 @@ export default function MyApproachPage() {
           </Reveal>
 
           <div className="space-y-6 sm:space-y-8">
-            {PRINCIPLES.map((item, idx) => {
-              const visualFirstOnDesktop = idx % 2 === 1;
+            {PRINCIPLES.map((item, idx) => (
+              <Reveal key={item.number} delay={idx * 40}>
+                <article
+                  id={`principle-${item.number}`}
+                  className="scroll-mt-28 group rounded-2xl border border-white/[0.08] bg-[#08080B] hover:border-[#D4AF37]/30 hover:bg-[#0A0A0E] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden"
+                >
+                  {/* Narrative Column (Right on Desktop) */}
+                  <div className="lg:col-span-6 lg:order-2 p-6 sm:p-9 lg:p-11 flex flex-col justify-center">
+                    <h3 className="font-serif font-normal text-[25px] sm:text-[32px] lg:text-[36px] text-white tracking-[-0.02em] leading-[1.12] mb-4">
+                      <span className="text-[#E7CB73] mr-2.5">
+                        {item.number}.
+                      </span>
+                      {item.title}
+                    </h3>
 
-              return (
-                <Reveal key={item.number} delay={idx * 40}>
-                  <article
-                    id={`principle-${item.number}`}
-                    className="scroll-mt-28 group rounded-2xl border border-white/[0.08] bg-[#08080B] hover:border-[#D4AF37]/30 hover:bg-[#0A0A0E] transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 items-stretch overflow-hidden"
+                    <div className="space-y-3.5 text-[14.5px] sm:text-[15.5px] leading-[1.68] max-w-xl">
+                      {item.paragraphs.map((p, pIdx) => (
+                        <p
+                          key={p}
+                          className={
+                            pIdx === item.paragraphs.length - 1
+                              ? "text-zinc-400"
+                              : "text-zinc-300"
+                          }
+                        >
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Interactive Visual Story Canvas (Left on Desktop) */}
+                  <div
+                    className="lg:col-span-6 lg:order-1 border-t border-white/[0.08] lg:border-t-0 lg:border-r lg:border-white/[0.08] p-6 sm:p-9 lg:p-11 flex items-center justify-center"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255,255,255,0.015), transparent 80%)",
+                    }}
                   >
-                    {/* Narrative Column */}
-                    <div
-                      className={`lg:col-span-6 p-6 sm:p-9 lg:p-11 flex flex-col justify-center ${
-                        visualFirstOnDesktop
-                          ? "lg:order-2"
-                          : "lg:order-1 lg:border-r lg:border-white/[0.08]"
-                      }`}
-                    >
-                      <h3 className="font-serif font-normal text-[25px] sm:text-[32px] lg:text-[36px] text-white tracking-[-0.02em] leading-[1.12] mb-4">
-                        <span className="text-[#E7CB73] mr-2.5">
-                          {item.number}.
-                        </span>
-                        {item.title}
-                      </h3>
-
-                      <div className="space-y-3.5 text-[14.5px] sm:text-[15.5px] leading-[1.68] max-w-xl">
-                        {item.paragraphs.map((p, pIdx) => (
-                          <p
-                            key={p}
-                            className={
-                              pIdx === item.paragraphs.length - 1
-                                ? "text-zinc-400"
-                                : "text-zinc-300"
-                            }
-                          >
-                            {p}
-                          </p>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Interactive Visual Story Canvas */}
-                    <div
-                      className={`lg:col-span-6 border-t border-white/[0.08] lg:border-t-0 p-6 sm:p-9 lg:p-11 flex items-center justify-center ${
-                        visualFirstOnDesktop
-                          ? "lg:order-1 lg:border-r lg:border-white/[0.08]"
-                          : "lg:order-2"
-                      }`}
-                      style={{
-                        background:
-                          "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(255,255,255,0.015), transparent 80%)",
-                      }}
-                    >
-                      <ApproachVisual index={idx} />
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
+                    <ApproachVisual index={idx} />
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
