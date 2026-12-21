@@ -12,7 +12,7 @@ export const siteContent = {
     navLinks: [
       { name: "Home", href: "/#home" },
       { name: "My Approach", href: "/#process" },
-      { name: "About", href: "/#who-its-for" },
+      { name: "About", href: "/about-me" },
       { name: "Insights", href: "/#challenge" },
     ],
     cta: {
@@ -315,7 +315,7 @@ export const siteContent = {
           { name: "Home", href: "/#home" },
           { name: "My Approach", href: "/#process" },
           { name: "Case Studies", href: "/#who-its-for" },
-          { name: "About", href: "/#who-its-for" },
+          { name: "About", href: "/about-me" },
         ],
       },
       {
