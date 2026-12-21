@@ -63,11 +63,20 @@ export default function MyApproachPage() {
       >
         <div className="max-w-[1120px] mx-auto">
           <Reveal>
-            <p className="text-center text-[15px] sm:text-[17px] text-zinc-400 leading-[1.68] max-w-2xl mx-auto mb-10 sm:mb-14">
-              My approach starts with understanding what drives growth for a
-              particular business and identifying where marketing can make the
-              biggest commercial impact.
-            </p>
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+              <h2 className="section-heading mb-3 sm:mb-4 text-balance">
+                Five Principles Behind{" "}
+                <span className="italic font-normal text-slash-gold">
+                  Every Strategy.
+                </span>
+              </h2>
+              <p className="text-[14.5px] sm:text-[16px] text-zinc-400 leading-[1.65]">
+                Rather than forcing a generic playbook onto your team, every
+                demand generation system I build is anchored in five core
+                principles - from business model fundamentals to qualified
+                pipeline.
+              </p>
+            </div>
           </Reveal>
 
           <div className="space-y-6 sm:space-y-8">
@@ -88,12 +97,12 @@ export default function MyApproachPage() {
                           : "lg:order-1 lg:border-r lg:border-white/[0.08]"
                       }`}
                     >
-                      <h2 className="font-serif font-normal text-[25px] sm:text-[32px] lg:text-[36px] text-white tracking-[-0.02em] leading-[1.12] mb-4">
+                      <h3 className="font-serif font-normal text-[25px] sm:text-[32px] lg:text-[36px] text-white tracking-[-0.02em] leading-[1.12] mb-4">
                         <span className="text-[#E7CB73] mr-2.5">
                           {item.number}.
                         </span>
                         {item.title}
-                      </h2>
+                      </h3>
 
                       <div className="space-y-3.5 text-[14.5px] sm:text-[15.5px] leading-[1.68] max-w-xl">
                         {item.paragraphs.map((p, pIdx) => (
