@@ -224,7 +224,6 @@ export const siteContent = {
       highlight: "$1M Sales Pipeline Together.",
     },
     cta: "Book a Call",
-    emailPlaceholder: "What's your work email?",
     buttonText: "Book a Call",
     href: "/book-a-call",
   },
@@ -309,7 +308,6 @@ export const siteContent = {
     biography: {
       name: "Maneesh Seepana",
       fullName: "Maneesh Seepana",
-      quote: "Clicks are rented. Compounding sales pipeline is an asset you own.",
     },
     columns: [
       {

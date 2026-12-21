@@ -17,7 +17,7 @@ const structuredData = {
       url: "https://maneeshseepana.com",
       jobTitle: "B2B Demand Generation Strategist",
       email: "mailto:growth@maneeshseepana.com",
-      image: "https://maneeshseepana.com/maneesh_revamp.png",
+      image: "https://maneeshseepana.com/og-image.jpg",
       sameAs: [
         "https://www.linkedin.com/in/maneesh-kumar-seepana/",
         "https://x.com/maneeshseepana",
@@ -32,7 +32,7 @@ const structuredData = {
       "@id": "https://maneeshseepana.com/#service",
       name: "Maneesh Seepana — B2B Demand Generation Strategy",
       url: "https://maneeshseepana.com",
-      logo: "https://maneeshseepana.com/maneesh-avatar.png",
+      logo: "https://maneeshseepana.com/android-chrome-512x512.png",
       provider: { "@id": "https://maneeshseepana.com/#person" },
       description:
         "Integrated B2B SaaS and AI demand generation strategies across paid acquisition, buyer-intent search, content, and distribution.",

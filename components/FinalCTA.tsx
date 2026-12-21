@@ -1,25 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { ArrowUpRight, Calendar } from "runeicons-react";
 import { siteContent } from "../data/siteContent";
 import Reveal from "./Reveal";
 
 export default function FinalCTA() {
-  const router = useRouter();
-  const [email, setEmail] = useState("");
-  const { title, emailPlaceholder, buttonText } =
-    siteContent.finalCta;
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = email.trim();
-    if (trimmed) {
-      router.push(`/book-a-call?email=${encodeURIComponent(trimmed)}`);
-    } else {
-      router.push("/book-a-call");
-    }
-  };
+  const { title, buttonText, href } = siteContent.finalCta;
 
   return (
     <section
@@ -35,33 +22,26 @@ export default function FinalCTA() {
       />
 
       <Reveal>
-        <div className="relative max-w-3xl mx-auto text-center flex flex-col items-center z-10">
-          <h2 className="section-heading mb-7 sm:mb-9 text-balance">
-            {title.main}{" "}
-            <span className="italic font-normal text-slash-gold">
+        <div className="relative max-w-2xl mx-auto text-center flex flex-col items-center z-10">
+          <h2 className="section-heading mb-7 sm:mb-8 text-balance">
+            <span className="block">{title.main}</span>
+            <span className="block italic font-normal text-slash-gold mt-1">
               {title.highlight}
             </span>
           </h2>
 
-          <form
-            onSubmit={handleSubmit}
-            className="w-full max-w-[410px] flex items-center rounded-xl border border-white/[0.14] bg-[#0D0D10] p-1.5 hover:border-[#D4AF37]/40 focus-within:border-[#D4AF37]/60 transition-colors duration-200"
+          <Link
+            href={href}
+            className="group inline-flex w-full max-w-sm sm:w-auto min-h-[46px] items-center justify-center gap-2.5 px-7 py-3 text-[14.5px] font-medium text-[#050506] bg-white rounded-xl active:scale-[0.98] btn-gold-hover"
           >
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={emailPlaceholder}
-              aria-label="Work email"
-              className="flex-1 bg-transparent px-3.5 py-2.5 text-[16px] sm:text-[13px] text-white placeholder-zinc-500 focus:outline-none min-w-0"
-            />
-            <button
-              type="submit"
-              className="min-h-[44px] px-4 sm:px-5 py-2.5 text-[13px] font-medium text-[#050506] bg-white rounded-lg shrink-0 cursor-pointer btn-gold-hover"
-            >
-              {buttonText}
-            </button>
-          </form>
+            <span className="inline-flex shrink-0 text-[#050506]/80 transition-transform duration-300 group-hover:-rotate-6">
+              <Calendar size={16} />
+            </span>
+            <span>{buttonText}</span>
+            <span className="inline-flex shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <ArrowUpRight size={16} />
+            </span>
+          </Link>
         </div>
       </Reveal>
     </section>
