@@ -392,8 +392,6 @@ export default function ProcessTimeline() {
                   className="w-6 h-6 rounded-full object-cover object-top border border-[#D4AF37]/40 bg-[#101014]"
                 />
                 <span className="text-white font-medium">{quote.author}</span>
-                <span className="text-zinc-600 hidden sm:inline">·</span>
-                <span>{quote.role}</span>
               </div>
 
               <div
