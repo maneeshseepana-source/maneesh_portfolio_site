@@ -11,7 +11,7 @@ export const siteContent = {
     fullName: "Maneesh Seepana",
     navLinks: [
       { name: "Home", href: "/#home" },
-      { name: "My Approach", href: "/#process" },
+      { name: "My Approach", href: "/my-approach" },
       { name: "About", href: "/about-me" },
       { name: "Insights", href: "/#challenge" },
     ],
@@ -313,7 +313,7 @@ export const siteContent = {
         title: "Explore",
         links: [
           { name: "Home", href: "/#home" },
-          { name: "My Approach", href: "/#process" },
+          { name: "My Approach", href: "/my-approach" },
           { name: "Case Studies", href: "/#who-its-for" },
           { name: "About", href: "/about-me" },
         ],
