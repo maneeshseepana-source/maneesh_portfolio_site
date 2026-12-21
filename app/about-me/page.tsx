@@ -197,15 +197,15 @@ export default function AboutMePage() {
                 {DISCIPLINES.map(({ name, detail, Icon }) => (
                   <div
                     key={name}
-                    className="rounded-xl border border-white/[0.08] bg-[#09090D] hover:border-[#D4AF37]/30 transition-colors duration-200 p-4"
+                    className="group studio-card-featured rounded-xl p-4"
                   >
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#121217] border border-white/[0.08] text-[#E7CB73] mb-3">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg card-metallic-gold border border-[#F5E6BA]/70 text-[#050506] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_16px_rgba(212,175,55,0.22)] mb-3 transition-transform duration-300 group-hover:scale-105">
                       <Icon size={15} />
                     </span>
-                    <div className="text-[13.5px] font-medium text-white tracking-[-0.01em] mb-1">
+                    <div className="text-[13.5px] font-medium text-[#FAF0D7] group-hover:text-[#E7CB73] transition-colors duration-200 tracking-[-0.01em] mb-1">
                       {name}
                     </div>
-                    <p className="text-[12px] text-zinc-500 leading-[1.4]">
+                    <p className="text-[12px] text-zinc-400 leading-[1.4]">
                       {detail}
                     </p>
                   </div>
