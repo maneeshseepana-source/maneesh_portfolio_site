@@ -21,6 +21,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@maneeshseepana",
+    title: "Book a Strategy Call | Maneesh Seepana",
+    description:
+      "Discuss your business, revenue targets, and growth strategy needed to bring qualified customers into your pipeline.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function BookACallLayout({

@@ -96,15 +96,15 @@ export default function MyApproachPage() {
           {/* Quick Jump Index */}
           <nav
             aria-label="Approach principles"
-            className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-3xl"
+            className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 max-w-3xl"
           >
             {PRINCIPLES.map((item) => (
               <a
                 key={item.number}
                 href={`#principle-${item.number}`}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.08] bg-[#0B0B0F] hover:border-[#D4AF37]/45 text-[12px] text-zinc-300 hover:text-[#E7CB73] transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full border border-white/[0.08] bg-[#0B0B0F] hover:border-[#D4AF37]/45 text-[11.5px] sm:text-[12px] text-zinc-300 hover:text-[#E7CB73] transition-colors duration-200"
               >
-                <span className="font-mono text-[10.5px] text-[#E7CB73]">
+                <span className="font-mono text-[10px] sm:text-[10.5px] text-[#E7CB73]">
                   {item.number}
                 </span>
                 <span>{item.title}</span>
@@ -124,7 +124,7 @@ export default function MyApproachPage() {
               <Reveal key={item.number} delay={40}>
                 <article
                   id={`principle-${item.number}`}
-                  className="scroll-mt-28 rounded-2xl border border-white/[0.08] bg-[#08080B] hover:border-[#D4AF37]/25 transition-colors duration-300 p-6 sm:p-9 lg:p-11 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 lg:gap-12 items-center"
+                  className="scroll-mt-28 rounded-2xl border border-white/[0.08] bg-[#08080B] hover:border-[#D4AF37]/25 transition-colors duration-300 p-5 sm:p-9 lg:p-11 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-9 lg:gap-12 items-center"
                 >
                   {/* Narrative Column */}
                   <div
@@ -165,7 +165,7 @@ export default function MyApproachPage() {
                       visualFirstOnDesktop ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <div className="rounded-xl border border-white/[0.07] bg-[#050507] p-4 sm:p-5">
+                    <div className="rounded-xl border border-white/[0.07] bg-[#050507] p-3.5 sm:p-5">
                       <ApproachVisual index={idx} />
                     </div>
                   </div>

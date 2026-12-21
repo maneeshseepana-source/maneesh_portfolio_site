@@ -83,15 +83,22 @@ export default function Header() {
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-9">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-[14px] font-normal text-zinc-400 hover:text-[#E7CB73] transition-colors duration-200"
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`text-[14px] font-normal transition-colors duration-200 ${
+                  isActive
+                    ? "text-[#E7CB73]"
+                    : "text-zinc-400 hover:text-[#E7CB73]"
+                }`}
+              >
+                {link.name}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-4 relative z-50">
@@ -186,19 +193,32 @@ export default function Header() {
           className="flex-1 flex flex-col justify-center w-full max-w-md mx-auto px-6 py-8"
         >
           <ul className="flex flex-col divide-y divide-white/[0.08] border-y border-white/[0.08]">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  tabIndex={mobileMenuOpen ? 0 : -1}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-4 min-h-[48px] text-[22px] font-serif tracking-tight text-zinc-200 hover:text-[#E7CB73] transition-colors"
-                >
-                  <span>{link.name}</span>
-                  <span className="text-zinc-500 text-sm">→</span>
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between py-4 min-h-[48px] text-[22px] font-serif tracking-tight transition-colors ${
+                      isActive
+                        ? "text-[#E7CB73]"
+                        : "text-zinc-200 hover:text-[#E7CB73]"
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    <span
+                      className={`text-sm ${
+                        isActive ? "text-[#E7CB73]" : "text-zinc-500"
+                      }`}
+                    >
+                      →
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mt-8">

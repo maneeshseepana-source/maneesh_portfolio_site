@@ -129,7 +129,7 @@ export function BuyingBehaviorVisual() {
             onClick={() =>
               setManualIdx((prev) => (prev === idx ? null : idx))
             }
-            className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
+            className={`w-full flex flex-wrap items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
               highlighted
                 ? "border-[#D4AF37]/50 bg-[#14110A]"
                 : focused
@@ -137,11 +137,11 @@ export function BuyingBehaviorVisual() {
                   : "border-white/[0.06] bg-[#08080C] opacity-65"
             }`}
           >
-            <span className="text-[12.5px] text-zinc-200 font-medium">
+            <span className="text-[12px] sm:text-[12.5px] text-zinc-200 font-medium">
               {row.question}
             </span>
             <span
-              className={`text-[11.5px] font-mono px-2.5 py-1 rounded-md border shrink-0 transition-colors duration-300 ${
+              className={`text-[11px] sm:text-[11.5px] font-mono px-2 sm:px-2.5 py-1 rounded-md border shrink-0 transition-colors duration-300 ${
                 highlighted
                   ? "border-[#E7CB73]/50 bg-[#E7CB73]/10 text-[#E7CB73]"
                   : "border-white/[0.08] bg-[#121217] text-[#E7CB73]/90"
@@ -243,7 +243,7 @@ export function ConnectedEcosystemVisual() {
               onClick={() =>
                 setManualIdx((prev) => (prev === idx ? null : idx))
               }
-              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-all duration-300 cursor-pointer ${
+              className={`flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl border transition-all duration-300 cursor-pointer ${
                 activeIdx === idx
                   ? "border-[#E7CB73]/55 bg-[#15120B] text-white"
                   : isActive
@@ -254,7 +254,9 @@ export function ConnectedEcosystemVisual() {
               <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#141419] border border-white/[0.08] text-[#E7CB73] shrink-0">
                 <Icon size={12} />
               </span>
-              <span className="text-[12px] font-medium">{name}</span>
+              <span className="text-[11.5px] sm:text-[12px] font-medium truncate">
+                {name}
+              </span>
             </button>
           );
         })}
@@ -324,7 +326,7 @@ export function CommercialOutcomesVisual() {
           {outcomes.map((item) => (
             <div
               key={item}
-              className="px-2.5 py-1.5 rounded-lg bg-[#0B0A07] border border-[#D4AF37]/25 text-[11.5px] font-medium text-[#FAF0D7]"
+              className="px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#0B0A07] border border-[#D4AF37]/25 text-[11px] sm:text-[11.5px] font-medium text-[#FAF0D7] text-center sm:text-left"
             >
               {item}
             </div>

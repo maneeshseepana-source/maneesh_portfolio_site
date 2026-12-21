@@ -21,6 +21,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@maneeshseepana",
+    title: "About Me | Maneesh Seepana",
+    description:
+      "I work with B2B SaaS and AI companies, helping them connect marketing activities with meaningful business outcomes.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function AboutMeLayout({

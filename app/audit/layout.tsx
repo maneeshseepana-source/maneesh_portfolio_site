@@ -21,6 +21,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@maneeshseepana",
+    title: "Free Pipeline Audit | Maneesh Seepana",
+    description:
+      "Find what's holding back your sales pipeline. Receive a personalised Pipeline Growth Scorecard, 5-8 minute video walkthrough, and three actionable recommendations.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function AuditLayout({

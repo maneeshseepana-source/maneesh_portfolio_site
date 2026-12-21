@@ -48,7 +48,7 @@ export default function AboutMePage() {
   return (
     <main id="main-content" className="bg-[#050506] text-white overflow-x-clip">
       {/* Band 1: Asymmetric Editorial Introduction & Track Record */}
-      <section className="relative pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 px-5 sm:px-6">
+      <section className="relative pt-6 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 px-5 sm:px-6">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[440px]"
@@ -115,7 +115,7 @@ export default function AboutMePage() {
               />
 
               <div
-                className="relative h-[280px] sm:h-[360px] lg:h-[420px] w-full"
+                className="relative h-[250px] sm:h-[360px] lg:h-[420px] w-full"
                 style={{
                   maskImage:
                     "linear-gradient(to top, transparent 4%, black 30%, black 100%)",
@@ -193,11 +193,11 @@ export default function AboutMePage() {
             </Reveal>
 
             <Reveal delay={90}>
-              <div className="mt-9 sm:mt-11 pt-7 sm:pt-8 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+              <div className="mt-9 sm:mt-11 pt-7 sm:pt-8 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                 {DISCIPLINES.map(({ name, detail, Icon }) => (
                   <div
                     key={name}
-                    className="group studio-card-featured rounded-xl p-4"
+                    className="group studio-card-featured rounded-xl p-3.5 sm:p-4"
                   >
                     <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg card-metallic-gold border border-[#F5E6BA]/70 text-[#050506] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_16px_rgba(212,175,55,0.22)] mb-3 transition-transform duration-300 group-hover:scale-105">
                       <Icon size={15} />

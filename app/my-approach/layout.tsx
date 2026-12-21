@@ -21,6 +21,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@maneeshseepana",
+    title: "My Approach | Maneesh Seepana",
+    description:
+      "Growth doesn't come from doing more. It comes from doing what matters across business alignment, buying behavior, intent, integration, and commercial outcomes.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function MyApproachLayout({
