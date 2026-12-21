@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  Check,
   Compass,
   Layers2,
   Search,
@@ -33,6 +34,7 @@ function useCycleIndex(length: number, intervalMs: number) {
 
   return {
     activeIdx: manualIdx ?? autoIdx,
+    manualIdx,
     setManualIdx,
   };
 }
@@ -40,63 +42,105 @@ function useCycleIndex(length: number, intervalMs: number) {
 /** 01. Business Before Marketing */
 export function BusinessFoundationVisual() {
   const foundations = [
-    "Business Model",
-    "Positioning",
-    "Target Market",
-    "Sales Objectives",
+    {
+      label: "Business Model",
+      lens: "ACV, sales cycle length, and unit economics set acquisition guardrails.",
+    },
+    {
+      label: "Positioning",
+      lens: "How your product differentiates before a single ad dollar is spent.",
+    },
+    {
+      label: "Target Market",
+      lens: "Exact buyer segment and competitive dynamics shaping demand capture.",
+    },
+    {
+      label: "Sales Objectives",
+      lens: "Pipeline and revenue targets that dictate channel priorities.",
+    },
   ];
-  const { activeIdx, setManualIdx } = useCycleIndex(foundations.length, 2400);
+  const { activeIdx, setManualIdx } = useCycleIndex(foundations.length, 2600);
+  const highlightedIdx = activeIdx ?? 0;
 
   return (
-    <div className="w-full max-w-[380px] mx-auto select-none">
+    <div className="w-full max-w-[420px] mx-auto select-none">
       {/* Top North Star */}
       <div className="flex justify-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#E7CB73]/45 bg-[#14110A] shadow-[0_0_24px_rgba(212,175,55,0.12)]">
-          <span className="inline-flex text-[#E7CB73]">
-            <Compass size={14} />
+        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border border-[#E7CB73]/50 bg-gradient-to-b from-[#1A160C] to-[#110E08] shadow-[0_6px_28px_rgba(212,175,55,0.16)]">
+          <span className="inline-flex items-center justify-center w-5 h-5 rounded-md card-metallic-gold text-[#050506]">
+            <Compass size={12} />
           </span>
-          <span className="text-[12px] font-medium text-[#FAF0D7]">
-            Business &amp; Revenue Goals
+          <span className="text-[12.5px] font-medium text-[#FAF0D7] tracking-[-0.01em]">
+            Business &amp; Sales Objectives
           </span>
         </div>
       </div>
 
-      {/* Stem Connector */}
+      {/* Animated Vertical Trace */}
       <div className="flex justify-center" aria-hidden="true">
-        <div className="w-px h-5 bg-gradient-to-b from-[#E7CB73]/60 to-white/20" />
+        <div className="relative w-px h-6 bg-white/15 overflow-hidden">
+          <div className="absolute inset-x-0 h-3 bg-gradient-to-b from-transparent via-[#F5E6BA] to-transparent animate-timeline-beam" />
+        </div>
       </div>
 
-      {/* 4 Strategic Pillars */}
-      <div className="grid grid-cols-2 gap-2">
-        {foundations.map((label, idx) => {
-          const active = activeIdx === null || activeIdx === idx;
+      {/* 4 Strategic Evaluation Nodes */}
+      <div className="grid grid-cols-2 gap-2.5">
+        {foundations.map((item, idx) => {
+          const isFocused = activeIdx === idx;
           return (
             <button
-              key={label}
+              key={item.label}
               type="button"
               onClick={() =>
                 setManualIdx((prev) => (prev === idx ? null : idx))
               }
-              className={`px-3 py-2.5 rounded-lg border text-[11.5px] font-medium transition-all duration-300 cursor-pointer ${
-                active
-                  ? "border-[#D4AF37]/45 bg-[#110F0A] text-white"
-                  : "border-white/[0.07] bg-[#0B0B0F] text-zinc-400"
+              aria-pressed={isFocused}
+              className={`group relative px-3.5 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
+                isFocused
+                  ? "border-[#E7CB73]/60 bg-gradient-to-b from-[#17130A] to-[#0E0C08] shadow-[0_8px_24px_rgba(212,175,55,0.12)]"
+                  : "border-white/[0.09] bg-[#0B0B10]/90 hover:border-[#D4AF37]/35"
               }`}
             >
-              {label}
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`text-[12px] font-medium transition-colors ${
+                    isFocused ? "text-[#FAF0D7]" : "text-zinc-300"
+                  }`}
+                >
+                  {item.label}
+                </span>
+                <span
+                  className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                    isFocused
+                      ? "bg-[#E7CB73] shadow-[0_0_8px_rgba(231,203,115,0.9)]"
+                      : "bg-zinc-600"
+                  }`}
+                />
+              </div>
             </button>
           );
         })}
       </div>
 
-      {/* Converging Stem into Channel Priorities */}
+      {/* Diagnostic Lens Readout */}
+      <div className="mt-2.5 rounded-xl border border-white/[0.08] bg-[#08080C]/90 px-3.5 py-2.5 min-h-[54px] flex items-center">
+        <p className="text-[11.5px] leading-[1.45] text-zinc-300">
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E7CB73] mr-2">
+            {foundations[highlightedIdx].label}:
+          </span>
+          {foundations[highlightedIdx].lens}
+        </p>
+      </div>
+
+      {/* Converging Trace into Channel Execution */}
       <div className="flex justify-center" aria-hidden="true">
-        <div className="w-px h-5 bg-gradient-to-b from-white/20 to-white/[0.06]" />
+        <div className="w-px h-4 bg-gradient-to-b from-[#D4AF37]/45 to-white/10" />
       </div>
 
       <div className="flex justify-center">
-        <div className="px-3.5 py-1.5 rounded-lg border border-white/[0.08] bg-[#09090D] text-[11px] font-mono uppercase tracking-[0.12em] text-zinc-400">
-          Channel Strategy Follows
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.1] bg-[#09090D] text-[10.5px] font-mono uppercase tracking-[0.14em] text-zinc-300">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#E7CB73]/80" />
+          <span>Channel Strategy Follows</span>
         </div>
       </div>
     </div>
@@ -106,49 +150,71 @@ export function BusinessFoundationVisual() {
 /** 02. Understand Buying Behavior */
 export function BuyingBehaviorVisual() {
   const rows = [
-    { question: "Problem to solve", shapes: "Messaging" },
-    { question: "Alternatives weighed", shapes: "Positioning" },
-    { question: "Buying triggers", shapes: "Priorities" },
+    {
+      signal: "Problem to solve",
+      question: "What problems are they trying to solve?",
+      shapes: "Messaging",
+    },
+    {
+      signal: "Alternatives weighed",
+      question: "What alternatives are they considering?",
+      shapes: "Positioning",
+    },
+    {
+      signal: "Buying triggers",
+      question: "What influences their buying decisions?",
+      shapes: "Priorities",
+    },
   ];
-  const { activeIdx, setManualIdx } = useCycleIndex(rows.length, 2500);
+  const { activeIdx, setManualIdx } = useCycleIndex(rows.length, 2600);
 
   return (
-    <div className="w-full max-w-[390px] mx-auto space-y-2.5 select-none">
-      <div className="flex items-center justify-between px-1 text-[10px] font-mono uppercase tracking-[0.14em] text-zinc-500">
-        <span>Buyer Insight</span>
+    <div className="w-full max-w-[420px] mx-auto space-y-2.5 select-none">
+      <div className="flex items-center justify-between px-1 text-[10px] font-mono uppercase tracking-[0.15em] text-zinc-500">
+        <span>Customer Signal</span>
         <span>Strategy Output</span>
       </div>
 
       {rows.map((row, idx) => {
-        const focused = activeIdx === null || activeIdx === idx;
         const highlighted = activeIdx === idx;
+        const dimOthers = activeIdx !== null && activeIdx !== idx;
         return (
           <button
-            key={row.question}
+            key={row.signal}
             type="button"
             onClick={() =>
               setManualIdx((prev) => (prev === idx ? null : idx))
             }
-            className={`w-full flex flex-wrap items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
+            aria-pressed={highlighted}
+            className={`w-full flex flex-col gap-1.5 px-3.5 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
               highlighted
-                ? "border-[#D4AF37]/50 bg-[#14110A]"
-                : focused
-                  ? "border-white/[0.1] bg-[#0C0C10]"
-                  : "border-white/[0.06] bg-[#08080C] opacity-65"
+                ? "border-[#D4AF37]/55 bg-gradient-to-r from-[#16120A] to-[#0D0C0A] shadow-[0_8px_24px_rgba(212,175,55,0.1)]"
+                : dimOthers
+                  ? "border-white/[0.06] bg-[#08080C]/85 opacity-70 hover:opacity-100"
+                  : "border-white/[0.1] bg-[#0C0C11] hover:border-[#D4AF37]/35"
             }`}
           >
-            <span className="text-[12px] sm:text-[12.5px] text-zinc-200 font-medium">
-              {row.question}
-            </span>
-            <span
-              className={`text-[11px] sm:text-[11.5px] font-mono px-2 sm:px-2.5 py-1 rounded-md border shrink-0 transition-colors duration-300 ${
-                highlighted
-                  ? "border-[#E7CB73]/50 bg-[#E7CB73]/10 text-[#E7CB73]"
-                  : "border-white/[0.08] bg-[#121217] text-[#E7CB73]/90"
+            <div className="w-full flex items-center justify-between gap-2">
+              <span className="text-[12.5px] text-white font-medium">
+                {row.signal}
+              </span>
+              <span
+                className={`text-[11px] font-mono px-2.5 py-1 rounded-md border shrink-0 transition-colors duration-300 ${
+                  highlighted
+                    ? "border-[#E7CB73]/55 bg-[#E7CB73]/15 text-[#FAF0D7]"
+                    : "border-white/[0.09] bg-[#121218] text-[#E7CB73]/90"
+                }`}
+              >
+                &rarr; {row.shapes}
+              </span>
+            </div>
+            <p
+              className={`text-[11.5px] leading-[1.4] transition-colors duration-300 ${
+                highlighted ? "text-zinc-300" : "text-zinc-500"
               }`}
             >
-              &rarr; {row.shapes}
-            </span>
+              {row.question}
+            </p>
           </button>
         );
       })}
@@ -161,60 +227,81 @@ export function IntentDualEngineVisual() {
   const tracks = [
     {
       label: "Active Intent Capture",
-      sub: "Buyers evaluating solutions now",
+      sub: "Buyers actively searching for solutions right now",
       badge: "In-Market",
       width: "w-[88%]",
       gold: true,
     },
     {
       label: "Future Demand Creation",
-      sub: "Educating buyers before they search",
+      sub: "Educating audiences before they start actively looking",
       badge: "Pre-Search",
       width: "w-[74%]",
       gold: false,
     },
   ];
+  const { activeIdx, setManualIdx } = useCycleIndex(tracks.length, 2800);
 
   return (
-    <div className="w-full max-w-[390px] mx-auto space-y-3 select-none">
-      {tracks.map((track) => (
-        <div
-          key={track.label}
-          className={`rounded-xl border p-3.5 ${
-            track.gold
-              ? "border-[#D4AF37]/35 bg-[#110F0A]"
-              : "border-white/[0.1] bg-[#0B0B0F]"
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2 mb-1.5">
-            <span className="text-[12.5px] font-medium text-white">
-              {track.label}
-            </span>
-            <span
-              className={`text-[10px] font-mono uppercase tracking-[0.12em] px-2 py-0.5 rounded-full border ${
-                track.gold
-                  ? "border-[#E7CB73]/40 text-[#E7CB73]"
-                  : "border-white/[0.12] text-zinc-400"
-              }`}
-            >
-              {track.badge}
-            </span>
-          </div>
-          <p className="text-[11.5px] text-zinc-400 mb-2.5">{track.sub}</p>
-          <div className="h-1.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
-            <div
-              className={`h-full rounded-full ${track.width} ${
-                track.gold
-                  ? "bg-gradient-to-r from-[#D4AF37] to-[#F5E6BA]"
-                  : "bg-gradient-to-r from-zinc-500 to-zinc-300"
-              }`}
-            />
-          </div>
-        </div>
-      ))}
+    <div className="w-full max-w-[420px] mx-auto space-y-3 select-none">
+      {tracks.map((track, idx) => {
+        const focused = activeIdx === idx;
+        return (
+          <button
+            key={track.label}
+            type="button"
+            onClick={() =>
+              setManualIdx((prev) => (prev === idx ? null : idx))
+            }
+            aria-pressed={focused}
+            className={`w-full text-left rounded-xl border p-3.5 sm:p-4 transition-all duration-300 cursor-pointer ${
+              track.gold
+                ? focused
+                  ? "border-[#E7CB73]/60 bg-gradient-to-br from-[#19150B] to-[#0E0C08] shadow-[0_8px_26px_rgba(212,175,55,0.12)]"
+                  : "border-[#D4AF37]/35 bg-[#120F09] hover:border-[#E7CB73]/55"
+                : focused
+                  ? "border-white/30 bg-[#121218]"
+                  : "border-white/[0.1] bg-[#0B0B10] hover:border-white/20"
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="text-[12.5px] font-medium text-white">
+                {track.label}
+              </span>
+              <span
+                className={`text-[10px] font-mono uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full border shrink-0 ${
+                  track.gold
+                    ? "border-[#E7CB73]/45 bg-[#E7CB73]/10 text-[#E7CB73]"
+                    : "border-white/[0.14] bg-white/[0.04] text-zinc-300"
+                }`}
+              >
+                {track.badge}
+              </span>
+            </div>
+            <p className="text-[11.5px] text-zinc-400 mb-3 leading-[1.4]">
+              {track.sub}
+            </p>
+            <div className="relative h-2 w-full rounded-full bg-white/[0.06] overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${track.width} ${
+                  track.gold
+                    ? "bg-gradient-to-r from-[#C69F48] via-[#E7CB73] to-[#F7E9C2] animate-funnel-pulse"
+                    : "bg-gradient-to-r from-zinc-600 via-zinc-400 to-zinc-200"
+                }`}
+              />
+            </div>
+          </button>
+        );
+      })}
 
-      <div className="flex items-center justify-center gap-2 pt-0.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#E7CB73]">
-        <span>Unified Pipeline Flow</span>
+      {/* Convergence Bar */}
+      <div className="rounded-xl border border-[#D4AF37]/30 bg-[#0D0B07] px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <span className="text-[10.5px] font-mono uppercase tracking-[0.13em] text-[#E7CB73]">
+          Combined Horizon
+        </span>
+        <span className="text-[11.5px] font-medium text-[#FAF0D7]">
+          Capture Today + Create Tomorrow
+        </span>
       </div>
     </div>
   );
@@ -223,56 +310,88 @@ export function IntentDualEngineVisual() {
 /** 04. Integration Over Silos */
 export function ConnectedEcosystemVisual() {
   const channels = [
-    { name: "Paid", Icon: Zap },
-    { name: "Search", Icon: Search },
-    { name: "Content", Icon: Layers2 },
-    { name: "Distribution", Icon: Send },
+    {
+      name: "Paid Acquisition",
+      short: "Paid",
+      Icon: Zap,
+      role: "Captures active demand & validates positioning at speed.",
+    },
+    {
+      name: "Search",
+      short: "Search",
+      Icon: Search,
+      role: "Intercepts high-intent evaluation & compounds organic discovery.",
+    },
+    {
+      name: "Content",
+      short: "Content",
+      Icon: Layers2,
+      role: "Clarifies product value & equips buyers across every touchpoint.",
+    },
+    {
+      name: "Distribution",
+      short: "Distribution",
+      Icon: Send,
+      role: "Turns insights and assets into consistent market visibility.",
+    },
   ];
-  const { activeIdx, setManualIdx } = useCycleIndex(channels.length, 2200);
+  const { activeIdx, setManualIdx } = useCycleIndex(channels.length, 2400);
+  const currentIdx = activeIdx ?? 0;
 
   return (
-    <div className="w-full max-w-[390px] mx-auto select-none">
-      {/* Unified System Hub */}
+    <div className="w-full max-w-[420px] mx-auto select-none">
+      {/* 2x2 Connected Node Grid */}
       <div className="grid grid-cols-2 gap-2.5 mb-3">
-        {channels.map(({ name, Icon }, idx) => {
-          const isActive = activeIdx === null || activeIdx === idx;
+        {channels.map(({ short, Icon }, idx) => {
+          const isFocused = activeIdx === idx;
           return (
             <button
-              key={name}
+              key={short}
               type="button"
               onClick={() =>
                 setManualIdx((prev) => (prev === idx ? null : idx))
               }
-              className={`flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl border transition-all duration-300 cursor-pointer ${
-                activeIdx === idx
-                  ? "border-[#E7CB73]/55 bg-[#15120B] text-white"
-                  : isActive
-                    ? "border-white/[0.1] bg-[#0B0B10] text-zinc-200"
-                    : "border-white/[0.06] bg-[#08080C] text-zinc-400"
+              aria-pressed={isFocused}
+              className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
+                isFocused
+                  ? "border-[#E7CB73]/60 bg-gradient-to-br from-[#17130A] to-[#0D0B08] text-white shadow-[0_8px_24px_rgba(212,175,55,0.12)]"
+                  : "border-white/[0.09] bg-[#0B0B10] text-zinc-200 hover:border-[#D4AF37]/35"
               }`}
             >
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#141419] border border-white/[0.08] text-[#E7CB73] shrink-0">
-                <Icon size={12} />
+              <span
+                className={`inline-flex items-center justify-center w-7 h-7 rounded-lg shrink-0 transition-all duration-300 ${
+                  isFocused
+                    ? "card-metallic-gold text-[#050506]"
+                    : "bg-[#14141B] border border-white/[0.09] text-[#E7CB73]"
+                }`}
+              >
+                <Icon size={13} />
               </span>
-              <span className="text-[11.5px] sm:text-[12px] font-medium truncate">
-                {name}
-              </span>
+              <span className="text-[12px] font-medium truncate">{short}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Reinforcing Core */}
-      <div className="flex flex-col items-center">
-        <div
-          aria-hidden="true"
-          className="w-2/3 h-px bg-gradient-to-r from-transparent via-[#E7CB73]/45 to-transparent mb-2.5"
-        />
-        <div className="w-full rounded-xl border border-[#D4AF37]/35 bg-[#100E09] px-3.5 py-2.5 text-center">
-          <span className="text-[11.5px] font-medium text-[#FAF0D7]">
-            Shared Positioning, Messaging &amp; Customer Insight
-          </span>
+      {/* Animated Circuit Connector */}
+      <div
+        aria-hidden="true"
+        className="relative h-px w-full bg-white/[0.08] overflow-hidden mb-3"
+      >
+        <div className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#E7CB73] to-transparent animate-circuit-right" />
+      </div>
+
+      {/* Reinforcing Ecosystem Core */}
+      <div className="rounded-xl border border-[#D4AF37]/40 bg-gradient-to-b from-[#131009] to-[#0B0906] px-4 py-3 text-center shadow-[0_8px_28px_rgba(212,175,55,0.08)]">
+        <div className="text-[11.5px] font-medium text-[#FAF0D7] mb-1">
+          Shared Positioning, Messaging &amp; Customer Insight
         </div>
+        <p className="text-[11px] text-zinc-400 leading-[1.4]">
+          <span className="text-[#E7CB73] font-medium">
+            {channels[currentIdx].name}:
+          </span>{" "}
+          {channels[currentIdx].role}
+        </p>
       </div>
     </div>
   );
@@ -280,26 +399,31 @@ export function ConnectedEcosystemVisual() {
 
 /** 05. Commercial Outcomes Over Vanity Metrics */
 export function CommercialOutcomesVisual() {
-  const vanity = ["Impressions", "Clicks", "Raw Traffic"];
+  const vanity = ["Impressions", "Clicks", "Raw Traffic", "Engagement"];
   const outcomes = [
     "Audience Quality",
-    "Conversion Rate",
-    "CAC Efficiency",
-    "Qualified Pipeline",
+    "Conversion Performance",
+    "Acquisition Efficiency",
+    "Qualified Sales Pipeline",
   ];
 
   return (
-    <div className="w-full max-w-[390px] mx-auto space-y-3 select-none">
+    <div className="w-full max-w-[420px] mx-auto space-y-3 select-none">
       {/* Recessed Vanity Layer */}
-      <div className="rounded-xl border border-white/[0.06] bg-[#08080B] px-3.5 py-2.5">
-        <div className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-zinc-500 mb-2">
-          Leading Indicators Only
+      <div className="rounded-xl border border-white/[0.06] bg-[#08080C] px-3.5 py-3">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[9.5px] font-mono uppercase tracking-[0.14em] text-zinc-500">
+            Leading Indicators Only
+          </span>
+          <span className="text-[9.5px] font-mono text-zinc-600">
+            Surface Layer
+          </span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {vanity.map((item) => (
             <span
               key={item}
-              className="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.06] text-[11px] text-zinc-500"
+              className="px-2.5 py-1 rounded-md bg-white/[0.025] border border-white/[0.06] text-[11px] text-zinc-500"
             >
               {item}
             </span>
@@ -307,28 +431,33 @@ export function CommercialOutcomesVisual() {
         </div>
       </div>
 
-      {/* Downward Filter Seam */}
+      {/* Vertical Gold Signal Filter */}
       <div className="flex justify-center" aria-hidden="true">
-        <div className="w-px h-3.5 bg-gradient-to-b from-white/15 to-[#E7CB73]/70" />
+        <div className="relative w-px h-5 bg-white/15 overflow-hidden">
+          <div className="absolute inset-x-0 h-3 bg-gradient-to-b from-transparent via-[#E7CB73] to-transparent animate-timeline-beam" />
+        </div>
       </div>
 
       {/* Illuminated Commercial Outcomes Layer */}
-      <div className="rounded-xl border border-[#D4AF37]/40 bg-[#120F09] px-3.5 py-3 shadow-[0_8px_28px_rgba(212,175,55,0.08)]">
+      <div className="rounded-xl border border-[#D4AF37]/45 bg-gradient-to-b from-[#17130A] to-[#0D0B07] px-3.5 py-3.5 shadow-[0_10px_32px_rgba(212,175,55,0.1)]">
         <div className="flex items-center justify-between mb-2.5">
           <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#E7CB73]">
-            What Actually Drives Revenue
+            Commercial Growth Impact
           </span>
-          <span className="inline-flex text-[#E7CB73]">
-            <TrendingUp size={13} />
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-md card-metallic-gold text-[#050506]">
+            <TrendingUp size={12} />
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {outcomes.map((item) => (
             <div
               key={item}
-              className="px-2 sm:px-2.5 py-1.5 rounded-lg bg-[#0B0A07] border border-[#D4AF37]/25 text-[11px] sm:text-[11.5px] font-medium text-[#FAF0D7] text-center sm:text-left"
+              className="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#090806]/90 border border-[#D4AF37]/25 text-[11.5px] font-medium text-[#FAF0D7]"
             >
-              {item}
+              <span className="inline-flex shrink-0 text-[#E7CB73]">
+                <Check size={12} />
+              </span>
+              <span className="leading-tight">{item}</span>
             </div>
           ))}
         </div>
