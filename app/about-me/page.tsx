@@ -236,7 +236,7 @@ export default function AboutMePage() {
               </span>
             </h2>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto">
               <Link
                 href="/book-a-call"
                 className="group inline-flex w-full max-w-sm sm:w-auto min-h-[46px] items-center justify-center gap-2.5 px-7 py-3 text-[14.5px] font-medium text-[#050506] bg-white rounded-xl active:scale-[0.98] btn-gold-hover"
@@ -252,9 +252,12 @@ export default function AboutMePage() {
 
               <Link
                 href="/audit"
-                className="inline-flex w-full max-w-sm sm:w-auto min-h-[46px] items-center justify-center gap-1.5 px-5 py-3 text-[13.5px] text-zinc-300 hover:text-[#E7CB73] border border-white/[0.1] hover:border-[#D4AF37]/40 rounded-xl transition-colors duration-200"
+                className="group inline-flex items-center justify-center gap-1.5 py-2 text-[13.5px] text-zinc-400 hover:text-[#E7CB73] underline decoration-white/20 underline-offset-4 hover:decoration-[#E7CB73]/70 transition-colors duration-200"
               >
                 <span>Or get a Free Pipeline Audit</span>
+                <span className="inline-flex shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={13} />
+                </span>
               </Link>
             </div>
           </div>
