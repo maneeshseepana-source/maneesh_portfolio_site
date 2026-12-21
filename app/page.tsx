@@ -17,7 +17,7 @@ const structuredData = {
       url: "https://maneeshseepana.com",
       jobTitle: "B2B Demand Generation Strategist",
       email: "mailto:growth@maneeshseepana.com",
-      image: "https://maneeshseepana.com/og-image.jpg",
+      image: "https://maneeshseepana.com/maneesh-studio.jpg",
       sameAs: [
         "https://www.linkedin.com/in/maneesh-kumar-seepana/",
         "https://x.com/maneeshseepana",
