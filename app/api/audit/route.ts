@@ -153,7 +153,7 @@ export async function POST(request: Request) {
       await Promise.all([
         postToGoogleSheet(sheetPayload),
         notifyWeb3FormsIfConfigured({
-          subject: `Free Pipeline Audit Request — ${sheetPayload.companyName}`,
+          subject: `Free Pipeline Audit Request - ${sheetPayload.companyName}`,
           ...sheetPayload,
         }),
       ]);
@@ -186,7 +186,7 @@ export async function POST(request: Request) {
     await Promise.all([
       postToGoogleSheet(enrichmentPayload),
       notifyWeb3FormsIfConfigured({
-        subject: `Pipeline Audit Enrichment — ${enrichmentPayload.companyName}`,
+        subject: `Pipeline Audit Enrichment - ${enrichmentPayload.companyName}`,
         ...enrichmentPayload,
       }),
     ]);

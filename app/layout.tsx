@@ -27,20 +27,20 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Maneesh Seepana - B2B Demand Generation Strategist",
+    default: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
     template: "%s | Maneesh Seepana",
   },
   description:
-    "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
+    "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
   metadataBase: new URL("https://maneeshseepana.com"),
   alternates: {
     canonical: "/",
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "Maneesh Seepana - B2B Demand Generation Strategist",
+    title: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
     description:
-      "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
+      "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
     url: "https://maneeshseepana.com",
     siteName: "Maneesh Seepana",
     type: "website",
@@ -49,16 +49,16 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Maneesh Seepana — B2B Demand Generation Strategist",
+        alt: "Maneesh Seepana - B2B Demand Generation Strategist for SaaS & AI",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@maneeshseepana",
-    title: "Maneesh Seepana - B2B Demand Generation Strategist",
+    title: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
     description:
-      "B2B Demand Generation Strategist helping SaaS and AI companies generate qualified pipeline, accelerate revenue growth, and become category leaders.",
+      "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
     images: ["/og-image.jpg"],
   },
   icons: {

@@ -17,9 +17,17 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Maneesh Seepana — Book a Strategy Call",
+        alt: "Maneesh Seepana - Book a Strategy Call",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@maneeshseepana",
+    title: "Book a Strategy Call | Maneesh Seepana",
+    description:
+      "Discuss your business, revenue targets, and growth strategy needed to bring qualified customers into your pipeline.",
+    images: ["/og-image.jpg"],
   },
 };
 
