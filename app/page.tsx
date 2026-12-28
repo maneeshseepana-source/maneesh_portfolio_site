@@ -10,16 +10,25 @@ import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
+    absolute: "B2B Demand Generation Strategist for SaaS & AI",
   },
   description:
     "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "none",
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "none",
+    },
+  },
   openGraph: {
-    title: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
+    title: "B2B Demand Generation Strategist for SaaS & AI",
     description:
       "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
     url: "/",
@@ -35,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@maneeshseepana",
-    title: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
+    title: "B2B Demand Generation Strategist for SaaS & AI",
     description:
       "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
     images: ["/og-image.jpg"],
@@ -56,16 +65,11 @@ const structuredData = {
       "@type": "WebPage",
       "@id": "https://maneeshseepana.com/#webpage",
       url: "https://maneeshseepana.com",
-      name: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
+      name: "B2B Demand Generation Strategist for SaaS & AI",
       description:
         "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
       isPartOf: { "@id": "https://maneeshseepana.com/#website" },
       about: { "@id": "https://maneeshseepana.com/#person" },
-      primaryImageOfPage: {
-        "@type": "ImageObject",
-        url: "https://maneeshseepana.com/maneesh-studio.jpg",
-      },
-      thumbnailUrl: "https://maneeshseepana.com/maneesh-studio.jpg",
     },
     {
       "@type": "Person",
@@ -74,7 +78,6 @@ const structuredData = {
       url: "https://maneeshseepana.com",
       jobTitle: "B2B Demand Generation Strategist",
       email: "mailto:growth@maneeshseepana.com",
-      image: "https://maneeshseepana.com/maneesh-studio.jpg",
       sameAs: [
         "https://www.linkedin.com/in/maneesh-kumar-seepana/",
         "https://x.com/maneeshseepana",
@@ -90,7 +93,6 @@ const structuredData = {
       name: "Maneesh Seepana - B2B Demand Generation Strategy",
       url: "https://maneeshseepana.com",
       logo: "https://maneeshseepana.com/android-chrome-512x512.png",
-      image: "https://maneeshseepana.com/og-image.jpg",
       provider: { "@id": "https://maneeshseepana.com/#person" },
       description:
         "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
