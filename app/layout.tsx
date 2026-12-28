@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
+    default: "B2B Demand Generation Strategist for SaaS & AI",
     template: "%s | Maneesh Seepana",
   },
   description:
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
+    title: "B2B Demand Generation Strategist for SaaS & AI",
     description:
       "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
     url: "https://maneeshseepana.com",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@maneeshseepana",
-    title: "B2B Demand Generation Strategist for SaaS & AI | Maneesh Seepana",
+    title: "B2B Demand Generation Strategist for SaaS & AI",
     description:
       "I help B2B SaaS and AI companies generate qualified sales pipeline through integrated demand generation strategies across paid acquisition, search, content, and distribution.",
     images: ["/og-image.jpg"],
