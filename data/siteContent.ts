@@ -13,7 +13,7 @@ export const siteContent = {
       { name: "Home", href: "/" },
       { name: "My Approach", href: "/my-approach" },
       { name: "About", href: "/about-me" },
-      { name: "Insights", href: "/#challenge" },
+      { name: "Insights", href: "/blog" },
     ],
     cta: {
       text: "Book a Call",
@@ -331,7 +331,7 @@ export const siteContent = {
       {
         title: "Resources",
         links: [
-          { name: "Insights", href: "/#challenge" },
+          { name: "Insights", href: "/blog" },
           { name: "Growth Strategies", href: "/#process" },
           { name: "Demand Generation", href: "/#process" },
           { name: "Customer Acquisition", href: "/#apply" },
